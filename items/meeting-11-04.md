@@ -50,7 +50,7 @@ Stand up Procedure:
 | Organize the UML diagram and code documentation, and submit the project specification document |  Feiran Wu   | [17-04-2025]  |
 | Complete the detailed design and documentation of the back-end API interfaces                  |  Zhihao Li   | [17-04-2025]  |
 | Coordinate front-end and back-end integration testing to confirm proper API calls              | Chengxu Yang | [17-04-2025]  |
-| Conduct Initial Research on Technologies and Requirements                                      |  Yixiao Li   | [17-04-2025]  |
+| Conduct Initial Research on Technologies and Requirements                                      | Yixiao Zhao  | [17-04-2025]  |
 | Finalize High-Level System Architecture and Design                                             |  Yijia Wang  | [17-04-2025]  |
 
 
