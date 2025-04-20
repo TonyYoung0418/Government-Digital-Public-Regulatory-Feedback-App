@@ -77,7 +77,7 @@ public class DataViewActivity extends AppCompatActivity implements DataObserver 
                 // Scroll to the bottom of the list to show the new item
                 listViewData.smoothScrollToPosition(adapter.getCount() - 1);
                 // Show a toast for the newly added data
-                Toast.makeText(DataViewActivity.this, "New data added: " + newItem.getName(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(DataViewActivity.this, "New data added: " + newItem.getId(), Toast.LENGTH_SHORT).show();
             }
         });
     }
