@@ -51,15 +51,14 @@ public class DataItemAdapter extends BaseAdapter {
         }
 
         TextView textId = itemView.findViewById(R.id.textId);
-        TextView textAdvisor = itemView.findViewById(R.id.textAdvisor);
-        TextView textRegulation = itemView.findViewById(R.id.textRegulation);
+        TextView textSubInfo = itemView.findViewById(R.id.textSubInfo);
         TextView textFeedback = itemView.findViewById(R.id.textFeedback);
 
         FeedbackData item = dataList.get(position);
 
         textId.setText("ID: " + item.getId());
-        textAdvisor.setText("Advisor ID: " + item.getAdvisor_id());
-        textRegulation.setText("Regulation ID: " + item.getRegulation_id());
+        textSubInfo.setText("Advisor ID: " + item.getAdvisor_id()
+                + " | Regulation ID: " + item.getRegulation_id());
         textFeedback.setText("Feedback: " + item.getFeedback());
 
         return itemView;
