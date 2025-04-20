@@ -7,6 +7,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 import com.example.myapp.R;  // Reference to automatically generated R resource class
+import com.example.myapp.data.UserRepository;
 
 public class LoginActivity extends AppCompatActivity {
     private EditText editTextUsername;
@@ -22,19 +23,18 @@ public class LoginActivity extends AppCompatActivity {
         editTextPassword = findViewById(R.id.editTextPassword);
         buttonLogin = findViewById(R.id.buttonLogin);
 
-        buttonLogin.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                String username = editTextUsername.getText().toString().trim();
-                String password = editTextPassword.getText().toString().trim();
-                // Simple credential check (username: admin, password: 1234)
-                if (username.equals("admin") && password.equals("1234")) {
+        buttonLogin.setOnClickListener(v -> {
+            String username = editTextUsername.getText().toString().trim();
+            String password = editTextPassword.getText().toString().trim();
 
-                    Toast.makeText(LoginActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
-                } else {
-                    // Login failed
-                    Toast.makeText(LoginActivity.this, "Username or password incorrect", Toast.LENGTH_SHORT).show();
-                }
+            boolean ok = UserRepository.getInstance()
+                    .validateUser(LoginActivity.this,
+                            username, password);
+
+            if (ok) {
+                Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, "Username or password incorrect", Toast.LENGTH_SHORT).show();
             }
         });
     }
