@@ -13,7 +13,7 @@ Stand up Procedure:
 
 
 ## Agenda Items
-| Number   |                                                                                      Item |
+| N[gradle.properties](..%2Fsrc%2Fgradle.properties)umber   |                                                                                      Item |
 |:---------|------------------------------------------------------------------------------------------:|
 | [1]      |                                             Project Overall Preparation and Task Division |
 | [2]      |                    Discussion on Front-end and Back-end Technology Choices and Interfaces |
