@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<users>
+    <!-- admin -->
+    <user>
+        <id>1</id>
+        <username>admin@example.com</username>
+        <password>1234</password>
+    </user>
+
+    <!-- other user -->
+    <user>
+        <id>2</id>
+        <username>alice@demo.com</username>
+        <password>alicepass</password>
+    </user>
+
+    <user>
+        <id>3</id>
+        <username>bob@demo.com</username>
+        <password>bobpass</password>
+    </user>
+
+    <user>
+        <id>4</id>
+        <username>charlie@demo.com</username>
+        <password>charliepass</password>
+    </user>
+
+    <user>
+        <id>5</id>
+        <username>diana@demo.com</username>
+        <password>dianapass</password>
+    </user>
+
+    <user>
+        <id>6</id>
+        <username>eric@demo.com</username>
+        <password>ericpass</password>
+    </user>
+
+    <user>
+        <id>7</id>
+        <username>frank@demo.com</username>
+        <password>frankpass</password>
+    </user>
+
+    <user>
+        <id>8</id>
+        <username>grace@demo.com</username>
+        <password>gracepass</password>
+    </user>
+
+    <user>
+        <id>9</id>
+        <username>henry@demo.com</username>
+        <password>henrypass</password>
+    </user>
+
+    <user>
+        <id>10</id>
+        <username>ivy@demo.com</username>
+        <password>ivypass</password>
+    </user>
+</users>
