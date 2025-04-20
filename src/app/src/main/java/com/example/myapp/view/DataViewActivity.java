@@ -1,26 +1,84 @@
 package com.example.myapp.view;
 
-import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
 
 import com.example.myapp.R;
+import com.example.myapp.model.*;
 
-public class DataViewActivity extends AppCompatActivity {
+import java.util.List;
+
+public class DataViewActivity extends AppCompatActivity implements DataObserver {
+    private EditText editTextSearch;
+    private Button buttonSearch;
+    private ListView listViewData;
+    private DataItemAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.data_view_activity);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        editTextSearch = findViewById(R.id.editTextSearch);
+        buttonSearch = findViewById(R.id.buttonSearch);
+        listViewData = findViewById(R.id.listViewData);
+
+        // Register this activity as a data observer
+        DataRepository.getInstance().initData(this);
+        DataRepository repository = DataRepository.getInstance();
+        repository.registerObserver(this);
+
+        // Initialize the adapter with the current data list
+        adapter = new DataItemAdapter(this, repository.getDataList());
+        listViewData.setAdapter(adapter);
+
+        // Start the data streaming process
+        repository.startStreaming(3000);
+
+        buttonSearch.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String query = editTextSearch.getText().toString();
+                DataRepository repo = DataRepository.getInstance();
+                List<DataItem> results = repo.search(query);
+
+                // Update the list with search results
+                adapter.setDataList(results);
+                adapter.notifyDataSetChanged();
+
+                // Show feedback
+                if (results.isEmpty()) {
+                    Toast.makeText(DataViewActivity.this, "No matching data found", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(DataViewActivity.this, results.size() + " result(s) found", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        // Unregister observer and stop streaming
+        DataRepository repository = DataRepository.getInstance();
+        repository.unregisterObserver(this);
+        repository.stopStreaming();
+    }
+
+    // Observer callback: a new data item was added
+    @Override
+    public void onDataAdded(DataItem newItem) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                adapter.notifyDataSetChanged();
+                // Scroll to the bottom of the list to show the new item
+                listViewData.smoothScrollToPosition(adapter.getCount() - 1);
+                // Show a toast for the newly added data
+                Toast.makeText(DataViewActivity.this, "New data added: " + newItem.getName(), Toast.LENGTH_SHORT).show();
+            }
         });
     }
 }
