@@ -30,7 +30,7 @@ public class UserRepository {
     /** Parse XML when it is called for the first time */
     private void loadUsers(Context ctx) {
         if (loaded) return;                // Load only once
-        try (InputStream is = ctx.getAssets().open("users.xml")) {
+        try (InputStream is = ctx.getAssets().open("user.xml")) {
             DocumentBuilder builder = DocumentBuilderFactory
                     .newInstance().newDocumentBuilder();
             Document doc = builder.parse(is);

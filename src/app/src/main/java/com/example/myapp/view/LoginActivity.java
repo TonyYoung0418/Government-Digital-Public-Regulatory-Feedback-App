@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 import com.example.myapp.R;  // Reference to automatically generated R resource class
 import com.example.myapp.data.UserRepository;
+import com.example.myapp.model.DataRepository;
 
 public class LoginActivity extends AppCompatActivity {
     private EditText editTextUsername;
@@ -33,6 +34,8 @@ public class LoginActivity extends AppCompatActivity {
 
             if (ok) {
                 Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
+                DataRepository.getInstance().initData(LoginActivity.this);
+                startActivity(new android.content.Intent(LoginActivity.this, DataViewActivity.class));
             } else {
                 Toast.makeText(this, "Username or password incorrect", Toast.LENGTH_SHORT).show();
             }
