@@ -41,7 +41,7 @@ public class DataRepository {
      */
     public void initData(Context context) {
         // Create a streaming data source via factory (loads data internally)
-        dataSource = DataSourceFactory.createFeedbackSource("stream", context, "data.xml", 50);
+        dataSource = DataSourceFactory.createFeedbackSource("stream", context, "data.xml", Integer.MAX_VALUE);
         // Load initial batch of data (first 50 records)
         assert dataSource != null;
         List<FeedbackData> initialData = dataSource.loadData();
