@@ -37,12 +37,12 @@ public class DataViewActivity extends AppCompatActivity implements DataObserver 
         // Start the data streaming process
         repository.startStreaming(3000);
 
-        /*buttonSearch.setOnClickListener(new View.OnClickListener() {
+        buttonSearch.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 String query = editTextSearch.getText().toString();
                 DataRepository repo = DataRepository.getInstance();
-                List<DataItem> results = repo.search(query);
+                List<FeedbackData> results = repo.search(query);
 
                 // Update the list with search results
                 adapter.setDataList(results);
@@ -55,7 +55,7 @@ public class DataViewActivity extends AppCompatActivity implements DataObserver 
                     Toast.makeText(DataViewActivity.this, results.size() + " result(s) found", Toast.LENGTH_SHORT).show();
                 }
             }
-        });*/
+        });
     }
 
     @Override
