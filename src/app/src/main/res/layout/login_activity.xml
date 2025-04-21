@@ -6,6 +6,11 @@
     android:layout_height="match_parent"
     android:background="@color/colorBackground">
 
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg"></RelativeLayout>
+
     <EditText
         android:id="@+id/editTextUsername"
         android:layout_width="0dp"
