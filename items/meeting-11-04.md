@@ -1,4 +1,4 @@
-# [Team Name]
+# [Group16]
 
 ## Team Meeting [1] - Week [7] - [11-04-2025] (14:00 - 18:00)
 **Absent: none**
@@ -13,7 +13,7 @@ Stand up Procedure:
 
 
 ## Agenda Items
-| N[gradle.properties](..%2Fsrc%2Fgradle.properties)umber   |                                                                                      Item |
+| Number   |                                                                                      Item |
 |:---------|------------------------------------------------------------------------------------------:|
 | [1]      |                                             Project Overall Preparation and Task Division |
 | [2]      |                    Discussion on Front-end and Back-end Technology Choices and Interfaces |
