@@ -11,6 +11,8 @@ import com.example.myapp.util.AVLTree;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.example.myapp.search.FeedbackDataSearcher;
+
 public class DataRepository {
     private static DataRepository instance;
     private List<FeedbackData> feedbackList;       // Currently loaded (displayed) data items
@@ -120,6 +122,12 @@ public class DataRepository {
      */
     public List<FeedbackData> getDataList() {
         return feedbackList;
+    }
+
+    public List<FeedbackData> search(String query) {
+        List<FeedbackData> allData = DataRepository.getInstance().getDataList();
+        List<FeedbackData> results = FeedbackDataSearcher.searchFeedback(allData, query);
+        return results;
     }
 }
 
