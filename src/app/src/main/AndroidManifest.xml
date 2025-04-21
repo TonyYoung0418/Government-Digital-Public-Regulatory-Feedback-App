@@ -15,19 +15,16 @@
         <activity
             android:name=".view.LoginActivity"
             android:exported="true"
-            android:label="登录">
+            android:label="Login">
             <intent-filter>
-                <!-- MAIN 表示主入口 -->
                 <action android:name="android.intent.action.MAIN" />
-                <!-- LAUNCHER 表示在启动器中显示 -->
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- 数据展示 Activity -->
         <activity
             android:name=".view.DataViewActivity"
-            android:label="数据展示" />
+            android:label="showData" />
     </application>
 
 </manifest>
