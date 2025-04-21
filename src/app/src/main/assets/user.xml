@@ -3,7 +3,7 @@
     <!-- admin -->
     <user>
         <id>1</id>
-        <username>admin@example.com</username>
+        <username>admin</username>
         <password>1234</password>
     </user>
 

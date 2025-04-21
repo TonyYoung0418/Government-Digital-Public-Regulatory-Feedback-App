@@ -1,4 +1,5 @@
 package com.example.myapp.model;
 
-public class DataObserver {
+public interface DataObserver {
+    void onDataAdded(DataItem newItem);
 }

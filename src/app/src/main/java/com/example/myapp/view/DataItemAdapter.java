@@ -1,6 +1,7 @@
 package com.example.myapp.view;
 
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -49,6 +50,8 @@ public class DataItemAdapter extends BaseAdapter {
         } else {
             itemView = convertView;
         }
+
+        Log.d("DataItemAdapter", "success");
 
         TextView textId = itemView.findViewById(R.id.textId);
         TextView textSubInfo = itemView.findViewById(R.id.textSubInfo);
