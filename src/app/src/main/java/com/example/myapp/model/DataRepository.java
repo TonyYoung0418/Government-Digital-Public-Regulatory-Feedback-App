@@ -5,9 +5,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
-import static com.example.myapp.data.DataSourceFactory.SourceType.STREAM;
-import static com.example.myapp.data.DataSourceFactory.create;
-
 import com.example.myapp.data.DataParser;
 import com.example.myapp.data.DataSource;
 import com.example.myapp.data.DataSourceFactory;
