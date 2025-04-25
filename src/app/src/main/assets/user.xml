@@ -61,4 +61,10 @@
         <username>ivy@demo.com</username>
         <password>ivypass</password>
     </user>
+
+    <user>
+        <id>11</id>
+        <username>user</username>
+        <password>123</password>
+    </user>
 </users>

@@ -1,0 +1,97 @@
+package com.example.myapp.view;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
+
+import com.example.myapp.R;
+
+public class UserDashboardActivity extends AppCompatActivity implements View.OnClickListener {
+
+    // Declare all card components
+    private CardView cardProfile, cardFeedback, cardRegulations, cardSearch;
+
+    // Declare status text components
+    private TextView textProfileStatus, textFeedbackCount, textRegulationsStatus, textSearchStatus;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_user_dashboard);
+
+        // Initialize all card views
+        initializeViews();
+
+        // Set click listeners for all cards
+        setClickListeners();
+
+        // Update display information from data source
+        updateDashboardInfo();
+    }
+
+    private void initializeViews() {
+        // Initialize cards
+        cardProfile = findViewById(R.id.card_profile);
+        cardFeedback = findViewById(R.id.card_feedback);
+        cardRegulations = findViewById(R.id.card_regulations);
+        cardSearch = findViewById(R.id.card_search);
+
+        // Initialize text views
+        textProfileStatus = findViewById(R.id.text_profile_status);
+        textFeedbackCount = findViewById(R.id.text_feedback_count);
+        textRegulationsStatus = findViewById(R.id.text_regulations_status);
+        textSearchStatus = findViewById(R.id.text_search_status);
+    }
+
+    private void setClickListeners() {
+        // Set click listeners for all cards
+        cardProfile.setOnClickListener(this);
+        cardFeedback.setOnClickListener(this);
+        cardRegulations.setOnClickListener(this);
+        cardSearch.setOnClickListener(this);
+    }
+
+    private void updateDashboardInfo() {
+        // Should fetch actual information from data source
+
+        // Set profile status
+        textProfileStatus.setText("View details");
+
+        // Set feedback count
+        textFeedbackCount.setText("2 Active");
+
+        // Set regulations browsing prompt
+        textRegulationsStatus.setText("Browse all");
+
+        // Set search prompt
+        textSearchStatus.setText("Find regulations");
+    }
+
+    @Override
+    public void onClick(View v) {
+        Intent intent = null;
+        int id = v.getId();
+
+        if (id == R.id.card_profile) {
+            // Navigate to profile page
+            //intent = new Intent(this, ProfileActivity.class);
+        } else if (id == R.id.card_feedback) {
+            // Navigate to feedback page
+            intent = new Intent(this, MyFeedback_Activity.class);
+        } else if (id == R.id.card_regulations) {
+            // Navigate to regulations browsing page
+            //intent = new Intent(this, BrowseActivity.class);
+        } else if (id == R.id.card_search) {
+            // Navigate to search page
+            intent = new Intent(this, Search_Activity.class);
+        }
+
+        if (intent != null) {
+            startActivity(intent);
+        }
+    }
+}
