@@ -1,6 +1,8 @@
 package com.example.myapp.view;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,5 +24,13 @@ public class BrowseActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    public void onCategoryClicked(View view) {
+        String category = (String) view.getTag();
+
+        Intent intent = new Intent(this, RegulationsActivity.class);
+        intent.putExtra("category", category);
+        startActivity(intent);
     }
 }

@@ -9,28 +9,28 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
 
         <!-- Title -->
         <TextView
             android:id="@+id/titleText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="58dp"
             android:layout_marginBottom="24dp"
             android:text="Find Government Regulations"
             android:textColor="#000000"
             android:textSize="24sp"
             android:textStyle="bold" />
 
-        <!-- Categories Grid -->
+        <!-- Categories Grid (Now 1 column) -->
         <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:alignmentMode="alignMargins"
-            android:columnCount="2"
-            android:columnOrderPreserved="false"
-            android:rowCount="3"
+            android:columnCount="1"
+            android:rowCount="6"
             android:useDefaultMargins="true">
 
             <!-- Category 1: Raising Kids -->
@@ -42,14 +42,17 @@
                 <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_kids" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingTop="8dp"
                     android:text="Raising Kids"
-                    android:textSize="16sp" />
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#000000" />
             </LinearLayout>
 
             <!-- Category 2: Living Arrangement -->
@@ -61,14 +64,17 @@
                 <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_home" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingTop="8dp"
                     android:text="Living Arrangement"
-                    android:textSize="16sp" />
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#000000" />
             </LinearLayout>
 
             <!-- Category 3: Ageing -->
@@ -80,14 +86,17 @@
                 <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_ageing" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingTop="8dp"
                     android:text="Ageing"
-                    android:textSize="16sp" />
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#000000" />
             </LinearLayout>
 
             <!-- Category 4: Work -->
@@ -99,14 +108,17 @@
                 <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_work" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingTop="8dp"
                     android:text="Work"
-                    android:textSize="16sp" />
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#000000" />
             </LinearLayout>
 
             <!-- Category 5: Education -->
@@ -118,14 +130,17 @@
                 <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_education" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingTop="8dp"
                     android:text="Education"
-                    android:textSize="16sp" />
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#000000" />
             </LinearLayout>
 
             <!-- Category 6: Health -->
@@ -137,20 +152,20 @@
                 <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_health" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingTop="8dp"
                     android:text="Health"
-                    android:textSize="16sp" />
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#000000" />
             </LinearLayout>
 
         </GridLayout>
 
     </LinearLayout>
 </ScrollView>
-
-
-
