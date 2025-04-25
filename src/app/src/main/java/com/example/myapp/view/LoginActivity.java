@@ -32,9 +32,8 @@ public class LoginActivity extends AppCompatActivity {
             String password = editTextPassword.getText().toString().trim();
 
             // Validate user credentials
-            boolean ok = UserRepository.getInstance()
-                    .validateUser(LoginActivity.this,
-                            username, password);
+            boolean ok = UserRepository.getInstance(getApplicationContext())
+                    .validateUser(username, password);
 
             if (ok) {
                 // Show success message
