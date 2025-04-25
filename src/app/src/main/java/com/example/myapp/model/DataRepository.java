@@ -5,8 +5,13 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import static com.example.myapp.data.DataSourceFactory.SourceType.STREAM;
+import static com.example.myapp.data.DataSourceFactory.create;
+
+import com.example.myapp.data.DataParser;
 import com.example.myapp.data.DataSource;
 import com.example.myapp.data.DataSourceFactory;
+import com.example.myapp.data.FeedbackDataParser;
 import com.example.myapp.util.AVLTree;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +26,8 @@ public class DataRepository {
     private List<DataObserver> observers;           // Registered observers for data changes
     private Handler handler;
     private Runnable dataStreamTask;
+
+    private Context appContext;
 
     private DataRepository() {
         feedbackList = new ArrayList<>();
@@ -41,7 +48,15 @@ public class DataRepository {
      */
     public void initData(Context context) {
         // Create a streaming data source via factory (loads data internally)
-        dataSource = DataSourceFactory.createFeedbackSource("stream", context, "data.xml", Integer.MAX_VALUE);
+        DataParser<FeedbackData> parser = new FeedbackDataParser();
+        this.appContext = context.getApplicationContext();
+        DataSource<FeedbackData> dataSource = DataSourceFactory.create(
+                DataSourceFactory.SourceType.STREAM,
+                appContext,               // ← 'this' is the Activity, which is a Context
+                "data.xml",
+                parser,
+                Integer.MAX_VALUE
+        );
         // Load initial batch of data (first 50 records)
         assert dataSource != null;
         List<FeedbackData> initialData = dataSource.loadData();
