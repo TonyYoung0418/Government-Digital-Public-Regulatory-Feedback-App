@@ -22,6 +22,10 @@ public class DataItemAdapter extends BaseAdapter {
         this.dataList = dataList;
     }
 
+    public void add(FeedbackData item) {
+        dataList.add(item);
+    }
+
     public void setDataList(List<FeedbackData> newList) {
         this.dataList = newList;
     }
