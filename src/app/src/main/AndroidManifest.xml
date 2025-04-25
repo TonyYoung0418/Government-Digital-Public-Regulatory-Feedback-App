@@ -16,10 +16,13 @@
             android:name=".view.BrowseActivity"
             android:exported="false" />
         <activity
-            android:name=".view.Profile_Activity"
+            android:name=".view.UserDashboardActivity"
             android:exported="false" />
         <activity
-            android:name=".profile_Activity"
+            android:name=".view.MyFeedback_Activity"
+            android:exported="false" />
+        <activity
+            android:name=".view.Search_Activity"
             android:exported="false" />
         <activity
             android:name=".view.LoginActivity"

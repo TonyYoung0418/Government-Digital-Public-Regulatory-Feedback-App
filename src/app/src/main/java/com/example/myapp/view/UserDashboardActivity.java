@@ -84,7 +84,7 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
             intent = new Intent(this, MyFeedback_Activity.class);
         } else if (id == R.id.card_regulations) {
             // Navigate to regulations browsing page
-            //intent = new Intent(this, BrowseActivity.class);
+            intent = new Intent(this, BrowseActivity.class);
         } else if (id == R.id.card_search) {
             // Navigate to search page
             intent = new Intent(this, Search_Activity.class);
