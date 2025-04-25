@@ -13,13 +13,13 @@
         android:theme="@style/Theme.Myapp"
         tools:targetApi="35">
         <activity
-            android:name=".view.UserDashboardActivity"
+            android:name=".view.BrowseActivity"
             android:exported="false" />
         <activity
-            android:name=".view.MyFeedback_Activity"
+            android:name=".view.Profile_Activity"
             android:exported="false" />
         <activity
-            android:name=".view.Search_Activity"
+            android:name=".profile_Activity"
             android:exported="false" />
         <activity
             android:name=".view.LoginActivity"

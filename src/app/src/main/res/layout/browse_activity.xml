@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F6F6F6"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="Find Government Regulations"
+            android:textColor="#000000"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Categories Grid -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alignmentMode="alignMargins"
+            android:columnCount="2"
+            android:columnOrderPreserved="false"
+            android:rowCount="3"
+            android:useDefaultMargins="true">
+
+            <!-- Category 1: Raising Kids -->
+            <LinearLayout
+                style="@style/CategoryCard"
+                android:onClick="onCategoryClicked"
+                android:tag="raising_kid">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_kids" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="Raising Kids"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Category 2: Living Arrangement -->
+            <LinearLayout
+                style="@style/CategoryCard"
+                android:onClick="onCategoryClicked"
+                android:tag="living_arrangement">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_home" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="Living Arrangement"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Category 3: Ageing -->
+            <LinearLayout
+                style="@style/CategoryCard"
+                android:onClick="onCategoryClicked"
+                android:tag="ageing">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_ageing" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="Ageing"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Category 4: Work -->
+            <LinearLayout
+                style="@style/CategoryCard"
+                android:onClick="onCategoryClicked"
+                android:tag="work">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_work" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="Work"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Category 5: Education -->
+            <LinearLayout
+                style="@style/CategoryCard"
+                android:onClick="onCategoryClicked"
+                android:tag="education">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_education" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="Education"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Category 6: Health -->
+            <LinearLayout
+                style="@style/CategoryCard"
+                android:onClick="onCategoryClicked"
+                android:tag="health">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_health" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="Health"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+        </GridLayout>
+
+    </LinearLayout>
+</ScrollView>
+
+
+
