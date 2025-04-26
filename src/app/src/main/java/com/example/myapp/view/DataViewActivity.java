@@ -1,8 +1,6 @@
 package com.example.myapp.view;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.*;
@@ -35,16 +33,6 @@ public class DataViewActivity extends AppCompatActivity implements DataObserver 
         // Initialize the adapter with the current data list
         adapter = new DataItemAdapter(this, repository.getDataList());
         listViewData.setAdapter(adapter);
-
-        // move into DetailActivity
-        listViewData.setOnItemClickListener((parent, view, position, id) -> {
-            DataItem clicked = adapter.getItem(position);
-            if (clicked != null) {
-                Intent intent = new Intent(DataViewActivity.this, DetailActivity.class);
-                intent.putExtra(DetailActivity.EXTRA_ITEM_ID, clicked.getId());
-                startActivity(intent);
-            }
-        });
 
         // Start the data streaming process
         repository.startStreaming(3000);
