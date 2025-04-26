@@ -78,7 +78,7 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
 
         if (id == R.id.card_profile) {
             // Navigate to profile page
-            //intent = new Intent(this, ProfileActivity.class);
+            intent = new Intent(this, Profile_activity.class);
         } else if (id == R.id.card_feedback) {
             // Navigate to feedback page
             intent = new Intent(this, MyFeedback_Activity.class);
