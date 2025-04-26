@@ -1,4 +1,4 @@
-package com.example.myapp.view;
+package com.example.myapp.view.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -12,6 +12,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.myapp.R;
+import com.example.myapp.view.activity.RegulationsActivity;
 
 public class BrowseActivity extends AppCompatActivity {
 

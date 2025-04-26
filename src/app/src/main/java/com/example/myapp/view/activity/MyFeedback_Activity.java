@@ -1,4 +1,4 @@
-package com.example.myapp.view;
+package com.example.myapp.view.activity;
 
 import android.os.Bundle;
 import android.view.MenuItem;
@@ -17,6 +17,7 @@ import com.example.myapp.model.DataItem;
 import com.example.myapp.model.DataObserver;
 import com.example.myapp.model.DataRepository;
 import com.example.myapp.model.FeedbackData;
+import com.example.myapp.view.DataItemAdapter;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 

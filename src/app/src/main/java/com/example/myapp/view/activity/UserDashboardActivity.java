@@ -1,4 +1,4 @@
-package com.example.myapp.view;
+package com.example.myapp.view.activity;
 
 import android.content.Intent;
 import android.os.Bundle;

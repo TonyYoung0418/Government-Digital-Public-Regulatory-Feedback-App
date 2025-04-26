@@ -1,4 +1,4 @@
-package com.example.myapp.view;
+package com.example.myapp.view.activity;
 
 import android.os.Bundle;
 import android.widget.Toast;

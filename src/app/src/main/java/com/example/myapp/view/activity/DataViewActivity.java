@@ -1,4 +1,4 @@
-package com.example.myapp.view;
+package com.example.myapp.view.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
@@ -7,6 +7,9 @@ import android.widget.*;
 
 import com.example.myapp.R;
 import com.example.myapp.model.*;
+import com.example.myapp.model.DataObserver;
+import com.example.myapp.model.DataRepository;
+import com.example.myapp.view.DataItemAdapter;
 
 import java.util.List;
 

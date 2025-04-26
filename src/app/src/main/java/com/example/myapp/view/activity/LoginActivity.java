@@ -1,4 +1,4 @@
-package com.example.myapp.view;
+package com.example.myapp.view.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
@@ -43,8 +43,8 @@ public class LoginActivity extends AppCompatActivity {
 
                 // Check user type and navigate to appropriate screen
                 if (isAdmin(username)) {
-                    // Admin user navigates to admin interface
-                    startActivity(new Intent(LoginActivity.this, DataViewActivity.class));
+                    // Admin user navigates to admin dashboard
+                    startActivity(new Intent(LoginActivity.this, AdminDashboardActivity.class));
                 } else {
                     // Regular user navigates to user dashboard
                     startActivity(new Intent(LoginActivity.this, UserDashboardActivity.class));
