@@ -57,6 +57,7 @@
 
     <!-- Hint text -->
     <TextView
+        android:id="@+id/textViewHint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Enter a regulation ID to search"
@@ -64,5 +65,14 @@
         android:textColor="#757575"
         android:gravity="center"
         android:layout_marginTop="16dp" />
+
+    <!-- RecyclerView for regulations -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewRegulations"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp" />
 
 </LinearLayout>
