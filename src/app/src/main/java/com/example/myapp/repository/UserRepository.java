@@ -5,7 +5,7 @@ import android.util.Log;
 
 import com.example.myapp.data.DataParser;
 import com.example.myapp.data.DataSource;
-import com.example.myapp.data.DataSourceFactory;
+import com.example.myapp.factory_observer.DataSourceFactory;
 import com.example.myapp.data.UserLoginDataParser;
 import com.example.myapp.model.UserLoginData;
 import java.util.List;

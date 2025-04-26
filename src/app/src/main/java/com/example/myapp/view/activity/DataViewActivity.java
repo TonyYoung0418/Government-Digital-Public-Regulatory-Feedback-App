@@ -7,8 +7,8 @@ import android.widget.*;
 
 import com.example.myapp.R;
 import com.example.myapp.model.*;
-import com.example.myapp.model.DataObserver;
-import com.example.myapp.model.DataRepository;
+import com.example.myapp.factory_observer.DataObserver;
+import com.example.myapp.repository.DataRepository;
 import com.example.myapp.view.adapter.DataItemAdapter;
 
 import java.util.List;

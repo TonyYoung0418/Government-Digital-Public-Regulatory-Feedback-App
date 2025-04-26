@@ -2,10 +2,13 @@ package com.example.myapp.repository;
 
 import android.content.Context;
 import com.example.myapp.data.DataParser;
-import com.example.myapp.data.DataSourceFactory;
-import com.example.myapp.data.DataSourceFactory.SourceType;
+import com.example.myapp.factory_observer.DataSourceFactory;
+import com.example.myapp.factory_observer.DataSourceFactory.SourceType;
 import com.example.myapp.data.FeedbackDataParser;
 import com.example.myapp.model.FeedbackData1;
+
+import org.w3c.dom.Element;
+
 import java.util.List;
 
 /**
@@ -16,7 +19,12 @@ public class FeedbackRepositoryXml {
     private final List<FeedbackData1> cache;
 
     private FeedbackRepositoryXml(Context context, String fileName) {
-        DataParser<FeedbackData1> parser = new FeedbackDataParser();
+        DataParser<FeedbackData1> parser = new DataParser<>() {
+            @Override
+            public FeedbackData1 parse(Element element) {
+                return null;
+            }
+        };
         this.cache = DataSourceFactory.create(
                 SourceType.FILE,
                 context.getApplicationContext(),

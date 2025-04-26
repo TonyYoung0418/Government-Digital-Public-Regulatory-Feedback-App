@@ -68,7 +68,8 @@ public class RegulationAdapter extends RecyclerView.Adapter<RegulationAdapter.Re
         public void bind(final RegulationData regulation, final OnItemClickListener listener) {
             textRegulationId.setText(String.valueOf(regulation.getId()));
             textRegulationName.setText(regulation.getRegulationName());
-            textCategory.setText(String.valueOf(regulation.getCategoryID())); // 临时使用ID显示，后续可从分类库获取分类名称
+//            textCategory.setText(String.valueOf(regulation.getCategoryID())); //show ID (Not Good)
+            textCategory.setText(getCategoryNameById(regulation.getCategoryID())); //show name
             textContent.setText(regulation.getContent());
 
             itemView.setOnClickListener(v -> {
@@ -76,6 +77,25 @@ public class RegulationAdapter extends RecyclerView.Adapter<RegulationAdapter.Re
                     listener.onItemClick(regulation);
                 }
             });
+        }
+
+        private String getCategoryNameById(int categoryId) {
+            switch (categoryId) {
+                case 1:
+                    return "Raising Kids";
+                case 2:
+                    return "Living Arrangement";
+                case 3:
+                    return "Ageing";
+                case 4:
+                    return "Work";
+                case 5:
+                    return "Education";
+                case 6:
+                    return "Health";
+                default:
+                    return "Unknown";
+            }
         }
     }
 }

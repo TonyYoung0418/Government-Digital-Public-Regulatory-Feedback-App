@@ -2,8 +2,8 @@ package com.example.myapp.repository;
 
 import android.content.Context;
 import com.example.myapp.data.DataParser;
-import com.example.myapp.data.DataSourceFactory;
-import com.example.myapp.data.DataSourceFactory.SourceType;
+import com.example.myapp.factory_observer.DataSourceFactory;
+import com.example.myapp.factory_observer.DataSourceFactory.SourceType;
 import com.example.myapp.data.CategoryDataParser;
 import com.example.myapp.model.CategoryData;
 import java.util.List;
