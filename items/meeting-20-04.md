@@ -118,6 +118,7 @@ login with their real name, etc.
 
 ## Scribe Rotation
 The following dictates who will scribe in this and the next meeting.
+| Chengxu Yang|
 | Yijia Wang|
 | :---: |
 | Yixiao Zhao |

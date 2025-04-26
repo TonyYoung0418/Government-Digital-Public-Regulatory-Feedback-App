@@ -2,7 +2,9 @@ package com.example.myapp.view;
 
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.ListView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,6 +18,7 @@ import com.example.myapp.model.DataObserver;
 import com.example.myapp.model.DataRepository;
 import com.example.myapp.model.FeedbackData;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.List;
 
@@ -51,6 +54,18 @@ public class MyFeedback_Activity extends AppCompatActivity implements DataObserv
         List<FeedbackData> initial = DataRepository.getInstance().getDataList();
         adapter = new DataItemAdapter(this, initial);
         listView.setAdapter(adapter);
+
+        // Set up FAB for adding new feedback
+        FloatingActionButton fab = findViewById(R.id.fabAddFeedback);
+        fab.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // You could launch activity to add new feedback here
+                Toast.makeText(MyFeedback_Activity.this,
+                        "Add new feedback",
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
 
         // Register as observer for new data and start streaming every 3 seconds
         DataRepository.getInstance().registerObserver(this);
