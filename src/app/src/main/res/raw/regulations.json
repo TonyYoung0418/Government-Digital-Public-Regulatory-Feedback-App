@@ -1,307 +1,307 @@
 {
   "regulations": [
     {
-      "regulationID": 10000,
+      "regulationID": 20000,
       "regulationName": "Childcare Subsidy Reform",
       "category": "Raising kids",
       "content": "Expand government childcare subsidies to part-time and casual workers with incomes below $60,000, effective July 2026."
     },
     {
-      "regulationID": 10001,
+      "regulationID": 20001,
       "regulationName": "Parental Leave Extension",
       "category": "Raising kids",
       "content": "Extend paid parental leave entitlement from 18 to 26 weeks for both parents combined, phased in over two years."
     },
     {
-      "regulationID": 10002,
+      "regulationID": 20002,
       "regulationName": "Home Share Policy",
       "category": "Living Arrangement",
       "content": "Provide tax deductions up to $5,000 annually for homeowners who rent rooms to elderly tenants."
     },
     {
-      "regulationID": 10003,
+      "regulationID": 20003,
       "regulationName": "Senior Housing Standards",
       "category": "Ageing",
       "content": "Mandate all new senior housing developments to include wheelchair-accessible entrances, grab bars, and emergency alert systems by 2027."
     },
     {
-      "regulationID": 10004,
+      "regulationID": 20004,
       "regulationName": "Workplace Flexibility Act",
       "category": "Work",
       "content": "Require companies with 50+ employees to provide flexible hours and telework options to caregivers and parents."
     },
     {
-      "regulationID": 10005,
+      "regulationID": 20005,
       "regulationName": "Remote Work Safety Standards",
       "category": "Work",
       "content": "Introduce minimum ergonomic and cybersecurity requirements for home office setups subsidized by employers."
     },
     {
-      "regulationID": 10006,
+      "regulationID": 20006,
       "regulationName": "Education Accessibility Initiative",
       "category": "Education",
       "content": "Fund assistive technologies such as screen readers and captioning tools in all public schools by 2028."
     },
     {
-      "regulationID": 10007,
+      "regulationID": 20007,
       "regulationName": "University Affordability Framework",
       "category": "Education",
       "content": "Limit public university annual tuition increases to 2% to ensure affordability for low- and middle-income families."
     },
     {
-      "regulationID": 10008,
+      "regulationID": 20008,
       "regulationName": "Mental Health in Schools Program",
       "category": "Health",
       "content": "Mandate a 1:500 counselor-to-student ratio in primary and secondary public schools by 2027."
     },
     {
-      "regulationID": 10009,
+      "regulationID": 20009,
       "regulationName": "Preventative Health Check Initiative",
       "category": "Health",
       "content": "Offer free annual health screenings (blood pressure, cholesterol, diabetes) to citizens over 40 at community clinics."
     },
     {
-      "regulationID": 10010,
+      "regulationID": 20010,
       "regulationName": "Foster Care Support Reform",
       "category": "Raising kids",
       "content": "Increase foster care monthly stipends by 20% and provide college tuition waivers for foster youth."
     },
     {
-      "regulationID": 10011,
+      "regulationID": 20011,
       "regulationName": "Rental Law Reform",
       "category": "Living Arrangement",
       "content": "Standardize rental lease agreements and require landlords to provide a 60-day notice for evictions without cause."
     },
     {
-      "regulationID": 10012,
+      "regulationID": 20012,
       "regulationName": "Pension Scheme Adjustment",
       "category": "Ageing",
       "content": "Index public pension payments to CPI inflation annually beginning in 2025."
     },
     {
-      "regulationID": 10013,
+      "regulationID": 20013,
       "regulationName": "Employee Retraining Program",
       "category": "Work",
       "content": "Subsidize certification programs for workers displaced by automation, focusing on healthcare and green technology sectors."
     },
     {
-      "regulationID": 10014,
+      "regulationID": 20014,
       "regulationName": "Universal Preschool Initiative",
       "category": "Education",
       "content": "Guarantee free public preschool for all children aged 3-5 by the year 2030."
     },
     {
-      "regulationID": 10015,
+      "regulationID": 20015,
       "regulationName": "Vaccination Access Regulation",
       "category": "Health",
       "content": "Deploy mobile vaccination clinics to rural towns under 10,000 residents and subsidize vaccines for all citizens."
     },
     {
-      "regulationID": 10016,
+      "regulationID": 20016,
       "regulationName": "Child Nutrition Expansion Act",
       "category": "Raising kids",
       "content": "Expand eligibility for free and reduced school meals to children in households earning up to 250% of the poverty line."
     },
     {
-      "regulationID": 10017,
+      "regulationID": 20017,
       "regulationName": "Affordable Housing Initiative",
       "category": "Living Arrangement",
       "content": "Fund construction of 50,000 affordable housing units in metropolitan areas over the next 5 years."
     },
     {
-      "regulationID": 10018,
+      "regulationID": 20018,
       "regulationName": "Senior Employment Protection",
       "category": "Ageing",
       "content": "Prohibit mandatory retirement ages except where job requirements demand physical fitness (e.g., fire and rescue workers)."
     },
     {
-      "regulationID": 10019,
+      "regulationID": 20019,
       "regulationName": "Freelancer Rights Act",
       "category": "Work",
       "content": "Require written contracts, prompt payment terms, and protection against wrongful termination for freelance workers."
     },
     {
-      "regulationID": 10020,
+      "regulationID": 20020,
       "regulationName": "STEM Education Expansion",
       "category": "Education",
       "content": "Invest $100 million over four years in robotics, coding, and science labs for rural and low-income schools."
     },
     {
-      "regulationID": 10021,
+      "regulationID": 20021,
       "regulationName": "Universal Healthcare Access",
       "category": "Health",
       "content": "Expand public healthcare coverage to include mental health therapy and dental care services for all citizens."
     },
     {
-      "regulationID": 10022,
+      "regulationID": 20022,
       "regulationName": "Early Literacy Campaign",
       "category": "Raising kids",
       "content": "Launch community-based literacy workshops for children under 6, aiming to reach 80% participation by 2028."
     },
     {
-      "regulationID": 10023,
+      "regulationID": 20023,
       "regulationName": "Short-term Rental Licensing",
       "category": "Living Arrangement",
       "content": "Require licensing and safety inspections for all properties listed on short-term rental platforms like Airbnb."
     },
     {
-      "regulationID": 10024,
+      "regulationID": 20024,
       "regulationName": "Elderly Transportation Assistance",
       "category": "Ageing",
       "content": "Offer free public transit passes for citizens aged 65+ and subsidize on-demand ride services for seniors."
     },
     {
-      "regulationID": 10025,
+      "regulationID": 20025,
       "regulationName": "Remote Work Tax Deduction",
       "category": "Work",
       "content": "Allow a flat $2,000 annual deduction for home office expenses without itemized receipts."
     },
     {
-      "regulationID": 10026,
+      "regulationID": 20026,
       "regulationName": "School Mental Health Curriculum",
       "category": "Education",
       "content": "Integrate mental health awareness education into mandatory health classes from grade 5 onwards."
     },
     {
-      "regulationID": 10027,
+      "regulationID": 20027,
       "regulationName": "Public Health Data Transparency",
       "category": "Health",
       "content": "Require hospitals and health departments to publish anonymized patient outcome data monthly."
     },
     {
-      "regulationID": 10028,
+      "regulationID": 20028,
       "regulationName": "Child Protection Act Update",
       "category": "Raising kids",
       "content": "Mandate training for teachers, doctors, and social workers in recognizing and reporting child abuse."
     },
     {
-      "regulationID": 10029,
+      "regulationID": 20029,
       "regulationName": "Tenant Dispute Resolution Program",
       "category": "Living Arrangement",
       "content": "Create a free mediation service for tenant-landlord disputes to reduce reliance on court proceedings."
     },
     {
-      "regulationID": 10030,
+      "regulationID": 20030,
       "regulationName": "Caregiver Support Program",
       "category": "Ageing",
       "content": "Offer monthly stipends and respite services to family caregivers providing full-time eldercare."
     },
     {
-      "regulationID": 10031,
+      "regulationID": 20031,
       "regulationName": "Gig Economy Worker Rights",
       "category": "Work",
       "content": "Introduce minimum wage protections and sick leave entitlements for gig economy workers."
     },
     {
-      "regulationID": 10032,
+      "regulationID": 20032,
       "regulationName": "Online Learning Quality Standards",
       "category": "Education",
       "content": "Set accreditation standards and performance benchmarks for online education providers."
     },
     {
-      "regulationID": 10033,
+      "regulationID": 20033,
       "regulationName": "Vaccination Record Digitalization",
       "category": "Health",
       "content": "Create a secure, centralized digital vaccination record accessible by citizens and healthcare providers."
     },
     {
-      "regulationID": 10034,
+      "regulationID": 20034,
       "regulationName": "Youth Employment Subsidy",
       "category": "Work",
       "content": "Subsidize wages for businesses hiring employees aged 18-25 for apprenticeships or internships."
     },
     {
-      "regulationID": 10035,
+      "regulationID": 20035,
       "regulationName": "School Meal Quality Improvement",
       "category": "Raising kids",
       "content": "Mandate higher nutritional standards for all school-provided lunches."
     },
     {
-      "regulationID": 10036,
+      "regulationID": 20036,
       "regulationName": "Senior Health Outreach Program",
       "category": "Ageing",
       "content": "Launch mobile health clinics offering free annual check-ups for citizens over 70."
     },
     {
-      "regulationID": 10037,
+      "regulationID": 20037,
       "regulationName": "Workplace Mental Health Standards",
       "category": "Work",
       "content": "Require companies with over 100 employees to provide mental health support programs and counseling access."
     },
     {
-      "regulationID": 10038,
+      "regulationID": 20038,
       "regulationName": "Accessible Public Transport Initiative",
       "category": "Living Arrangement",
       "content": "Ensure all new public transport vehicles meet accessibility standards by 2028."
     },
     {
-      "regulationID": 10039,
+      "regulationID": 20039,
       "regulationName": "Financial Literacy in Schools",
       "category": "Education",
       "content": "Introduce compulsory financial literacy education for students from grades 7 to 12."
     },
     {
-      "regulationID": 10040,
+      "regulationID": 20040,
       "regulationName": "Nutrition Label Modernization",
       "category": "Health",
       "content": "Revise food labeling regulations to display added sugar and trans fat percentages prominently."
     },
     {
-      "regulationID": 10041,
+      "regulationID": 20041,
       "regulationName": "Parenting Support Workshops",
       "category": "Raising kids",
       "content": "Provide free parenting skills workshops in community centers nationwide."
     },
     {
-      "regulationID": 10042,
+      "regulationID": 20042,
       "regulationName": "First-Time Homebuyer Assistance",
       "category": "Living Arrangement",
       "content": "Introduce grants and low-interest loans for first-time homebuyers earning under $90,000."
     },
     {
-      "regulationID": 10043,
+      "regulationID": 20043,
       "regulationName": "Retirement Savings Match Program",
       "category": "Ageing",
       "content": "Implement a government matching scheme for low-income workers' retirement contributions."
     },
     {
-      "regulationID": 10044,
+      "regulationID": 20044,
       "regulationName": "Workplace Diversity Incentives",
       "category": "Work",
       "content": "Offer tax breaks to companies achieving diversity benchmarks in hiring practices."
     },
     {
-      "regulationID": 10045,
+      "regulationID": 20045,
       "regulationName": "University Mental Health Fund",
       "category": "Education",
       "content": "Establish a fund to expand mental health services on university campuses."
     },
     {
-      "regulationID": 10046,
+      "regulationID": 20046,
       "regulationName": "Childhood Obesity Prevention Program",
       "category": "Health",
       "content": "Ban junk food advertising targeting children and fund school fitness initiatives."
     },
     {
-      "regulationID": 10047,
+      "regulationID": 20047,
       "regulationName": "National After-School Care Expansion",
       "category": "Raising kids",
       "content": "Fund the expansion of after-school programs in low-income neighborhoods."
     },
     {
-      "regulationID": 10048,
+      "regulationID": 20048,
       "regulationName": "Affordable Senior Housing Grants",
       "category": "Living Arrangement",
       "content": "Provide construction grants to developers building affordable senior housing units."
     },
     {
-      "regulationID": 10049,
+      "regulationID": 20049,
       "regulationName": "Healthy Aging Public Awareness Campaign",
       "category": "Ageing",
       "content": "Launch a national campaign promoting exercise, healthy eating, and social engagement for seniors."
     },
     {
-      "regulationID": 10050,
+      "regulationID": 20050,
       "regulationName": "Universal Paid Sick Leave",
       "category": "Work",
       "content": "Guarantee 10 days of paid sick leave annually for all employees, including part-time and casual workers."
