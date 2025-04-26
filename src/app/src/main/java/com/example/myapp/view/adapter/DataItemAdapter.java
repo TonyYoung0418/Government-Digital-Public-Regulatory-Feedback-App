@@ -1,4 +1,4 @@
-package com.example.myapp.view;
+package com.example.myapp.view.adapter;
 
 import android.content.Context;
 import android.util.Log;

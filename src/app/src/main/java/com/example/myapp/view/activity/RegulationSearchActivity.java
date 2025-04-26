@@ -22,20 +22,20 @@ public class RegulationSearchActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_regulation_search);
 
-        // 初始化工具栏
+        // Initialize toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setDisplayShowHomeEnabled(true);
 
-        // 初始化视图
+        // Initialize views
         editTextSearch = findViewById(R.id.editTextSearch);
         buttonClear = findViewById(R.id.buttonClear);
 
-        // 初始状态设置
+        // Set initial state
         buttonClear.setVisibility(View.GONE);
 
-        // 搜索框文本变化监听
+        // Search input text change listener
         editTextSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -43,7 +43,7 @@ public class RegulationSearchActivity extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // 根据搜索框是否有文本来显示/隐藏清除按钮
+                // Show/hide clear button based on search input
                 buttonClear.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
             }
 
@@ -52,10 +52,10 @@ public class RegulationSearchActivity extends AppCompatActivity {
             }
         });
 
-        // 清除按钮点击事件
+        // Clear button click event
         buttonClear.setOnClickListener(v -> {
             editTextSearch.setText("");
-            // 隐藏清除按钮
+            // Hide clear button
             buttonClear.setVisibility(View.GONE);
         });
     }

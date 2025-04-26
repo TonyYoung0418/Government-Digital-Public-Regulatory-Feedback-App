@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:background="#F5F5F5">
 
-    <!-- 工具栏 -->
+    <!-- Toolbar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -16,7 +16,7 @@
         app:title="User ID Search"
         app:titleTextColor="#212121" />
 
-    <!-- 搜索区域 -->
+    <!-- Search section -->
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -55,7 +55,7 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- 提示文本 -->
+    <!-- Hint text -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

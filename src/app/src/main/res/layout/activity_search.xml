@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:background="#F5F5F5">
 
-    <!-- 工具栏 - 使用系统默认返回图标 -->
+    <!-- Toolbar with system default back icon -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -16,7 +16,7 @@
         app:title="Search Regulations"
         app:titleTextColor="#212121" />
 
-    <!-- 搜索区域 -->
+    <!-- Search section -->
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -55,7 +55,7 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- 初始状态提示 -->
+    <!-- Initial state prompt -->
     <LinearLayout
         android:id="@+id/layoutInitialState"
         android:layout_width="match_parent"
