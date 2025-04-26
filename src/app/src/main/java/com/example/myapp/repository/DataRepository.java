@@ -7,10 +7,10 @@ import android.util.Log;
 
 import com.example.myapp.data.DataParser;
 import com.example.myapp.data.DataSource;
-import com.example.myapp.data.DataSourceFactory;
+import com.example.myapp.factory_observer.DataSourceFactory;
 import com.example.myapp.data.FeedbackDataParser;
 import com.example.myapp.model.DataItem;
-import com.example.myapp.model.DataObserver;
+import com.example.myapp.factory_observer.DataObserver;
 import com.example.myapp.model.FeedbackData;
 import com.example.myapp.util.AVLTree;
 import java.util.ArrayList;

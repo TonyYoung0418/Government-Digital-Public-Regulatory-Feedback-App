@@ -42,10 +42,32 @@ public class BrowseActivity extends AppCompatActivity {
     }
 
     public void onCategoryClicked(View view) {
-        String category = (String) view.getTag();
+        String tag = (String) view.getTag();
+        int categoryID = -1;
+
+        switch (tag) {
+            case "raising_kid":
+                categoryID = 1;
+                break;
+            case "living_arrangement":
+                categoryID = 2;
+                break;
+            case "ageing":
+                categoryID = 3;
+                break;
+            case "work":
+                categoryID = 4;
+                break;
+            case "education":
+                categoryID = 5;
+                break;
+            case "health":
+                categoryID = 6;
+                break;
+        }
 
         Intent intent = new Intent(this, RegulationsActivity.class);
-        intent.putExtra("category", category);
+        intent.putExtra("categoryID", categoryID);
         startActivity(intent);
     }
 

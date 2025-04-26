@@ -8,8 +8,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 import com.example.myapp.R;  // Imports the automatically generated R resource class
-import com.example.myapp.data.UserRepository;
-import com.example.myapp.model.DataRepository;
+import com.example.myapp.repository.UserRepository;
+import com.example.myapp.repository.DataRepository;
 
 public class LoginActivity extends AppCompatActivity {
     private EditText editTextUsername;

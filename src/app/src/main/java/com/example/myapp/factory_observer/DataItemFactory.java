@@ -1,4 +1,4 @@
-package com.example.myapp.factory;
+package com.example.myapp.factory_observer;
 
 import com.example.myapp.model.*;
 import java.time.LocalDateTime;

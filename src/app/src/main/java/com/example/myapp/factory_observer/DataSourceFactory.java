@@ -1,6 +1,11 @@
-package com.example.myapp.data;
+package com.example.myapp.factory_observer;
 
 import android.content.Context;
+
+import com.example.myapp.data.DataParser;
+import com.example.myapp.data.DataSource;
+import com.example.myapp.data.StreamDataSource;
+import com.example.myapp.data.XmlDataSource;
 import com.example.myapp.model.DataItem;
 
 /**
