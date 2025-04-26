@@ -17,7 +17,7 @@ import com.example.myapp.model.DataItem;
 import com.example.myapp.model.DataObserver;
 import com.example.myapp.model.DataRepository;
 import com.example.myapp.model.FeedbackData;
-import com.example.myapp.view.DataItemAdapter;
+import com.example.myapp.view.adapter.DataItemAdapter;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
