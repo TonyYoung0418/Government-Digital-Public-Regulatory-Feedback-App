@@ -1,31 +1,74 @@
 package com.example.myapp.data;
 
-import org.w3c.dom.Element;
-import org.w3c.dom.NodeList;
-import com.example.myapp.model.RegulationData;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Parser implementation to convert an XML element into a RegulationData instance.
- */
-public class RegulationDataParser implements DataParser<RegulationData> {
-    @Override
-    public RegulationData parse(Element e) {
-        int regulationID = Integer.parseInt(e.getElementsByTagName("id").item(0).getTextContent());
-        String regulationName = e.getElementsByTagName("name").item(0).getTextContent();
-        int categoryID = Integer.parseInt(e.getElementsByTagName("category_id").item(0).getTextContent());
-        String content = e.getElementsByTagName("content").item(0).getTextContent();
+import com.example.myapp.model.RegulationData;
+import com.example.myapp.util.CategoryMapper;
 
-        // Parse feedback IDs if available
-        List<Integer> feedbackIDList = new ArrayList<>();
-        NodeList feedbackIDElements = e.getElementsByTagName("feedback_id");
-        for (int i = 0; i < feedbackIDElements.getLength(); i++) {
-            int fbID = Integer.parseInt(feedbackIDElements.item(i).getTextContent());
-            feedbackIDList.add(fbID);
+/**
+ * Parser for Regulation data in JSON format.
+ */
+public class RegulationDataParser implements JsonDataParser<RegulationData> {
+
+    /**
+     * Parse a single JSONObject into a RegulationData object.
+     * @param jsonObject JSON object containing regulation data
+     * @return RegulationData instance, or null if parsing fails
+     */
+    @Override
+    public RegulationData parse(JSONObject jsonObject) {
+        try {
+            int id = jsonObject.getInt("regulationID");
+            String name = jsonObject.getString("regulationName");
+            String categoryStr = jsonObject.getString("category");
+            String content = jsonObject.getString("content");
+
+            // Convert category name to its ID using CategoryMapper
+            int categoryId = CategoryMapper.getCategoryId(categoryStr);
+
+            // Create an empty list to hold feedback IDs
+            List<Integer> feedbackList = new ArrayList<>();
+
+            // If there is feedback data in JSON, parse it
+            if (jsonObject.has("feedbacks")) {
+                JSONArray feedbackArray = jsonObject.getJSONArray("feedbacks");
+                for (int i = 0; i < feedbackArray.length(); i++) {
+                    feedbackList.add(feedbackArray.getInt(i));
+                }
+            }
+
+            return new RegulationData(id, name, categoryId, content, feedbackList);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    /**
+     * Parse a JSONArray containing multiple regulation objects.
+     * @param jsonArray JSON array of regulation objects
+     * @return List of RegulationData instances
+     */
+    public List<RegulationData> parseArray(JSONArray jsonArray) {
+        List<RegulationData> regulationList = new ArrayList<>();
+
+        try {
+            for (int i = 0; i < jsonArray.length(); i++) {
+                JSONObject regulationObject = jsonArray.getJSONObject(i);
+                RegulationData regulation = parse(regulationObject);
+                if (regulation != null) {
+                    regulationList.add(regulation);
+                }
+            }
+        } catch (JSONException e) {
+            e.printStackTrace();
         }
 
-        return new RegulationData(regulationID, regulationName, categoryID, content, feedbackIDList);
+        return regulationList;
     }
 }
