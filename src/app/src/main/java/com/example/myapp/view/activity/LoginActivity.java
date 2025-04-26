@@ -69,7 +69,6 @@ public class LoginActivity extends AppCompatActivity {
         // Example: Admin usernames contain "admin"
         return username.toLowerCase().contains("admin");
 
-        // Alternative: If UserRepository provides role information
-        // return UserRepository.getInstance().getUserRole(username).equals("admin");
+
     }
 }
