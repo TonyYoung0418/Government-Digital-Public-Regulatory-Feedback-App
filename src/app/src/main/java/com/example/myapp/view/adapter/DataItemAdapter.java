@@ -68,6 +68,7 @@ public class DataItemAdapter extends BaseAdapter {
                 + " | Regulation ID: " + item.getRegulation_id());
         textFeedback.setText("Feedback: " + item.getFeedback());
 
+
         return itemView;
     }
 }

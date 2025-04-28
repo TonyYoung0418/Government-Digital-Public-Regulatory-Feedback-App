@@ -31,18 +31,7 @@ public class RegulationDataParser implements JsonDataParser<RegulationData> {
             // Convert category name to its ID using CategoryMapper
             int categoryId = CategoryMapper.getCategoryId(categoryStr);
 
-            // Create an empty list to hold feedback IDs
-            List<Integer> feedbackList = new ArrayList<>();
-
-            // If there is feedback data in JSON, parse it
-            if (jsonObject.has("feedbacks")) {
-                JSONArray feedbackArray = jsonObject.getJSONArray("feedbacks");
-                for (int i = 0; i < feedbackArray.length(); i++) {
-                    feedbackList.add(feedbackArray.getInt(i));
-                }
-            }
-
-            return new RegulationData(id, name, categoryId, content, feedbackList);
+            return new RegulationData(id, name, categoryId, content);
         } catch (JSONException e) {
             e.printStackTrace();
             return null;

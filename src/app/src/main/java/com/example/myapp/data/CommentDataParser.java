@@ -15,14 +15,14 @@ public class CommentDataParser implements DataParser<CommentData> {
     @Override
     public CommentData parse(Element e) {
         int commentID = Integer.parseInt(e.getElementsByTagName("id").item(0).getTextContent());
-        int feedbackID = Integer.parseInt(e.getElementsByTagName("feedback_id").item(0).getTextContent());
+        int feedbackID = Integer.parseInt(e.getElementsByTagName("feedbackID").item(0).getTextContent());
         String content = e.getElementsByTagName("content").item(0).getTextContent();
 
         // Parse the timestamp from ISO format
         String timestampStr = e.getElementsByTagName("timestamp").item(0).getTextContent();
         LocalDateTime timestamp = LocalDateTime.parse(timestampStr, DATE_FORMATTER);
 
-        int userID = Integer.parseInt(e.getElementsByTagName("user_id").item(0).getTextContent());
+        int userID = Integer.parseInt(e.getElementsByTagName("userID").item(0).getTextContent());
 
         return new CommentData(commentID, feedbackID, content, timestamp, userID);
     }

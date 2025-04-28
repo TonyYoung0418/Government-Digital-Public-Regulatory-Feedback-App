@@ -13,7 +13,6 @@ public class FeedbackData1 extends DataItem {
     private boolean isPublic;
     private LocalDateTime timestamp;
     private int userID;
-    private UserData user;
     private List<CommentData> comments = new ArrayList<>();
 
     /**
@@ -25,22 +24,19 @@ public class FeedbackData1 extends DataItem {
      * @param isPublic   whether this feedback is publicly visible
      * @param timestamp  when the feedback was created
      * @param userID     the ID of the author
-     * @param user       the UserData of the author
      */
     public FeedbackData1(int feedbackID,
                         int regulationID,
                         String content,
                         boolean isPublic,
                         LocalDateTime timestamp,
-                        int userID,
-                        UserData user) {
+                        int userID) {
         super(feedbackID);
         this.regulationID = regulationID;
         this.content    = content;
         this.isPublic   = isPublic;
         this.timestamp  = timestamp;
         this.userID     = userID;
-        this.user       = user;
     }
 
     // --- Getters & Setters ---
@@ -85,22 +81,9 @@ public class FeedbackData1 extends DataItem {
         this.userID = userID;
     }
 
-    public UserData getUser() {
-        return user;
-    }
 
-    public void setUser(UserData user) {
-        this.user = user;
-    }
 
-    /**
-     * Adds a comment to this feedback.
-     *
-     * @param comment the CommentData to add
-     */
-    public void addComment(CommentData comment) {
-        comments.add(comment);
-    }
+
 
     /**
      * @return the list of comments on this feedback
@@ -118,8 +101,6 @@ public class FeedbackData1 extends DataItem {
                 ", isPublic=" + isPublic +
                 ", timestamp=" + timestamp +
                 ", userID=" + userID +
-                ", user=" + user +
-                ", comments=" + comments +
                 '}';
     }
 }

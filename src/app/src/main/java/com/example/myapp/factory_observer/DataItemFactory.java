@@ -54,16 +54,14 @@ public final class DataItemFactory {
                         (Integer) args[0],
                         (String) args[1],
                         (String) args[2],
-                        (String) args[3],
-                        (List<Integer>) args[4]
+                        (String) args[3]
                 );
             case REGULATION:
                 return (T) new RegulationData(
                         (Integer) args[0],
                         (String) args[1],
                         (Integer) args[2],
-                        (String) args[3],
-                        (List<Integer>) args[4]
+                        (String) args[3]
                 );
             case FEEDBACK:
                 return (T) new FeedbackData1(
@@ -72,8 +70,7 @@ public final class DataItemFactory {
                         (String) args[2],
                         (Boolean) args[3],
                         (LocalDateTime) args[4],
-                        (Integer) args[5],
-                        (UserData) args[6]
+                        (Integer) args[5]
                 );
             case COMMENT:
                 return (T) new CommentData(

@@ -5,7 +5,7 @@ package com.example.myapp.model;
  * Extends the base AccountData.
  */
 public class UserData extends AccountData {
-    private int phoneNum;
+    private long phoneNum;
     private String introduction;
     private boolean profileIsPrivate;
 
@@ -24,7 +24,7 @@ public class UserData extends AccountData {
                     String name,
                     String email,
                     String password,
-                    int phoneNum,
+                    long phoneNum,
                     String introduction,
                     boolean profileIsPrivate) {
         super(accountID, name, email, password);
@@ -35,7 +35,13 @@ public class UserData extends AccountData {
 
     // --- Getters & Setters ---
 
-    public int getPhoneNum() {
+
+    @Override
+    public int getId() {
+        return super.getId();
+    }
+
+    public long getPhoneNum() {
         return phoneNum;
     }
 

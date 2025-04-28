@@ -10,7 +10,6 @@ public class RegulationData extends DataItem {
     private String regulationName;
     private int categoryID;
     private String content;
-    private List<Integer> feedbackIDList = new ArrayList<>();
 
     /**
      * Constructs a new RegulationData.
@@ -23,13 +22,11 @@ public class RegulationData extends DataItem {
     public RegulationData(int regulationID,
                           String regulationName,
                           int categoryID,
-                          String content,
-                          List<Integer> feedbackIDList) {
+                          String content) {
         super(regulationID);
         this.regulationName = regulationName;
         this.categoryID     = categoryID;
         this.content        = content;
-        this.feedbackIDList = feedbackIDList;
     }
 
     // --- Getters & Setters ---
@@ -64,21 +61,6 @@ public class RegulationData extends DataItem {
         this.content = content;
     }
 
-    /**
-     * Adds a feedback entry to this regulation’s feedback list.
-     *
-     * @param fb the FeedbackData to add
-     */
-    public void addFeedback(int fb) {
-        feedbackIDList.add(fb);
-    }
-
-    /**
-     * @return all feedback entries attached to this regulation
-     */
-    public List<Integer> getFeedbacks() {
-        return feedbackIDList;
-    }
 
     @Override
     public String toString() {
@@ -87,7 +69,6 @@ public class RegulationData extends DataItem {
                 ", regulationName='" + regulationName + '\'' +
                 ", categoryID="   + categoryID +
                 ", content='"     + content + '\'' +
-                ", feedbackList=" + feedbackIDList +
                 '}';
     }
 }

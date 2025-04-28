@@ -1,0 +1,51 @@
+package com.example.myapp;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.util.Log;
+
+import com.example.myapp.data.uploader.AdminDataUploader;
+import com.example.myapp.data.uploader.CategoryDataUploader;
+import com.example.myapp.data.uploader.CommentDataUploader;
+import com.example.myapp.data.uploader.Feedback1DataUploader;
+
+import com.example.myapp.data.uploader.RegulationDataUploader;
+import com.example.myapp.data.uploader.UserDataUploader;
+
+public class UploadManager {
+    private static final String PREFS_NAME   = "app_prefs";
+    private static final String KEY_UPLOADED = "feedback_uploaded";
+
+
+    public static void init(Context context) {
+        SharedPreferences prefs =
+                context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        boolean already = prefs.getBoolean(KEY_UPLOADED, false);
+        if (already) {
+            Log.d("UploadManager", "upload to Firestore");
+
+            new AdminDataUploader(context)
+                    .uploadFromXml("admin.xml");
+            Log.d("UploaderManager", "admin success");
+            new UserDataUploader(context)
+                    .uploadFromXml("user.xml");
+            new RegulationDataUploader(context)
+                    .uploadFromJson();
+            new CommentDataUploader(context)
+                    .uploadFromXml("comments.xml");
+            new Feedback1DataUploader(context)
+                    .uploadFromXml("feedback.xml");
+            new CategoryDataUploader(context)
+                    .uploadFromXml("categories.xml");
+
+
+
+
+            prefs.edit()
+                    .putBoolean(KEY_UPLOADED, true)
+                    .apply();
+        } else {
+            Log.d("UploadManager", "have uploaded");
+        }
+    }
+}

@@ -25,6 +25,12 @@ public class AccountData extends DataItem {
 
     // --- Getters and Setters ---
 
+
+    @Override
+    public int getId() {
+        return super.getId();
+    }
+
     /** @return the account holder's name */
     public String getName() {
         return name;

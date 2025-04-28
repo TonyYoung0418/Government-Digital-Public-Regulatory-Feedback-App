@@ -10,7 +10,7 @@ public class AdminDataParser implements DataParser<AdminData> {
     @Override
     public AdminData parse(Element e) {
         int accountID = Integer.parseInt(e.getElementsByTagName("id").item(0).getTextContent());
-        String name = e.getElementsByTagName("name").item(0).getTextContent();
+        String name = e.getElementsByTagName("username").item(0).getTextContent();
         String email = e.getElementsByTagName("email").item(0).getTextContent();
         String password = e.getElementsByTagName("password").item(0).getTextContent();
 
