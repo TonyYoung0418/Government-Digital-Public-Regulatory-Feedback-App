@@ -1,0 +1,101 @@
+<Categories>
+    <CategoryData>
+        <id>11</id>
+        <categoryName>Ageing</categoryName>
+        <imgName>ageing.png</imgName>
+        <description>This category covers 8 policies, including Senior Housing Standards, Pension Scheme Adjustment, Senior Employment Protection, Elderly Transportation Assistance, Caregiver Support Program, Senior Health Outreach Program, Retirement Savings Match Program, and Healthy Aging Public Awareness Campaign.</description>
+        <regulationIDs>
+            <id>20003</id>
+            <id>20012</id>
+            <id>20018</id>
+            <id>20024</id>
+            <id>20030</id>
+            <id>20036</id>
+            <id>20043</id>
+            <id>20049</id>
+        </regulationIDs>
+    </CategoryData>
+    <CategoryData>
+        <id>12</id>
+        <categoryName>Education</categoryName>
+        <imgName>education.png</imgName>
+        <description>This category covers 8 policies, including Education Accessibility Initiative, University Affordability Framework, Universal Preschool Initiative, STEM Education Expansion, School Mental Health Curriculum, Online Learning Quality Standards, Financial Literacy in Schools, and University Mental Health Fund.</description>
+        <regulationIDs>
+            <id>20006</id>
+            <id>20007</id>
+            <id>20014</id>
+            <id>20020</id>
+            <id>20026</id>
+            <id>20032</id>
+            <id>20039</id>
+            <id>20045</id>
+        </regulationIDs>
+    </CategoryData>
+    <CategoryData>
+        <id>13</id>
+        <categoryName>Health</categoryName>
+        <imgName>health.png</imgName>
+        <description>This category covers 8 policies, including Mental Health in Schools Program, Preventative Health Check Initiative, Vaccination Access Regulation, Universal Healthcare Access, Public Health Data Transparency, Vaccination Record Digitalization, Nutrition Label Modernization, and Childhood Obesity Prevention Program.</description>
+        <regulationIDs>
+            <id>20008</id>
+            <id>20009</id>
+            <id>20015</id>
+            <id>20021</id>
+            <id>20027</id>
+            <id>20033</id>
+            <id>20040</id>
+            <id>20046</id>
+        </regulationIDs>
+    </CategoryData>
+    <CategoryData>
+        <id>14</id>
+        <categoryName>Living Arrangement</categoryName>
+        <imgName>living_arrangement.png</imgName>
+        <description>This category covers 8 policies, including Home Share Policy, Rental Law Reform, Affordable Housing Initiative, Short-term Rental Licensing, Tenant Dispute Resolution Program, Accessible Public Transport Initiative, First-Time Homebuyer Assistance, and Affordable Senior Housing Grants.</description>
+        <regulationIDs>
+            <id>20002</id>
+            <id>20011</id>
+            <id>20017</id>
+            <id>20023</id>
+            <id>20029</id>
+            <id>20038</id>
+            <id>20042</id>
+            <id>20048</id>
+        </regulationIDs>
+    </CategoryData>
+    <CategoryData>
+        <id>15</id>
+        <categoryName>Raising kids</categoryName>
+        <imgName>raising_kids.png</imgName>
+        <description>This category covers 9 policies, including Childcare Subsidy Reform, Parental Leave Extension, Foster Care Support Reform, Child Nutrition Expansion Act, Early Literacy Campaign, Child Protection Act Update, School Meal Quality Improvement, Parenting Support Workshops, and National After-School Care Expansion.</description>
+        <regulationIDs>
+            <id>20000</id>
+            <id>20001</id>
+            <id>20010</id>
+            <id>20016</id>
+            <id>20022</id>
+            <id>20028</id>
+            <id>20035</id>
+            <id>20041</id>
+            <id>20047</id>
+        </regulationIDs>
+    </CategoryData>
+    <CategoryData>
+        <id>16</id>
+        <categoryName>Work</categoryName>
+        <imgName>work.png</imgName>
+        <description>This category covers 10 policies, including Workplace Flexibility Act, Remote Work Safety Standards, Employee Retraining Program, Freelancer Rights Act, Remote Work Tax Deduction, Gig Economy Worker Rights, Youth Employment Subsidy, Workplace Mental Health Standards, Workplace Diversity Incentives, and Universal Paid Sick Leave.</description>
+        <regulationIDs>
+            <id>20004</id>
+            <id>20005</id>
+            <id>20013</id>
+            <id>20019</id>
+            <id>20025</id>
+            <id>20031</id>
+            <id>20034</id>
+            <id>20037</id>
+            <id>20044</id>
+            <id>20050</id>
+        </regulationIDs>
+    </CategoryData>
+</Categories>
