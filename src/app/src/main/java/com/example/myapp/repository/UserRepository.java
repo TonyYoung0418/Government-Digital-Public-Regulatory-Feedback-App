@@ -1,3 +1,4 @@
+// UserRepository.java
 package com.example.myapp.repository;
 
 import android.content.Context;
@@ -8,10 +9,12 @@ import com.example.myapp.data.DataSource;
 import com.example.myapp.factory_observer.DataSourceFactory;
 import com.example.myapp.data.UserLoginDataParser;
 import com.example.myapp.model.UserLoginData;
+
 import java.util.List;
 
 /**
- * Singleton repository for user login data, using XmlDataSource.
+ * Repository for user login data, backed by an XML data source.
+ * Provides credential validation and retrieval of user details.
  */
 public class UserRepository {
     private static final String USER_FILE = "user.xml";
@@ -32,7 +35,10 @@ public class UserRepository {
     }
 
     /**
-     * Obtain the singleton instance, initializing on first call.
+     * Returns the singleton instance, initializing on first access.
+     *
+     * @param context Android context for asset access
+     * @return UserRepository singleton
      */
     public static synchronized UserRepository getInstance(Context context) {
         if (instance == null) {
@@ -42,16 +48,31 @@ public class UserRepository {
     }
 
     /**
-     * Validate credentials against loaded users.
+     * Validates the given credentials.
+     *
+     * @param username login name to validate
+     * @param password password to validate
+     * @return true if a matching user exists; false otherwise
      */
     public boolean validateUser(String username, String password) {
-        if (username == null || password == null) return false;
+        return getUser(username, password) != null;
+    }
+
+    /**
+     * Retrieves the UserLoginData matching the given credentials.
+     *
+     * @param username login name to search for
+     * @param password password to match
+     * @return UserLoginData if found; null otherwise
+     */
+    public UserLoginData getUser(String username, String password) {
+        if (username == null || password == null) return null;
         for (UserLoginData user : users) {
             if (user.getUsername().equalsIgnoreCase(username)
                     && user.getPassword().equals(password)) {
-                return true;
+                return user;
             }
         }
-        return false;
+        return null;
     }
 }

@@ -1,20 +1,43 @@
 package com.example.myapp.service;
 
+import android.content.Context;
+import com.example.myapp.model.FeedbackData1;
+import com.example.myapp.repository.FeedbackRepositoryXml;
+
+import java.util.List;
+
+/**
+ * Service layer for business operations on feedback entries.
+ * Delegates to XML-backed repository.
+ */
 public class FeedbackService {
-//    private final FeedbackRepository repo = FeedbackRepository.getInstance();
-//    private final List<DataObserver> observers = new ArrayList<>();
-//
-//    public void addFeedback(FeedbackData1 fb) {
-//        repo.saveOrUpdate(fb);
-//        observers.forEach(o -> o.onDataAdded(fb));
-//    }
-//
-//    public List<FeedbackData1> getByRegulation(int regulationId);
-//
-//    public void updateFeedback(FeedbackData1 fb);
-//
-//    public void deleteFeedback(int feedbackId);
-//
-//    public void registerObserver(DataObserver o);
-//    public void unregisterObserver(DataObserver o);
+    private final FeedbackRepositoryXml repo;
+
+    /**
+     * Constructs the service with application context for repository.
+     *
+     * @param context Android context used by repository
+     */
+    public FeedbackService(Context context) {
+        this.repo = FeedbackRepositoryXml.getInstance(context);
+    }
+
+    /**
+     * Retrieves all feedback entries.
+     *
+     * @return list of FeedbackData1
+     */
+    public List<FeedbackData1> getAllFeedback() {
+        return repo.getAll();
+    }
+
+    /**
+     * Retrieves a feedback entry by its ID.
+     *
+     * @param feedbackId unique identifier
+     * @return FeedbackData1 or null if not found
+     */
+    public FeedbackData1 getFeedbackById(int feedbackId) {
+        return repo.getById(feedbackId);
+    }
 }

@@ -1,20 +1,43 @@
 package com.example.myapp.service;
 
+import android.content.Context;
+import com.example.myapp.model.CommentData;
+import com.example.myapp.repository.CommentRepositoryXml;
+
+import java.util.List;
+
+/**
+ * Service layer for business operations on comments.
+ * Delegates to XML-backed repository.
+ */
 public class CommentService {
-//    private final CommentRepository repo = CommentRepository.getInstance();
-//    private final List<DataObserver> observers = new ArrayList<>();
-//
-//    public void addComment(CommentData cmt) {
-//        repo.saveOrUpdate(cmt);
-//        observers.forEach(o -> o.onDataAdded(cmt));
-//    }
-//
-//    public List<CommentData> getByFeedback(int feedbackId);
-//
-//    public void updateComment(CommentData cmt);
-//
-//    public void deleteComment(int commentId);
-//
-//    public void registerObserver(DataObserver o);
-//    public void unregisterObserver(DataObserver o);
+    private final CommentRepositoryXml repo;
+
+    /**
+     * Constructs the service with application context for repository.
+     *
+     * @param context Android context used by repository
+     */
+    public CommentService(Context context) {
+        this.repo = CommentRepositoryXml.getInstance(context);
+    }
+
+    /**
+     * Retrieves all comments.
+     *
+     * @return list of CommentData
+     */
+    public List<CommentData> getAllComments() {
+        return repo.getAll();
+    }
+
+    /**
+     * Retrieves a comment by its ID.
+     *
+     * @param commentId unique identifier
+     * @return CommentData or null if not found
+     */
+    public CommentData getCommentById(int commentId) {
+        return repo.getById(commentId);
+    }
 }

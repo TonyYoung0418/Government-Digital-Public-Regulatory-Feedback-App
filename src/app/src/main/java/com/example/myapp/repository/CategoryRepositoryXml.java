@@ -6,10 +6,12 @@ import com.example.myapp.factory_observer.DataSourceFactory;
 import com.example.myapp.factory_observer.DataSourceFactory.SourceType;
 import com.example.myapp.data.CategoryDataParser;
 import com.example.myapp.model.CategoryData;
+
 import java.util.List;
 
 /**
- * XML-backed repository for CategoryData.
+ * XML-backed repository for CategoryData instances.
+ * Loads data from categories.xml located in assets.
  */
 public class CategoryRepositoryXml {
     private static CategoryRepositoryXml instance;
@@ -26,6 +28,12 @@ public class CategoryRepositoryXml {
         ).loadData();
     }
 
+    /**
+     * Returns the singleton instance, initializing on first access.
+     *
+     * @param context Android context for asset access
+     * @return CategoryRepositoryXml singleton
+     */
     public static synchronized CategoryRepositoryXml getInstance(Context context) {
         if (instance == null) {
             instance = new CategoryRepositoryXml(context, "categories.xml");
@@ -34,19 +42,26 @@ public class CategoryRepositoryXml {
     }
 
     /**
-     * Returns all CategoryData items loaded from XML.
+     * Retrieves a category by its unique ID.
+     *
+     * @param id category ID
+     * @return CategoryData or null if not found
      */
-    public List<CategoryData> getAll() {
-        return cache;
+    public CategoryData getById(int id) {
+        for (CategoryData item : cache) {
+            if (item.getId() == id) {
+                return item;
+            }
+        }
+        return null;
     }
 
     /**
-     * Finds a CategoryData by its ID.
+     * Retrieves all categories loaded from XML.
+     *
+     * @return list of CategoryData
      */
-    public CategoryData getById(int id) {
-        for (CategoryData c : cache) {
-            if (c.getId() == id) return c;
-        }
-        return null;
+    public List<CategoryData> getAll() {
+        return cache;
     }
 }

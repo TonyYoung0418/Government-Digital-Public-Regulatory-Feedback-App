@@ -6,6 +6,8 @@ import com.example.myapp.factory_observer.DataSourceFactory;
 import com.example.myapp.factory_observer.DataSourceFactory.SourceType;
 import com.example.myapp.data.AccountDataParser;
 import com.example.myapp.model.AccountData;
+import com.example.myapp.model.UserData;
+
 import java.util.List;
 
 /**
@@ -47,6 +49,11 @@ public class AccountRepositoryXml {
         for (AccountData a : cache) {
             if (a.getId() == id) return a;
         }
+        return null;
+    }
+
+    public UserData getUserById(int userId) {
+        // To do
         return null;
     }
 }
