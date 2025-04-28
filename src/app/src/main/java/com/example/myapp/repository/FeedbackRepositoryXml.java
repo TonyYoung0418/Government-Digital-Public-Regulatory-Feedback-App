@@ -2,7 +2,6 @@ package com.example.myapp.repository;
 
 import android.content.Context;
 import com.example.myapp.data.DataParser;
-import com.example.myapp.data.UserDataParser;
 import com.example.myapp.factory_observer.DataSourceFactory;
 import com.example.myapp.factory_observer.DataSourceFactory.SourceType;
 import com.example.myapp.data.FeedbackData1Parser;
@@ -21,7 +20,7 @@ public class FeedbackRepositoryXml {
     private FeedbackRepositoryXml(Context context, String fileName) {
         // after — pass in the UserDataParser that it needs
         DataParser<FeedbackData1> parser =
-                new FeedbackData1Parser(new UserDataParser());
+                new FeedbackData1Parser();
         this.cache = DataSourceFactory.create(
                 SourceType.FILE,
                 context.getApplicationContext(),
@@ -39,7 +38,7 @@ public class FeedbackRepositoryXml {
      */
     public static synchronized FeedbackRepositoryXml getInstance(Context context) {
         if (instance == null) {
-            instance = new FeedbackRepositoryXml(context, "feedbacks.xml");
+            instance = new FeedbackRepositoryXml(context, "feedback.xml");
         }
         return instance;
     }

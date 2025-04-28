@@ -11,7 +11,7 @@ public class CategoryData extends DataItem {
     private String categoryName;
     private String imgName;
     private String description;
-    private List<Integer> regulationIDs = new ArrayList<>();
+
 
     /**
      * Constructs a new CategoryData.
@@ -24,13 +24,11 @@ public class CategoryData extends DataItem {
     public CategoryData(int categoryID,
                         String categoryName,
                         String imgName,
-                        String description,
-                        List<Integer> regulationIDs) {
+                        String description) {
         super(categoryID);
         this.categoryName = categoryName;
         this.imgName      = imgName;
         this.description  = description;
-        this.regulationIDs = regulationIDs;
     }
 
     // --- Getters & Setters ---
@@ -65,24 +63,7 @@ public class CategoryData extends DataItem {
         this.description = description;
     }
 
-    /** @return the list of associated regulation IDs */
-    public List<Integer> getRegulationIDs() {
-        return regulationIDs;
-    }
 
-    /** @param regulationIDs the list of regulation IDs to set */
-    public void setRegulationIDs(List<Integer> regulationIDs) {
-        this.regulationIDs = regulationIDs;
-    }
-
-    /**
-     * Adds a regulation ID to this category.
-     *
-     * @param regID the regulation ID to add
-     */
-    public void addRegulation(int regID) {
-        regulationIDs.add(regID);
-    }
 
     @Override
     public String toString() {
@@ -91,7 +72,6 @@ public class CategoryData extends DataItem {
                 ", categoryName='" + categoryName + '\'' +
                 ", imgName='"    + imgName + '\'' +
                 ", description='" + description + '\'' +
-                ", regulationIDs=" + regulationIDs +
                 '}';
     }
 }
