@@ -1,5 +1,6 @@
 package com.example.myapp.view.adapter;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapp.R;
 import com.example.myapp.model.RegulationData;
+import com.example.myapp.view.activity.RegulationDetailActivity;
 
 import java.util.List;
 
@@ -68,14 +70,22 @@ public class RegulationAdapter extends RecyclerView.Adapter<RegulationAdapter.Re
         public void bind(final RegulationData regulation, final OnItemClickListener listener) {
             textRegulationId.setText(String.valueOf(regulation.getId()));
             textRegulationName.setText(regulation.getRegulationName());
-//            textCategory.setText(String.valueOf(regulation.getCategoryID())); //show ID (Not Good)
             textCategory.setText(getCategoryNameById(regulation.getCategoryID())); //show name
-            textContent.setText(regulation.getContent());
+
+            // Set content (truncated if needed)
+            String content = regulation.getContent();
+            if (content != null && content.length() > 100) {
+                content = content.substring(0, 97) + "...";
+            }
+            textContent.setText(content);
 
             itemView.setOnClickListener(v -> {
+                // Notify via listener (for backward compatibility)
                 if (listener != null) {
                     listener.onItemClick(regulation);
                 }
+
+
             });
         }
 

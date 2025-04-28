@@ -19,6 +19,10 @@ import com.example.myapp.view.adapter.RegulationAdapter;
 import com.example.myapp.model.RegulationData;
 import com.example.myapp.util.RegulationParser;
 
+import android.content.Intent;
+import com.example.myapp.view.activity.RegulationDetailActivity;
+import com.example.myapp.util.CategoryMapper;
+
 import java.util.List;
 
 /**
@@ -112,9 +116,18 @@ public class RegulationSearchActivity extends AppCompatActivity implements Regul
 
     @Override
     public void onItemClick(RegulationData regulation) {
-        // Handle item click event, e.g. showing a toast and navigating to details
+        // Show a toast message
         Toast.makeText(this, "Selected: " + regulation.getRegulationName(), Toast.LENGTH_SHORT).show();
-        // will Navigate to detail page
+
+        // Navigate to regulation detail activity
+        Intent intent = new Intent(this, RegulationDetailActivity.class);
+        intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_ID, regulation.getId());
+        intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_NAME, regulation.getRegulationName());
+        intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_CATEGORY,
+                CategoryMapper.getCategoryName(regulation.getCategoryID()));
+        intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_CONTENT, regulation.getContent());
+        intent.putExtra(RegulationDetailActivity.EXTRA_CATEGORY_ID, regulation.getCategoryID());
+        startActivity(intent);
     }
 
     @Override
