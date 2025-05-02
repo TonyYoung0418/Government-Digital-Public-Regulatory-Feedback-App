@@ -1,83 +1,90 @@
-// AuthService.java
 package com.example.myapp.service;
 
-import android.content.Context;
-import com.example.myapp.model.UserLoginData;
-import com.example.myapp.repository.UserRepository;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.firestore.*;
+
+import androidx.annotation.NonNull;
 
 /**
- * Service responsible for authentication and session management.
- * Determines user roles based on ID ranges.
+ * Authentication service that interacts with Firestore to validate credentials.
+ * Uses a callback interface to return results asynchronously.
  */
 public class AuthService {
     private static AuthService instance;
-    private final UserRepository userRepo;
+    /** Reference to the Firestore "accounts" collection */
+    private final CollectionReference usersCollection;
 
-    private String currentUsername;
-    private int    currentUserId;
-    private boolean isAdmin;
-
-    private AuthService(Context context) {
-        this.userRepo = UserRepository.getInstance(context.getApplicationContext());
+    private AuthService() {
+        // Initialize the Firestore collection reference
+        usersCollection = FirebaseFirestore
+                .getInstance()
+                .collection("accounts");
     }
 
     /**
-     * Returns the singleton AuthService, initializing if needed.
-     *
-     * @param context Android context for repository initialization
-     * @return AuthService singleton
+     * Returns the singleton AuthService instance.
      */
-    public static synchronized AuthService getInstance(Context context) {
+    public static synchronized AuthService getInstance() {
         if (instance == null) {
-            instance = new AuthService(context);
+            instance = new AuthService();
         }
         return instance;
     }
 
     /**
-     * Attempts to log in with the provided credentials.
-     * Determines administrative status if user ID is between 10000 and 10009.
+     * Callback interface for login results.
+     */
+    public interface LoginCallback {
+        /**
+         * Called when login attempt completes.
+         *
+         * @param success   true if credentials matched a document
+         * @param isAdmin   true if the authenticated user is in the admin ID range
+         * @param userId    the matched user’s account_id
+         * @param userName  the matched user’s name
+         */
+        void onComplete(boolean success, boolean isAdmin, int userId, String userName);
+    }
+
+    /**
+     * Attempts to log in asynchronously by querying Firestore.
+     * Invokes the provided callback when the query succeeds or fails.
      *
-     * @param username login name
-     * @param password login password
-     * @return true if authentication succeeds; false otherwise
+     * @param email     the user’s email or login identifier
+     * @param password  the user’s password
+     * @param cb        the callback to receive the result
      */
-    public boolean login(String username, String password) {
-        UserLoginData user = userRepo.getUser(username, password);
-        if (user == null) {
-            return false;
-        }
-        this.currentUsername = user.getUsername();
-        this.currentUserId   = user.getId();
-        this.isAdmin         = (currentUserId >= 10000 && currentUserId <= 10009);
-        return true;
-    }
-
-    /**
-     * @return true if a session is currently authenticated
-     */
-    public boolean isLoggedIn() {
-        return currentUsername != null;
-    }
-
-    /**
-     * @return true if the authenticated user is an administrator
-     */
-    public boolean isAdmin() {
-        return isAdmin;
-    }
-
-    /**
-     * @return the username of the current session, or null if not logged in
-     */
-    public String getCurrentUsername() {
-        return currentUsername;
-    }
-
-    /**
-     * @return the user ID of the current session, or 0 if not logged in
-     */
-    public int getCurrentUserId() {
-        return currentUserId;
+    public void login(String email,
+                      String password,
+                      @NonNull LoginCallback cb) {
+        usersCollection
+                .whereEqualTo("email", email)
+                .whereEqualTo("password", password)
+                .get()
+                .addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+                    @Override
+                    public void onSuccess(QuerySnapshot snapshots) {
+                        if (!snapshots.isEmpty()) {
+                            // Take the first matching document
+                            DocumentSnapshot doc = snapshots.getDocuments().get(0);
+                            int id = doc.getLong("account_id").intValue();
+                            String name = doc.getString("name");
+                            // Determine admin status by ID range
+                            boolean isAdmin = (id >= 10000 && id <= 10009);
+                            cb.onComplete(true, isAdmin, id, name);
+                        } else {
+                            // No matching credentials found
+                            cb.onComplete(false, false, 0, null);
+                        }
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        // Treat any query failure as login failure
+                        cb.onComplete(false, false, 0, null);
+                    }
+                });
     }
 }
