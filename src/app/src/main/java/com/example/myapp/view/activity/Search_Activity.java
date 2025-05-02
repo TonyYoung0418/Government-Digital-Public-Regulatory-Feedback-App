@@ -43,7 +43,7 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search);
 
-        // Initialize RegulationService
+        // Initialize RegulationService with context
         regulationService = new RegulationService(this);
         Log.d(TAG, "RegulationService initialized");
 
@@ -107,46 +107,43 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
     }
 
     private void loadRegulations() {
-        Log.d(TAG, "Loading data from Firebase");
+        Log.d(TAG, "Loading data from memory");
 
-        // Fetch data asynchronously
-        regulationService.getAllRegulationsAsync(new RegulationService.RegulationDataCallback() {
-            @Override
-            public void onComplete(boolean success, List<RegulationData> regulations) {
-                try {
-                    if (success && regulations != null && !regulations.isEmpty()) {
-                        // Data loaded successfully
-                        regulationList = regulations;
-                        Log.d(TAG, "Load successful: " + regulations.size() + " records");
+        try {
+            // Synchronously fetch data
+            List<RegulationData> regulations = regulationService.getAllRegulations();
 
-                        // Show list regardless of search input
-                        layoutInitialState.setVisibility(View.GONE);
-                        recyclerViewRegulations.setVisibility(View.VISIBLE);
+            if (regulations != null && !regulations.isEmpty()) {
+                // Data loaded successfully
+                regulationList = regulations;
+                Log.d(TAG, "Load successful: " + regulations.size() + " records");
 
-                        // Update adapter data
-                        regulationAdapter.updateData(regulationList);
+                // Show list
+                layoutInitialState.setVisibility(View.GONE);
+                recyclerViewRegulations.setVisibility(View.VISIBLE);
 
-                        // Apply filter if search input exists
-                        if (editTextSearch.getText().length() > 0) {
-                            filterRegulations(editTextSearch.getText().toString());
-                        }
-                    } else {
-                        // Data loading failed or empty
-                        Log.e(TAG, "Load failed or data is empty");
-                        Toast.makeText(Search_Activity.this,
-                                "Unable to load regulation data, please try again later", Toast.LENGTH_SHORT).show();
-                        layoutInitialState.setVisibility(View.VISIBLE);
-                        recyclerViewRegulations.setVisibility(View.GONE);
-                    }
-                } catch (Exception e) {
-                    Log.e(TAG, "Error processing loaded data: " + e.getMessage(), e);
-                    Toast.makeText(Search_Activity.this,
-                            "Error loading regulations: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                    layoutInitialState.setVisibility(View.VISIBLE);
-                    recyclerViewRegulations.setVisibility(View.GONE);
+                // Update adapter data
+                regulationAdapter.updateData(regulationList);
+
+                // Apply filter if search input exists
+                if (editTextSearch.getText().length() > 0) {
+                    filterRegulations(editTextSearch.getText().toString());
                 }
+            } else {
+                // No data available
+                Log.e(TAG, "Data is empty");
+                Toast.makeText(Search_Activity.this,
+                        "No regulation data available", Toast.LENGTH_SHORT).show();
+                layoutInitialState.setVisibility(View.VISIBLE);
+                recyclerViewRegulations.setVisibility(View.GONE);
             }
-        });
+        } catch (Exception e) {
+            Log.e(TAG, "Error loading data: " + e.getMessage(), e);
+            Toast.makeText(Search_Activity.this,
+                    "Error loading regulations: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            layoutInitialState.setVisibility(View.VISIBLE);
+            recyclerViewRegulations.setVisibility(View.GONE);
+        }
     }
 
     // Filter regulations based on search query

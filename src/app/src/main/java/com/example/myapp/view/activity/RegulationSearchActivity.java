@@ -44,7 +44,7 @@ public class RegulationSearchActivity extends AppCompatActivity implements Regul
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_regulation_search);
 
-        // Initialize service
+        // Initialize service with context
         regulationService = new RegulationService(this);
 
         // Set up toolbar with back button
@@ -147,26 +147,31 @@ public class RegulationSearchActivity extends AppCompatActivity implements Regul
         textViewHint.setVisibility(View.VISIBLE);
         recyclerViewRegulations.setVisibility(View.GONE);
 
-        // Fetch data asynchronously
-        regulationService.getAllRegulationsAsync(new RegulationService.RegulationDataCallback() {
-            @Override
-            public void onComplete(boolean success, List<RegulationData> regulations) {
-                if (success && regulations != null && !regulations.isEmpty()) {
-                    // Data loaded successfully
-                    regulationList = regulations;
-                    regulationAdapter.updateData(regulationList);
-                    textViewHint.setVisibility(View.GONE);
-                    recyclerViewRegulations.setVisibility(View.VISIBLE);
-                } else {
-                    // Data loading failed or empty
-                    textViewHint.setText("Failed to load regulation data");
-                    textViewHint.setVisibility(View.VISIBLE);
-                    recyclerViewRegulations.setVisibility(View.GONE);
-                    Toast.makeText(RegulationSearchActivity.this,
-                            "Unable to load regulation data, please try again later", Toast.LENGTH_SHORT).show();
-                }
+        try {
+            // Synchronously fetch data
+            List<RegulationData> regulations = regulationService.getAllRegulations();
+
+            if (regulations != null && !regulations.isEmpty()) {
+                // Data loaded successfully
+                regulationList = regulations;
+                regulationAdapter.updateData(regulationList);
+                textViewHint.setVisibility(View.GONE);
+                recyclerViewRegulations.setVisibility(View.VISIBLE);
+            } else {
+                // No data available
+                textViewHint.setText("No regulation data available");
+                textViewHint.setVisibility(View.VISIBLE);
+                recyclerViewRegulations.setVisibility(View.GONE);
+                Toast.makeText(RegulationSearchActivity.this,
+                        "No regulation data available", Toast.LENGTH_SHORT).show();
             }
-        });
+        } catch (Exception e) {
+            textViewHint.setText("Error loading regulation data");
+            textViewHint.setVisibility(View.VISIBLE);
+            recyclerViewRegulations.setVisibility(View.GONE);
+            Toast.makeText(RegulationSearchActivity.this,
+                    "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override
