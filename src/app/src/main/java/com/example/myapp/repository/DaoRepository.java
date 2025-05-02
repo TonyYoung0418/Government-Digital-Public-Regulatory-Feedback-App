@@ -11,6 +11,10 @@ import java.util.concurrent.Executor;
 
 import com.example.myapp.util.AVLTree;
 
+import org.checkerframework.checker.index.qual.LengthOf;
+
+
+
 public class DaoRepository<T extends DataItem> {
     // The Firestore collection name associated with this repository
     private final String collectionName;
@@ -49,6 +53,7 @@ public class DaoRepository<T extends DataItem> {
                     for (T item : allItems) {
                         tree.insert(item);
                     }
+                    Log.e("DaoRepository", "Success to initialize " + collectionName);
                 })
                 .addOnFailureListener(e ->
                         Log.e("DaoRepository", "Failed to initialize " + collectionName, e)
@@ -62,13 +67,7 @@ public class DaoRepository<T extends DataItem> {
      */
     @SuppressWarnings("unchecked")
     public List<T> getAllInOrder() {
-        // Assuming your AVLTree has an inOrder() that returns List<DataItem>
-        List<DataItem> dataList = tree.inOrder();
-        List<T> typed = new ArrayList<>(dataList.size());
-        for (DataItem di : dataList) {
-            typed.add((T) di);
-        }
-        return typed;
+        return (List<T>)(List<?>) tree.inOrder();
     }
 
     /**

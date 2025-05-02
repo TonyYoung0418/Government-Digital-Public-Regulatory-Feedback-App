@@ -44,7 +44,7 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
         setContentView(R.layout.activity_search);
 
         // Initialize RegulationService
-        regulationService = new RegulationService();
+        regulationService = new RegulationService(this);
         Log.d(TAG, "RegulationService initialized");
 
         // Set up toolbar with back button
