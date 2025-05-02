@@ -18,6 +18,8 @@ public class FeedbackData1 extends DataItem {
     private int userID;
     private List<CommentData> comments = new ArrayList<>();
 
+    private int likes;
+
     public FeedbackData1() {
         super(0);
     }
@@ -108,7 +110,6 @@ public class FeedbackData1 extends DataItem {
     public void setUserID(int userID) {
         this.userID = userID;
     }
-
 
 
 

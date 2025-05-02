@@ -12,13 +12,11 @@ import com.example.myapp.R;
 import com.example.myapp.service.AuthService;
 import com.example.myapp.service.AuthService.LoginCallback;
 import com.example.myapp.repository.DataRepository;
-import com.example.myapp.view.activity.AdminDashboardActivity;
-import com.example.myapp.view.activity.UserDashboardActivity;
 
 /**
  * Activity for handling user login via email and password.
  * Uses AuthService to authenticate asynchronously and navigates
- * to the appropriate dashboard based on user role.
+ * to the appropriate dashboard based on user role, passing the userId forward.
  */
 public class LoginActivity extends AppCompatActivity {
     private EditText editTextEmail;
@@ -72,7 +70,7 @@ public class LoginActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     buttonLogin.setEnabled(true);
                     if (success) {
-                        onLoginSuccess(isAdmin);
+                        onLoginSuccess(isAdmin, userId);
                     } else {
                         onLoginFailed();
                     }
@@ -82,20 +80,24 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     /**
-     * Called when login succeeds. Initializes data and starts the proper dashboard.
+     * Called when login succeeds. Initializes data and starts the proper dashboard,
+     * passing the userId through the Intent.
      *
      * @param isAdmin whether the authenticated user has admin privileges
+     * @param userId  the ID of the authenticated user
      */
-    private void onLoginSuccess(boolean isAdmin) {
+    private void onLoginSuccess(boolean isAdmin, int userId) {
         Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
 
         // Initialize application data (e.g., load feedback stream)
         DataRepository.getInstance().initData(this);
 
-        // Navigate based on role
+        // Prepare Intent and pass userId as extra
         Intent intent = isAdmin
                 ? new Intent(this, AdminDashboardActivity.class)
                 : new Intent(this, UserDashboardActivity.class);
+        intent.putExtra("USER_ID", userId);
+
         startActivity(intent);
         finish();
     }

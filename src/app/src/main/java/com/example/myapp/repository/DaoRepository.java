@@ -122,4 +122,18 @@ public class DaoRepository<T extends DataItem> {
                         Log.e("DaoRepository", "Failed to delete item from Firestore", e)
                 );
     }
+    /**
+     * Retrieves a single item by its ID from the in-memory cache.
+     *
+     * @param id the item ID
+     * @return the matching T instance, or null if not found
+     */
+    @SuppressWarnings("unchecked")
+    public T getById(int id) {
+        DataItem found = tree.search(id);
+        if (found != null) {
+            return (T) found;
+        }
+        return null;
+    }
 }

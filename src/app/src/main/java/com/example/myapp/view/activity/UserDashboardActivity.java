@@ -3,7 +3,9 @@ package com.example.myapp.view.activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
@@ -12,6 +14,7 @@ import com.example.myapp.R;
 
 public class UserDashboardActivity extends AppCompatActivity implements View.OnClickListener {
 
+    private int userId;
     // Declare all card components
     private CardView cardProfile, cardFeedback, cardRegulations, cardSearch;
 
@@ -22,6 +25,13 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_dashboard);
+
+        userId = getIntent().getIntExtra("USER_ID", -1);
+        if (userId < 0) {
+            Toast.makeText(this, "User ID missing!", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
         // Initialize all card views
         initializeViews();
@@ -82,6 +92,8 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
         } else if (id == R.id.card_feedback) {
             // Navigate to feedback page
             intent = new Intent(this, MyFeedback_Activity.class);
+            intent.putExtra("USER_ID", userId);
+            startActivity(intent);
         } else if (id == R.id.card_regulations) {
             // Navigate to regulations browsing page
             intent = new Intent(this, BrowseActivity.class);
