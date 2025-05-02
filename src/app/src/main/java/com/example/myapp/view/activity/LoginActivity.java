@@ -4,147 +4,106 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import com.example.myapp.R;
+import com.example.myapp.service.AuthService;
+import com.example.myapp.service.AuthService.LoginCallback;
 import com.example.myapp.repository.DataRepository;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.example.myapp.view.activity.AdminDashboardActivity;
+import com.example.myapp.view.activity.UserDashboardActivity;
 
+/**
+ * Activity for handling user login via email and password.
+ * Uses AuthService to authenticate asynchronously and navigates
+ * to the appropriate dashboard based on user role.
+ */
 public class LoginActivity extends AppCompatActivity {
-    private static final String TAG = "LoginActivity";
-
     private EditText editTextEmail;
     private EditText editTextPassword;
     private Button buttonLogin;
 
-    // Firebase Firestore instance
-    private FirebaseFirestore db;
+    private AuthService authService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.login_activity);
 
-        // Initialize Firebase Firestore
-        db = FirebaseFirestore.getInstance();
-
         // Initialize UI components
-        editTextEmail = findViewById(R.id.editTextUsername);
+        editTextEmail    = findViewById(R.id.editTextUsername);  // actually holds email
         editTextPassword = findViewById(R.id.editTextPassword);
-        buttonLogin = findViewById(R.id.buttonLogin);
+        buttonLogin      = findViewById(R.id.buttonLogin);
+
+        // Obtain singleton AuthService
+        authService = AuthService.getInstance();
 
         // Set click listener for login button
-        buttonLogin.setOnClickListener(v -> {
-            String email = editTextEmail.getText().toString().trim();
-            String password = editTextPassword.getText().toString().trim();
+        buttonLogin.setOnClickListener(v -> attemptLogin());
+    }
 
-            // Validate input
-            if (TextUtils.isEmpty(email)) {
-                editTextEmail.setError("Email cannot be empty");
-                return;
+    /**
+     * Validates input and initiates asynchronous login.
+     */
+    private void attemptLogin() {
+        String email    = editTextEmail.getText().toString().trim();
+        String password = editTextPassword.getText().toString().trim();
+
+        // Validate email
+        if (TextUtils.isEmpty(email)) {
+            editTextEmail.setError("Email cannot be empty");
+            return;
+        }
+        // Validate password
+        if (TextUtils.isEmpty(password)) {
+            editTextPassword.setError("Password cannot be empty");
+            return;
+        }
+
+        // Disable login button to prevent multiple clicks
+        buttonLogin.setEnabled(false);
+
+        // Perform asynchronous login via AuthService
+        authService.login(email, password, new LoginCallback() {
+            @Override
+            public void onComplete(boolean success, boolean isAdmin, int userId, String userName) {
+                runOnUiThread(() -> {
+                    buttonLogin.setEnabled(true);
+                    if (success) {
+                        onLoginSuccess(isAdmin);
+                    } else {
+                        onLoginFailed();
+                    }
+                });
             }
-
-            if (TextUtils.isEmpty(password)) {
-                editTextPassword.setError("Password cannot be empty");
-                return;
-            }
-
-            // Validate user with Firebase
-            validateUserWithFirebase(email, password);
         });
     }
 
     /**
-     * Validates user credentials using Firebase Firestore
-     * @param email The user's email
-     * @param password The user's password
+     * Called when login succeeds. Initializes data and starts the proper dashboard.
+     *
+     * @param isAdmin whether the authenticated user has admin privileges
      */
-    private void validateUserWithFirebase(String email, String password) {
-        Log.d(TAG, "Validating user: " + email);
-
-        // Query based on email
-        db.collection("accounts")
-                .whereEqualTo("email", email)
-                .get()
-                .addOnCompleteListener(task -> {
-                    if (task.isSuccessful()) {
-                        // Log result size for debugging
-                        Log.d(TAG, "Query result count: " + task.getResult().size());
-
-                        if (task.getResult().isEmpty()) {
-                            // No matching email found
-                            Toast.makeText(LoginActivity.this, "Invalid email or password", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-
-                        boolean userFound = false;
-
-                        for (QueryDocumentSnapshot document : task.getResult()) {
-                            Log.d(TAG, "Found document: " + document.getId());
-
-                            // Retrieve password field
-                            String storedPassword = document.getString("password");
-
-                            // Check if password matches
-                            if (storedPassword != null && storedPassword.equals(password)) {
-                                userFound = true;
-                                Log.d(TAG, "Password matched!");
-
-                                // Retrieve username
-                                String name = document.getString("name");
-
-                                // Handle successful login
-                                handleSuccessfulLogin(name, isAdmin(name));
-                                break;
-                            }
-                        }
-
-                        if (!userFound) {
-                            // Email found but password does not match
-                            Toast.makeText(LoginActivity.this, "Invalid email or password", Toast.LENGTH_SHORT).show();
-                        }
-                    } else {
-                        // Query failed
-                        Log.e(TAG, "User query failed", task.getException());
-                        Toast.makeText(LoginActivity.this, "Login failed: " +
-                                        (task.getException() != null ? task.getException().getMessage() : "Unknown error"),
-                                Toast.LENGTH_SHORT).show();
-                    }
-                });
-    }
-
-    /**
-     * Handles operations after successful login
-     * @param username The username
-     * @param isAdmin Whether the user is an admin
-     */
-    private void handleSuccessfulLogin(String username, boolean isAdmin) {
-        // Display success message
+    private void onLoginSuccess(boolean isAdmin) {
         Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
 
-        // Initialize data
-        DataRepository.getInstance().initData(LoginActivity.this);
+        // Initialize application data (e.g., load feedback stream)
+        DataRepository.getInstance().initData(this);
 
-        // Navigate to appropriate dashboard based on user type
-        if (isAdmin) {
-            // Admin user navigates to admin dashboard
-            startActivity(new Intent(LoginActivity.this, AdminDashboardActivity.class));
-        } else {
-            // Regular user navigates to user dashboard
-            startActivity(new Intent(LoginActivity.this, UserDashboardActivity.class));
-        }
+        // Navigate based on role
+        Intent intent = isAdmin
+                ? new Intent(this, AdminDashboardActivity.class)
+                : new Intent(this, UserDashboardActivity.class);
+        startActivity(intent);
+        finish();
     }
 
     /**
-     * Checks if the user is an admin
-     * @param username The username
-     * @return True if the user is an admin, false otherwise
+     * Called when login fails. Shows an error message.
      */
-    private boolean isAdmin(String username) {
-        return username != null && username.toLowerCase().contains("user001");
+    private void onLoginFailed() {
+        Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
     }
 }

@@ -1,69 +1,82 @@
-package com.example.myapp.service;
-
-import android.content.Context;
-
-import com.example.myapp.model.*;
-import com.example.myapp.repository.*;
-
-import java.util.List;
-import java.util.stream.Collectors;
-
-/**
- * Service layer for administrator-related operations.
- */
-public class AdminService {
-    private final AccountRepositoryXml   accountRepo;
-    private final RegulationRepositoryJson regulationRepo;
-    private final FeedbackRepositoryXml   feedbackRepo;
-    private final CommentRepositoryXml    commentRepo;
-
-    /**
-     * @param context any Android Context (Activity, Fragment, Application…)
-     */
-    public AdminService(Context context) {
-        // now each getInstance(...) call has the Context it needs
-        accountRepo    = AccountRepositoryXml   .getInstance(context);
-        regulationRepo = RegulationRepositoryJson.getInstance(context);
-        feedbackRepo   = FeedbackRepositoryXml  .getInstance(context);
-        commentRepo    = CommentRepositoryXml   .getInstance(context);
-    }
-
-
-    /**
-     * Retrieves the profile details of a user by ID.
-     *
-     * @param userId the ID of the user
-     * @return the UserData instance, or null if not found
-     */
-    public UserData getUserProfile(int userId) {
-        return accountRepo.getUserById(userId);
-    }
-
-    /**
-     * Finds a regulation by its ID.
-     *
-     * @param regulationId the ID of the regulation
-     * @return the RegulationData instance, or null if not found
-     */
-    public RegulationData getRegulationById(int regulationId) {
-        return regulationRepo.getById(regulationId);
-    }
-
-    /**
-     * Adds a comment under administrative authority.
-     *
-     * @param comment the CommentData to add
-     */
-    public void addComment(CommentData comment) {
-        commentRepo.saveOrUpdate(comment);
-    }
-
-    /**
-     * Retrieves all feedback entries (for moderation).
-     *
-     * @return list of all FeedbackData1
-     */
-    public List<FeedbackData1> getAllFeedbacks() {
-        return feedbackRepo.getAll();
-    }
-}
+//package com.example.myapp.service;
+//
+//import com.example.myapp.model.*;
+//import com.example.myapp.repository.DaoRepository;
+//
+//import java.util.List;
+//import java.util.stream.Collectors;
+//
+///**
+// * Service layer for administrator-only operations.
+// * Uses DaoRepository<T> for all persistence.
+// */
+//public class AdminService {
+//    private final DaoRepository<AccountData>    accountRepo;
+//    private final DaoRepository<RegulationData> regulationRepo;
+//    private final DaoRepository<FeedbackData1>  feedbackRepo;
+//    private final DaoRepository<CommentData>    commentRepo;
+//
+//    public AdminService() {
+//        accountRepo    = new DaoRepository<>("accounts",    AccountData.class);
+//        regulationRepo = new DaoRepository<>("regulations", RegulationData.class);
+//        feedbackRepo   = new DaoRepository<>("feedbacks",   FeedbackData1.class);
+//        commentRepo    = new DaoRepository<>("comments",    CommentData.class);
+//    }
+//
+//    /**
+//     * Create or update a regulation for public release.
+//     */
+//    public void releaseRegulation(RegulationData regulation) {
+//        regulationRepo.update(regulation);
+//    }
+//
+//    /**
+//     * Delete a regulation by ID.
+//     */
+//    public void deleteRegulation(int regulationId) {
+//        RegulationData r = regulationRepo.getById(regulationId);
+//        if (r != null) {
+//            regulationRepo.delete(r);
+//        }
+//    }
+//
+//    /**
+//     * Search for users whose name contains the query.
+//     */
+//    public List<UserData> searchUsers(String nameQuery) {
+//        return accountRepo.getAllInOrder().stream()
+//                .filter(a -> a instanceof UserData)
+//                .map(a -> (UserData)a)
+//                .filter(u -> u.getName().contains(nameQuery))
+//                .collect(Collectors.toList());
+//    }
+//
+//    /**
+//     * Retrieve a user’s profile details by ID.
+//     */
+//    public UserData getUserProfile(int userId) {
+//        AccountData a = accountRepo.getById(userId);
+//        return (a instanceof UserData) ? (UserData)a : null;
+//    }
+//
+//    /**
+//     * Get a regulation by its ID.
+//     */
+//    public RegulationData getRegulationById(int regulationId) {
+//        return regulationRepo.getById(regulationId);
+//    }
+//
+//    /**
+//     * Add a new comment under admin authority.
+//     */
+//    public void addComment(CommentData comment) {
+//        commentRepo.add(comment);
+//    }
+//
+//    /**
+//     * List **all** feedback entries for moderation.
+//     */
+//    public List<FeedbackData1> getAllFeedbacks() {
+//        return feedbackRepo.getAllInOrder();
+//    }
+//}
