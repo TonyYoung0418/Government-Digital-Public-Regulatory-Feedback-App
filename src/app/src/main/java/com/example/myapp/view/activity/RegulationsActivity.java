@@ -37,7 +37,7 @@ public class RegulationsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_regulations);
 
         // Initialize RegulationService
-        regulationService = new RegulationService();
+        regulationService = new RegulationService(this);
 
         // Set up toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);

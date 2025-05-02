@@ -28,7 +28,6 @@ public class LocalData extends Application {
         repos.put("regulations", new DaoRepository<>("regulations", RegulationData.class));
         repos.put("feedbacks",  new DaoRepository<>("feedbackT",  FeedbackData1.class));
         repos.put("comments",   new DaoRepository<>("comments",   CommentData.class));
-        // … add more as needed …
     }
 
     /**

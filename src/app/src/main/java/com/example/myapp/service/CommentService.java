@@ -1,5 +1,8 @@
 package com.example.myapp.service;
 
+import android.content.Context;
+
+import com.example.myapp.LocalData;
 import com.example.myapp.model.CommentData;
 import com.example.myapp.repository.DaoRepository;
 
@@ -18,8 +21,9 @@ public class CommentService {
      * Constructs the service by initializing the DAO repository
      * for the "comments" collection.
      */
-    public CommentService() {
-        this.repo = new DaoRepository<>("comments", CommentData.class);
+    public CommentService(Context context) {
+        LocalData app = (LocalData) context.getApplicationContext();
+        this.repo = app.getRepo("comments");
     }
 
     /**

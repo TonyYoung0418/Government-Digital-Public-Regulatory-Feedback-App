@@ -1,5 +1,8 @@
 package com.example.myapp.service;
 
+import android.content.Context;
+
+import com.example.myapp.LocalData;
 import com.example.myapp.model.CategoryData;
 import com.example.myapp.repository.DaoRepository;
 
@@ -13,8 +16,9 @@ public class CategoryService {
      * Constructs a CategoryService by initializing the DaoRepository.
      * The collection name is fixed as "categories" and the item type as CategoryData.
      */
-    public CategoryService() {
-        this.repo = new DaoRepository<>("categories", CategoryData.class);
+    public CategoryService(Context context) {
+        LocalData app = (LocalData) context.getApplicationContext();
+        this.repo = app.getRepo("categories");
     }
 
     /**
