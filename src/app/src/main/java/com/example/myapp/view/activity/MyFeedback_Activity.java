@@ -25,7 +25,7 @@ import java.util.List;
 public class MyFeedback_Activity extends AppCompatActivity {
 
     private static final String TAG = "MyFeedback_Activity";
-
+    private int userId;
     private FeedbackDataAdapter adapter;
     private FeedbackService feedbackService;
     private List<FeedbackData1> feedbackList;
@@ -55,6 +55,13 @@ public class MyFeedback_Activity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
+        // Read the userId from the Intent
+        userId = getIntent().getIntExtra("USER_ID", -1);
+        if (userId < 0) {
+            Toast.makeText(this, "User ID missing!", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
         // Initialize FeedbackService
         feedbackService = new FeedbackService(this);
 
@@ -64,7 +71,7 @@ public class MyFeedback_Activity extends AppCompatActivity {
 
         // Initialize empty list and adapter
         feedbackList = new ArrayList<>();
-        adapter = new FeedbackDataAdapter(this, feedbackService.getAllFeedbackByOneUser(10010));
+        adapter = new FeedbackDataAdapter(this, feedbackService.getAllFeedbackByOneUser(userId));
         listView.setAdapter(adapter);
 
         // Load data from Firebase
