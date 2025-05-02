@@ -36,7 +36,7 @@ public class RegulationsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_regulations);
 
-        // Initialize RegulationService
+        // Initialize RegulationService with context
         regulationService = new RegulationService(this);
 
         // Set up toolbar
@@ -63,33 +63,34 @@ public class RegulationsActivity extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setHasFixedSize(true);
 
-        // Load data from Firebase
+        // Load data
         loadRegulations();
     }
 
     private void loadRegulations() {
-        // Fetch data asynchronously
-        regulationService.getAllRegulationsAsync(new RegulationService.RegulationDataCallback() {
-            @Override
-            public void onComplete(boolean success, List<RegulationData> regulations) {
-                if (success && regulations != null && !regulations.isEmpty()) {
-                    // Data loaded successfully, filter by category ID
-                    allRegulations = regulations;
-                    List<RegulationData> filtered = filterByCategoryID(categoryID);
+        try {
+            // Synchronously fetch data
+            allRegulations = regulationService.getAllRegulations();
 
-                    // Set up adapter
-                    RegulationAdapter adapter = new RegulationAdapter(filtered, regulation -> {
-                        // Optional: handle clicks here
-                    });
+            if (allRegulations != null && !allRegulations.isEmpty()) {
+                // Data loaded successfully, filter by category ID
+                List<RegulationData> filtered = filterByCategoryID(categoryID);
 
-                    recyclerView.setAdapter(adapter);
-                } else {
-                    // Data loading failed or empty
-                    Toast.makeText(RegulationsActivity.this,
-                            "Unable to load regulation data, please try again later", Toast.LENGTH_SHORT).show();
-                }
+                // Set up adapter
+                RegulationAdapter adapter = new RegulationAdapter(filtered, regulation -> {
+                    // Optional: handle click events here
+                });
+
+                recyclerView.setAdapter(adapter);
+            } else {
+                // No data available
+                Toast.makeText(RegulationsActivity.this,
+                        "No regulation data available", Toast.LENGTH_SHORT).show();
             }
-        });
+        } catch (Exception e) {
+            Toast.makeText(RegulationsActivity.this,
+                    "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
     }
 
     private List<RegulationData> filterByCategoryID(int categoryID) {
