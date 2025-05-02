@@ -16,10 +16,11 @@
         app:title="Regulation Detail"
         app:titleTextColor="#212121" />
 
-    <!-- Scrollable content -->
-    <ScrollView
+    <!-- Notice we're using NestedScrollView instead of ScrollView -->
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -106,14 +107,58 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Feedback section title -->
+            <!-- Feedback list section title -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="16dp"
-                android:text="Feedback"
+                android:text="Community Feedback"
+                android:textColor="#212121"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- Message for when there's no feedback -->
+            <TextView
+                android:id="@+id/textNoFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:gravity="center"
+                android:text="No feedback yet. Be the first to provide feedback!"
+                android:textColor="#757575"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <!-- Loading indicator for feedback list -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_margin="16dp"
+                android:visibility="gone" />
+
+            <!-- Feedback list recycler view - important change to fixed height -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="true"
+                android:paddingBottom="8dp" />
+
+            <!-- Add new feedback section title -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:text="Add Your Feedback"
                 android:textColor="#212121"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -147,15 +192,29 @@
                             android:inputType="textMultiLine" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Submit button -->
-                    <Button
-                        android:id="@+id/buttonSubmitFeedback"
+                    <!-- Submit button and progress indicator -->
+                    <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="Submit Feedback"
-                        android:textAllCaps="false"
-                        android:backgroundTint="#4CAF50" />
+                        android:layout_marginTop="16dp">
+
+                        <Button
+                            android:id="@+id/buttonSubmitFeedback"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Submit Feedback"
+                            android:textAllCaps="false"
+                            android:backgroundTint="#4CAF50" />
+
+                        <ProgressBar
+                            android:id="@+id/submitProgress"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="16dp"
+                            android:visibility="gone" />
+                    </RelativeLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
@@ -164,5 +223,5 @@
                 android:layout_width="match_parent"
                 android:layout_height="32dp" />
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 </LinearLayout>

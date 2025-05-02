@@ -76,9 +76,10 @@ public class RegulationsActivity extends AppCompatActivity {
                 // Data loaded successfully, filter by category ID
                 List<RegulationData> filtered = filterByCategoryID(categoryID);
 
-                // Set up adapter
+                // Set up adapter with click listener
                 RegulationAdapter adapter = new RegulationAdapter(filtered, regulation -> {
-                    // Optional: handle click events here
+                    // Handle item click - navigate to detail activity
+                    openRegulationDetail(regulation);
                 });
 
                 recyclerView.setAdapter(adapter);
@@ -90,6 +91,46 @@ public class RegulationsActivity extends AppCompatActivity {
         } catch (Exception e) {
             Toast.makeText(RegulationsActivity.this,
                     "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /**
+     * Navigate to regulation detail page
+     */
+    private void openRegulationDetail(RegulationData regulation) {
+        android.content.Intent intent = new android.content.Intent(this, RegulationDetailActivity.class);
+
+        // Pass regulation data to the detail activity
+        intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_ID, regulation.getId());
+        intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_NAME, regulation.getRegulationName());
+        intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_CATEGORY,
+                getCategoryNameById(regulation.getCategoryID()));
+        intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_CONTENT, regulation.getContent());
+        intent.putExtra(RegulationDetailActivity.EXTRA_CATEGORY_ID, regulation.getCategoryID());
+
+        // Start the activity
+        startActivity(intent);
+    }
+
+    /**
+     * Get category name from ID
+     */
+    private String getCategoryNameById(int categoryId) {
+        switch (categoryId) {
+            case 1:
+                return "Raising Kids";
+            case 2:
+                return "Living Arrangement";
+            case 3:
+                return "Ageing";
+            case 4:
+                return "Work";
+            case 5:
+                return "Education";
+            case 6:
+                return "Health";
+            default:
+                return "Unknown";
         }
     }
 
