@@ -1,5 +1,7 @@
 package com.example.myapp.model;
 
+import com.google.firebase.firestore.PropertyName;
+
 import java.time.LocalDateTime;
 
 /**
@@ -34,42 +36,60 @@ public class CommentData extends DataItem {
 
     // --- Getters and Setters ---
 
+    @PropertyName("comment_id")
+    public int getId() {
+        return super.getId();
+    }
+
+    @PropertyName("comment_id")
+    public void setId(int id) {
+        super.setId(id);
+    }
+
     /** @return the related feedback ID */
+    @PropertyName("feedback_id")
     public int getFeedbackID() {
         return feedbackID;
     }
 
     /** @param feedbackID the feedback ID to set */
+    @PropertyName("feedback_id")
     public void setFeedbackID(int feedbackID) {
         this.feedbackID = feedbackID;
     }
 
     /** @return the comment content */
+    @PropertyName("content")
     public String getContent() {
         return content;
     }
 
     /** @param content the comment content to set */
+    @PropertyName("content")
     public void setContent(String content) {
         this.content = content;
     }
 
     /** @return the timestamp when the comment was created */
+    @PropertyName("timestamp")
     public LocalDateTime getTimestamp() {
         return timestamp;
     }
 
     /** @param timestamp the creation timestamp to set */
+    @PropertyName("timestamp")
     public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
     }
 
     /** @return the ID of the user who posted the comment */
+    @PropertyName("user_id")
     public int getUserID() {
         return userID;
     }
 
     /** @param userID the user ID to set */
+    @PropertyName("user_id")
     public void setUserID(int userID) {
         this.userID = userID;
     }

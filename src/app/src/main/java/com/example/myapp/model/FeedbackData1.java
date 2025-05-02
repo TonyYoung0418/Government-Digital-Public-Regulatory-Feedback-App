@@ -1,5 +1,7 @@
 package com.example.myapp.model;
 
+import com.google.firebase.firestore.PropertyName;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,42 +43,63 @@ public class FeedbackData1 extends DataItem {
 
     // --- Getters & Setters ---
 
+    @PropertyName("feedback_id")
+    public int getId() {
+        return super.getId();
+    }
+
+    @PropertyName("feedback_id")
+    public void setId(int id) {
+        super.setId(id);
+    }
+
+    @PropertyName("regulation_id")
     public int getRegulation() {
         return regulationID;
     }
 
+    @PropertyName("regulation_id")
     public void setRegulation(int regulationID) {
         this.regulationID = regulationID;
     }
 
+    @PropertyName("content")
     public String getContent() {
         return content;
     }
 
+    @PropertyName("content")
     public void setContent(String content) {
         this.content = content;
     }
 
+    @PropertyName("is_public")
     public boolean isPublic() {
         return isPublic;
     }
 
+
+    @PropertyName("is_public")
     public void setPublic(boolean isPublic) {
         this.isPublic = isPublic;
     }
 
+    @PropertyName("timestamp")
     public LocalDateTime getTimestamp() {
         return timestamp;
     }
 
+    @PropertyName("timestamp")
     public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
     }
 
+    @PropertyName("user_id")
     public int getUserID() {
         return userID;
     }
 
+    @PropertyName("user_id")
     public void setUserID(int userID) {
         this.userID = userID;
     }

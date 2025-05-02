@@ -1,5 +1,7 @@
 package com.example.myapp.model;
 
+import com.google.firebase.firestore.PropertyName;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,32 +33,49 @@ public class RegulationData extends DataItem {
 
     // --- Getters & Setters ---
 
+    @PropertyName("regulation_id")
+    public int getId() {
+        return super.getId();
+    }
+
+    @PropertyName("regulation_id")
+    public void setId(int id) {
+        super.setId(id);
+    }
+
+
     /** @return the regulation’s name */
+    @PropertyName("name")
     public String getRegulationName() {
         return regulationName;
     }
 
     /** @param regulationName the name to set */
+    @PropertyName("name")
     public void setRegulationName(String regulationName) {
         this.regulationName = regulationName;
     }
 
     /** @return the category ID */
+    @PropertyName("category_id")
     public int getCategoryID() {
         return categoryID;
     }
 
     /** @param categoryID the category ID to set */
+    @PropertyName("category_id")
     public void setCategoryID(int categoryID) {
         this.categoryID = categoryID;
     }
 
     /** @return the regulation’s content */
+    @PropertyName("content")
     public String getContent() {
         return content;
     }
 
     /** @param content the content to set */
+    @PropertyName("content")
     public void setContent(String content) {
         this.content = content;
     }
