@@ -1,8 +1,6 @@
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -39,8 +37,6 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
     private RegulationAdapter regulationAdapter;
     private List<RegulationData> regulationList;
     private RegulationService regulationService;
-    private int retryCount = 0;
-    private final int MAX_RETRIES = 20;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -111,21 +107,19 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
     }
 
     private void loadRegulations() {
-        Log.d(TAG, "Loading data from Firebase - Retry count: " + retryCount);
+        Log.d(TAG, "Loading data from Firebase");
 
-        // Use Handler to delay data check
-        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+        // Fetch data asynchronously
+        regulationService.getAllRegulationsAsync(new RegulationService.RegulationDataCallback() {
             @Override
-            public void run() {
+            public void onComplete(boolean success, List<RegulationData> regulations) {
                 try {
-                    regulationList = regulationService.getAllRegulations();
-                    Log.d(TAG, "Load result: " + (regulationList != null ? "Success, count: " + regulationList.size() : "List is empty"));
+                    if (success && regulations != null && !regulations.isEmpty()) {
+                        // Data loaded successfully
+                        regulationList = regulations;
+                        Log.d(TAG, "Load successful: " + regulations.size() + " records");
 
-                    if (regulationList != null && !regulationList.isEmpty()) {
-                        // Reset retry counter
-                        retryCount = 0;
-
-                        // Show data directly
+                        // Show list regardless of search input
                         layoutInitialState.setVisibility(View.GONE);
                         recyclerViewRegulations.setVisibility(View.VISIBLE);
 
@@ -137,26 +131,22 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
                             filterRegulations(editTextSearch.getText().toString());
                         }
                     } else {
-                        // Data not yet loaded, check retry limit
-                        if (retryCount < MAX_RETRIES) {
-                            retryCount++;
-                            Log.d(TAG, "Data not loaded, retrying in 0.5 seconds - Retry count: " + retryCount);
-                            // Retry after delay
-                            new Handler(Looper.getMainLooper()).postDelayed(this, 500); // Retry after 0.5 seconds
-                        } else {
-                            // Exceeded max retries, show error
-                            Log.e(TAG, "Data loading timed out after " + retryCount + " retries");
-                            Toast.makeText(Search_Activity.this, "Failed to load regulations, please check network connection", Toast.LENGTH_SHORT).show();
-                        }
+                        // Data loading failed or empty
+                        Log.e(TAG, "Load failed or data is empty");
+                        Toast.makeText(Search_Activity.this,
+                                "Unable to load regulation data, please try again later", Toast.LENGTH_SHORT).show();
+                        layoutInitialState.setVisibility(View.VISIBLE);
+                        recyclerViewRegulations.setVisibility(View.GONE);
                     }
                 } catch (Exception e) {
-                    Log.e(TAG, "Error loading regulations: " + e.getMessage(), e);
-                    Toast.makeText(Search_Activity.this, "Error loading regulations: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Log.e(TAG, "Error processing loaded data: " + e.getMessage(), e);
+                    Toast.makeText(Search_Activity.this,
+                            "Error loading regulations: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                     layoutInitialState.setVisibility(View.VISIBLE);
                     recyclerViewRegulations.setVisibility(View.GONE);
                 }
             }
-        }, 500); // Initial delay of 0.5 seconds
+        });
     }
 
     // Filter regulations based on search query

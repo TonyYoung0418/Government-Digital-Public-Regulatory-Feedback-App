@@ -1,8 +1,6 @@
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
@@ -149,24 +147,26 @@ public class RegulationSearchActivity extends AppCompatActivity implements Regul
         textViewHint.setVisibility(View.VISIBLE);
         recyclerViewRegulations.setVisibility(View.GONE);
 
-        // Use Handler to delay data check
-        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+        // Fetch data asynchronously
+        regulationService.getAllRegulationsAsync(new RegulationService.RegulationDataCallback() {
             @Override
-            public void run() {
-                List<RegulationData> data = regulationService.getAllRegulations();
-                if (data != null && !data.isEmpty()) {
-                    // Data loaded, update UI
-                    regulationList = data;
+            public void onComplete(boolean success, List<RegulationData> regulations) {
+                if (success && regulations != null && !regulations.isEmpty()) {
+                    // Data loaded successfully
+                    regulationList = regulations;
                     regulationAdapter.updateData(regulationList);
-
                     textViewHint.setVisibility(View.GONE);
                     recyclerViewRegulations.setVisibility(View.VISIBLE);
                 } else {
-                    // Data not yet loaded, retry after delay
-                    new Handler(Looper.getMainLooper()).postDelayed(this, 500); // Retry after 0.5 seconds
+                    // Data loading failed or empty
+                    textViewHint.setText("Failed to load regulation data");
+                    textViewHint.setVisibility(View.VISIBLE);
+                    recyclerViewRegulations.setVisibility(View.GONE);
+                    Toast.makeText(RegulationSearchActivity.this,
+                            "Unable to load regulation data, please try again later", Toast.LENGTH_SHORT).show();
                 }
             }
-        }, 500); // Initial delay of 0.5 seconds
+        });
     }
 
     @Override

@@ -1,8 +1,6 @@
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.MenuItem;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -70,27 +68,28 @@ public class RegulationsActivity extends AppCompatActivity {
     }
 
     private void loadRegulations() {
-        // Use Handler to delay data check
-        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+        // Fetch data asynchronously
+        regulationService.getAllRegulationsAsync(new RegulationService.RegulationDataCallback() {
             @Override
-            public void run() {
-                allRegulations = regulationService.getAllRegulations();
-                if (allRegulations != null && !allRegulations.isEmpty()) {
-                    // Data loaded, filter regulations by category ID
+            public void onComplete(boolean success, List<RegulationData> regulations) {
+                if (success && regulations != null && !regulations.isEmpty()) {
+                    // Data loaded successfully, filter by category ID
+                    allRegulations = regulations;
                     List<RegulationData> filtered = filterByCategoryID(categoryID);
 
                     // Set up adapter
                     RegulationAdapter adapter = new RegulationAdapter(filtered, regulation -> {
-                        // Optional: handle item clicks here
+                        // Optional: handle clicks here
                     });
 
                     recyclerView.setAdapter(adapter);
                 } else {
-                    // Data not yet loaded, retry after delay
-                    new Handler(Looper.getMainLooper()).postDelayed(this, 500); // Retry after 0.5 seconds
+                    // Data loading failed or empty
+                    Toast.makeText(RegulationsActivity.this,
+                            "Unable to load regulation data, please try again later", Toast.LENGTH_SHORT).show();
                 }
             }
-        }, 500); // Initial delay of 0.5 seconds
+        });
     }
 
     private List<RegulationData> filterByCategoryID(int categoryID) {

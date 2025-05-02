@@ -1,8 +1,11 @@
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
 import android.widget.ListView;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,18 +14,23 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.myapp.R;
-import com.example.myapp.model.DataItem;
-import com.example.myapp.factory_observer.DataObserver;
-import com.example.myapp.view.adapter.DataItemAdapter;
-import com.example.myapp.repository.DataRepository;
-import com.example.myapp.model.FeedbackData;
+import com.example.myapp.model.FeedbackData1;
+import com.example.myapp.service.FeedbackService;
+import com.example.myapp.view.adapter.FeedbackDataAdapter;
 import com.google.android.material.appbar.MaterialToolbar;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public class MyFeedback_Activity extends AppCompatActivity implements DataObserver {
+public class MyFeedback_Activity extends AppCompatActivity {
 
-    private DataItemAdapter adapter;
+    private static final String TAG = "MyFeedback_Activity";
+
+    private FeedbackDataAdapter adapter;
+    private FeedbackService feedbackService;
+    private List<FeedbackData1> feedbackList;
+    private ListView listView;
+    private TextView descriptionText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,52 +55,76 @@ public class MyFeedback_Activity extends AppCompatActivity implements DataObserv
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        // Initialize ListView and adapter
-        ListView listView = findViewById(R.id.listViewFeedback);
-        List<FeedbackData> initial = DataRepository.getInstance().getDataList();
-        adapter = new DataItemAdapter(this, initial);
+        // Initialize FeedbackService
+        feedbackService = new FeedbackService();
+
+        // Initialize views
+        listView = findViewById(R.id.listViewFeedback);
+        descriptionText = findViewById(R.id.descriptionText);
+
+        // Initialize empty list and adapter
+        feedbackList = new ArrayList<>();
+        adapter = new FeedbackDataAdapter(this, feedbackList);
         listView.setAdapter(adapter);
 
-
-        // Register as observer for new data and start streaming every 3 seconds
-        DataRepository.getInstance().registerObserver(this);
-        DataRepository.getInstance().startStreaming(3000);
+        // Load data from Firebase
+        loadFeedbackData();
     }
 
     /**
-     * Called when a new data item is added.
-     * @param newItem the newly added DataItem
+     * Loads feedback data from Firebase
      */
-    @Override
-    public void onDataAdded(DataItem newItem) {
-        // Only handle FeedbackData instances
-        if (newItem instanceof FeedbackData) {
-            final FeedbackData fb = (FeedbackData) newItem;
-            // Update UI on the main thread
-            runOnUiThread(new Runnable() {
-                @Override
-                public void run() {
-                    adapter.notifyDataSetChanged();
-                }
-            });
+    private void loadFeedbackData() {
+        // Display loading state
+        if (descriptionText != null) {
+            descriptionText.setText("Loading your feedback submissions...");
         }
+
+        // Asynchronously load data
+        feedbackService.getAllFeedbackAsync(new FeedbackService.FeedbackDataCallback() {
+            @Override
+            public void onComplete(boolean success, List<FeedbackData1> feedbacks) {
+                // Update UI on the main thread
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        // Restore description text
+                        if (descriptionText != null) {
+                            descriptionText.setText("Your recent feedback submissions");
+                        }
+
+                        if (success && feedbacks != null && !feedbacks.isEmpty()) {
+                            // Data loaded successfully
+                            feedbackList.clear();
+                            feedbackList.addAll(feedbacks);
+                            adapter.notifyDataSetChanged();
+                            Log.d(TAG, "Successfully loaded " + feedbacks.size() + " feedback entries");
+                        } else {
+                            // Data is empty or loading failed
+                            if (!success) {
+                                Toast.makeText(MyFeedback_Activity.this,
+                                        "Failed to load feedback data. Please try again later.",
+                                        Toast.LENGTH_SHORT).show();
+                                Log.e(TAG, "Failed to load feedback data");
+                            } else {
+                                Toast.makeText(MyFeedback_Activity.this,
+                                        "No feedback submissions found.",
+                                        Toast.LENGTH_SHORT).show();
+                                Log.d(TAG, "No feedback data found");
+                            }
+                        }
+                    }
+                });
+            }
+        });
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle App Bar back arrow click
         if (item.getItemId() == android.R.id.home) {
             finish();
             return true;
         }
         return super.onOptionsItemSelected(item);
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        // Unregister observer and stop data streaming
-        DataRepository.getInstance().unregisterObserver(this);
-        DataRepository.getInstance().stopStreaming();
     }
 }
