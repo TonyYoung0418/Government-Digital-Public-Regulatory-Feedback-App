@@ -4,8 +4,11 @@ import org.w3c.dom.Element;
 import com.example.myapp.model.FeedbackData1;
 import com.example.myapp.model.UserData;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.Date;
 
 /**
  * Parser implementation to convert an XML element into a FeedbackData1 instance.
@@ -23,7 +26,15 @@ public class FeedbackData1Parser implements DataParser<FeedbackData1> {
 
         // Parse the timestamp
         String timestampStr = e.getElementsByTagName("timestamp").item(0).getTextContent();
-        LocalDateTime timestamp = LocalDateTime.parse(timestampStr, DATE_FORMATTER);
+        // 1) Parse the timestamp string into a LocalDateTime using the specified formatter
+        LocalDateTime ldt = LocalDateTime.parse(timestampStr, DATE_FORMATTER);
+
+        // 2) Convert the LocalDateTime to an Instant in the system default time zone, then to a java.util.Date
+        Instant instant = ldt.atZone(ZoneId.systemDefault()).toInstant();
+        Date date = Date.from(instant);
+
+        // 3) Construct a Firestore Timestamp from the java.util.Date
+        com.google.firebase.Timestamp timestamp = new com.google.firebase.Timestamp(date);
 
         int userID = Integer.parseInt(e.getElementsByTagName("userID").item(0).getTextContent());
 

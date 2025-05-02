@@ -1,6 +1,8 @@
 package com.example.myapp.factory_observer;
 
 import com.example.myapp.model.*;
+import com.google.firebase.Timestamp;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -69,7 +71,7 @@ public final class DataItemFactory {
                         (Integer) args[1],
                         (String) args[2],
                         (Boolean) args[3],
-                        (LocalDateTime) args[4],
+                        (Timestamp) args[4],
                         (Integer) args[5]
                 );
             case COMMENT:
@@ -77,7 +79,7 @@ public final class DataItemFactory {
                         (Integer) args[0],
                         (Integer) args[1],
                         (String) args[2],
-                        (LocalDateTime) args[3],
+                        (Timestamp) args[3],
                         (Integer) args[4]
                 );
             case ACCOUNT:

@@ -1,5 +1,6 @@
 package com.example.myapp.model;
 
+import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.PropertyName;
 
 import java.time.LocalDateTime;
@@ -10,8 +11,13 @@ import java.time.LocalDateTime;
 public class CommentData extends DataItem {
     private int feedbackID;
     private String content;
-    private LocalDateTime timestamp;
+    private Timestamp timestamp;
+
     private int userID;
+
+    public CommentData(){
+        super(0);
+    }
 
     /**
      * Constructs a new CommentData instance.
@@ -25,7 +31,7 @@ public class CommentData extends DataItem {
     public CommentData(int commentID,
                        int feedbackID,
                        String content,
-                       LocalDateTime timestamp,
+                       Timestamp timestamp,
                        int userID) {
         super(commentID);
         this.feedbackID = feedbackID;
@@ -72,13 +78,13 @@ public class CommentData extends DataItem {
 
     /** @return the timestamp when the comment was created */
     @PropertyName("timestamp")
-    public LocalDateTime getTimestamp() {
+    public Timestamp getTimestamp() {
         return timestamp;
     }
 
     /** @param timestamp the creation timestamp to set */
     @PropertyName("timestamp")
-    public void setTimestamp(LocalDateTime timestamp) {
+    public void setTimestamp(Timestamp timestamp) {
         this.timestamp = timestamp;
     }
 
