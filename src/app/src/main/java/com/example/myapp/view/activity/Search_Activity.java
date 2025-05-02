@@ -1,6 +1,8 @@
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -16,13 +18,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapp.R;
-import com.example.myapp.view.adapter.RegulationAdapter;
 import com.example.myapp.model.RegulationData;
-import com.example.myapp.util.RegulationParser;
+import com.example.myapp.service.RegulationService;
+import com.example.myapp.util.CategoryMapper;
+import com.example.myapp.view.adapter.RegulationAdapter;
 
 import android.content.Intent;
-import com.example.myapp.view.activity.RegulationDetailActivity;
-import com.example.myapp.util.CategoryMapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,13 +38,20 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
     private RecyclerView recyclerViewRegulations;
     private RegulationAdapter regulationAdapter;
     private List<RegulationData> regulationList;
+    private RegulationService regulationService;
+    private int retryCount = 0;
+    private final int MAX_RETRIES = 20;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search);
 
-        // Initialize toolbar and enable back button
+        // Initialize RegulationService
+        regulationService = new RegulationService();
+        Log.d(TAG, "RegulationService initialized");
+
+        // Set up toolbar with back button
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
@@ -51,48 +59,51 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
-        // Bind views
+        // Initialize views
         editTextSearch = findViewById(R.id.editTextSearch);
         buttonClear = findViewById(R.id.buttonClear);
         layoutInitialState = findViewById(R.id.layoutInitialState);
         recyclerViewRegulations = findViewById(R.id.recyclerViewRegulations);
 
-        // Set up RecyclerView and load data
+        // Configure RecyclerView and load data
         setupRecyclerView();
         loadRegulations();
 
-        // Listen for text changes to handle search input
+        // Monitor search input changes
         editTextSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // Show or hide clear button
+                // Toggle clear button visibility
                 buttonClear.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
 
                 if (s.length() > 0) {
-                    // Hide initial prompt and show results
-                    layoutInitialState.setVisibility(View.GONE);
-                    recyclerViewRegulations.setVisibility(View.VISIBLE);
+                    // Filter results when there is search input
                     filterRegulations(s.toString());
                 } else {
-                    // Show initial prompt when search box is empty
-                    layoutInitialState.setVisibility(View.VISIBLE);
-                    recyclerViewRegulations.setVisibility(View.GONE);
+                    // Show all regulations when search input is empty
+                    if (regulationList != null && !regulationList.isEmpty()) {
+                        regulationAdapter.updateData(regulationList);
+                    }
                 }
+
+                // Show list regardless of search input
+                layoutInitialState.setVisibility(View.GONE);
+                recyclerViewRegulations.setVisibility(View.VISIBLE);
             }
 
             @Override
             public void afterTextChanged(Editable s) { }
         });
 
-        // Clear search input
+        // Clear search input on button click
         buttonClear.setOnClickListener(v -> editTextSearch.setText(""));
     }
 
     private void setupRecyclerView() {
-        Log.d(TAG, "Setting up RecyclerView");
+        Log.d(TAG, "Configuring RecyclerView");
         recyclerViewRegulations.setLayoutManager(new LinearLayoutManager(this));
         regulationList = new ArrayList<>();
         regulationAdapter = new RegulationAdapter(regulationList, this);
@@ -100,34 +111,62 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
     }
 
     private void loadRegulations() {
-        Log.d(TAG, "Loading regulations data");
-        try {
-            regulationList = RegulationParser.parseFromRaw(this, R.raw.regulations);
-            Log.d(TAG, "Load result: " + (regulationList != null ? "Success, count: " + regulationList.size() : "null list"));
+        Log.d(TAG, "Loading data from Firebase - Retry count: " + retryCount);
 
-            if (regulationList != null && !regulationList.isEmpty()) {
-                // Display list when data is available
-                layoutInitialState.setVisibility(View.GONE);
-                recyclerViewRegulations.setVisibility(View.VISIBLE);
-                regulationAdapter.updateData(regulationList);
-            } else {
-                // Show prompt when no data is available
-                layoutInitialState.setVisibility(View.VISIBLE);
-                recyclerViewRegulations.setVisibility(View.GONE);
+        // Use Handler to delay data check
+        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    regulationList = regulationService.getAllRegulations();
+                    Log.d(TAG, "Load result: " + (regulationList != null ? "Success, count: " + regulationList.size() : "List is empty"));
+
+                    if (regulationList != null && !regulationList.isEmpty()) {
+                        // Reset retry counter
+                        retryCount = 0;
+
+                        // Show data directly
+                        layoutInitialState.setVisibility(View.GONE);
+                        recyclerViewRegulations.setVisibility(View.VISIBLE);
+
+                        // Update adapter data
+                        regulationAdapter.updateData(regulationList);
+
+                        // Apply filter if search input exists
+                        if (editTextSearch.getText().length() > 0) {
+                            filterRegulations(editTextSearch.getText().toString());
+                        }
+                    } else {
+                        // Data not yet loaded, check retry limit
+                        if (retryCount < MAX_RETRIES) {
+                            retryCount++;
+                            Log.d(TAG, "Data not loaded, retrying in 0.5 seconds - Retry count: " + retryCount);
+                            // Retry after delay
+                            new Handler(Looper.getMainLooper()).postDelayed(this, 500); // Retry after 0.5 seconds
+                        } else {
+                            // Exceeded max retries, show error
+                            Log.e(TAG, "Data loading timed out after " + retryCount + " retries");
+                            Toast.makeText(Search_Activity.this, "Failed to load regulations, please check network connection", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                } catch (Exception e) {
+                    Log.e(TAG, "Error loading regulations: " + e.getMessage(), e);
+                    Toast.makeText(Search_Activity.this, "Error loading regulations: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    layoutInitialState.setVisibility(View.VISIBLE);
+                    recyclerViewRegulations.setVisibility(View.GONE);
+                }
             }
-        } catch (Exception e) {
-            Log.e(TAG, "Error loading regulations: " + e.getMessage(), e);
-            Toast.makeText(this, "Error loading regulations: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-            layoutInitialState.setVisibility(View.VISIBLE);
-            recyclerViewRegulations.setVisibility(View.GONE);
-        }
+        }, 500); // Initial delay of 0.5 seconds
     }
 
-    // Filter regulations based on query
+    // Filter regulations based on search query
     private void filterRegulations(String query) {
         if (regulationList == null || regulationList.isEmpty()) {
+            Log.d(TAG, "Filtering failed: Regulation list is empty");
             return;
         }
+
+        Log.d(TAG, "Filtering regulations with query: " + query);
         List<RegulationData> filteredList = new ArrayList<>();
         for (RegulationData regulation : regulationList) {
             if (regulation.getRegulationName().toLowerCase().contains(query.toLowerCase())
@@ -135,15 +174,16 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
                 filteredList.add(regulation);
             }
         }
+        Log.d(TAG, "Filter result: Found " + filteredList.size() + " matches");
         regulationAdapter.updateData(filteredList);
     }
 
     @Override
     public void onItemClick(RegulationData regulation) {
-        // First show toast for backward compatibility
+        // Show toast for backward compatibility
         Toast.makeText(this, "Selected: " + regulation.getRegulationName(), Toast.LENGTH_SHORT).show();
 
-        // Navigate to detail page
+        // Navigate to regulation detail page
         Intent intent = new Intent(this, RegulationDetailActivity.class);
         intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_ID, regulation.getId());
         intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_NAME, regulation.getRegulationName());

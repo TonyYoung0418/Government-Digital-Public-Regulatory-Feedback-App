@@ -1,8 +1,11 @@
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.MenuItem;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,23 +18,30 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapp.R;
 import com.example.myapp.model.RegulationData;
-import com.example.myapp.util.RegulationParser;
+import com.example.myapp.service.RegulationService;
 import com.example.myapp.view.adapter.RegulationAdapter;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class RegulationsActivity extends AppCompatActivity {
 
     private List<RegulationData> allRegulations;
-    private int categoryID;   // Now store categoryID instead of category name
+    private int categoryID;   // Stores categoryID instead of category name
+    private RegulationService regulationService;
+    private RecyclerView recyclerView;
+    private TextView title;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_regulations);
 
-        // Initialize toolbar
+        // Initialize RegulationService
+        regulationService = new RegulationService();
+
+        // Set up toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -44,31 +54,50 @@ public class RegulationsActivity extends AppCompatActivity {
             return insets;
         });
 
-        // Receive category ID
+        // Retrieve category ID from intent
         categoryID = getIntent().getIntExtra("categoryID", -1);
 
-        TextView title = findViewById(R.id.regulationTitle);
+        title = findViewById(R.id.regulationTitle);
         title.setText("Regulations");
 
-        // Load all regulations
-        allRegulations = RegulationParser.parseFromAssets(this, "regulations.json");
-
-        // Filter regulations by the selected category ID
-        List<RegulationData> filtered = filterByCategoryID(categoryID);
-
-        // Setup RecyclerView
-        RecyclerView recyclerView = findViewById(R.id.regulationsRecyclerView);
+        // Configure RecyclerView
+        recyclerView = findViewById(R.id.regulationsRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-
-        RegulationAdapter adapter = new RegulationAdapter(filtered, regulation -> {
-            // Optional: handle clicks here
-        });
-
-        recyclerView.setAdapter(adapter);
         recyclerView.setHasFixedSize(true);
+
+        // Load data from Firebase
+        loadRegulations();
+    }
+
+    private void loadRegulations() {
+        // Use Handler to delay data check
+        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                allRegulations = regulationService.getAllRegulations();
+                if (allRegulations != null && !allRegulations.isEmpty()) {
+                    // Data loaded, filter regulations by category ID
+                    List<RegulationData> filtered = filterByCategoryID(categoryID);
+
+                    // Set up adapter
+                    RegulationAdapter adapter = new RegulationAdapter(filtered, regulation -> {
+                        // Optional: handle item clicks here
+                    });
+
+                    recyclerView.setAdapter(adapter);
+                } else {
+                    // Data not yet loaded, retry after delay
+                    new Handler(Looper.getMainLooper()).postDelayed(this, 500); // Retry after 0.5 seconds
+                }
+            }
+        }, 500); // Initial delay of 0.5 seconds
     }
 
     private List<RegulationData> filterByCategoryID(int categoryID) {
+        if (allRegulations == null) {
+            return new ArrayList<>();
+        }
+
         return allRegulations.stream()
                 .filter(r -> r.getCategoryID() == categoryID)
                 .collect(Collectors.toList());

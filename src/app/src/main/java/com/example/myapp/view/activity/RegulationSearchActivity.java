@@ -1,6 +1,8 @@
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
@@ -17,12 +19,13 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapp.R;
 import com.example.myapp.view.adapter.RegulationAdapter;
 import com.example.myapp.model.RegulationData;
-import com.example.myapp.util.RegulationParser;
+import com.example.myapp.service.RegulationService;
 
 import android.content.Intent;
 import com.example.myapp.view.activity.RegulationDetailActivity;
 import com.example.myapp.util.CategoryMapper;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -36,87 +39,139 @@ public class RegulationSearchActivity extends AppCompatActivity implements Regul
     private RecyclerView recyclerViewRegulations;
     private RegulationAdapter regulationAdapter;
     private List<RegulationData> regulationList;
+    private RegulationService regulationService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_regulation_search);
 
-        // Initialize toolbar with back button
+        // Initialize service
+        regulationService = new RegulationService();
+
+        // Set up toolbar with back button
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setDisplayShowHomeEnabled(true);
 
-        // Bind views
+        // Initialize views
         editTextSearch = findViewById(R.id.editTextSearch);
         buttonClear = findViewById(R.id.buttonClear);
         textViewHint = findViewById(R.id.textViewHint);
         recyclerViewRegulations = findViewById(R.id.recyclerViewRegulations);
 
-        // Hide clear button initially
+        // Hide clear button by default
         buttonClear.setVisibility(View.GONE);
 
-        // Listen for search input changes
+        // Monitor search input changes
         editTextSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // Show or hide clear button based on input
+                // Toggle clear button visibility based on input
                 buttonClear.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
-                // will implement search logic here
+
+                // Implement search logic
+                if (s.length() > 0) {
+                    try {
+                        int id = Integer.parseInt(s.toString());
+                        // Search regulation by ID
+                        RegulationData regulation = regulationService.getRegulationById(id);
+                        if (regulation != null) {
+                            List<RegulationData> filteredList = new ArrayList<>();
+                            filteredList.add(regulation);
+                            regulationAdapter.updateData(filteredList);
+                            textViewHint.setVisibility(View.GONE);
+                            recyclerViewRegulations.setVisibility(View.VISIBLE);
+                        } else {
+                            regulationAdapter.updateData(new ArrayList<>());
+                            textViewHint.setText("No regulation found with ID " + id);
+                            textViewHint.setVisibility(View.VISIBLE);
+                            recyclerViewRegulations.setVisibility(View.GONE);
+                        }
+                    } catch (NumberFormatException e) {
+                        // If input is not a number, show all regulations
+                        if (regulationList != null && !regulationList.isEmpty()) {
+                            textViewHint.setVisibility(View.GONE);
+                            recyclerViewRegulations.setVisibility(View.VISIBLE);
+                            regulationAdapter.updateData(regulationList);
+                        } else {
+                            loadRegulations();
+                        }
+                    }
+                } else {
+                    // If input is empty, show all regulations
+                    if (regulationList != null && !regulationList.isEmpty()) {
+                        textViewHint.setVisibility(View.GONE);
+                        recyclerViewRegulations.setVisibility(View.VISIBLE);
+                        regulationAdapter.updateData(regulationList);
+                    } else {
+                        loadRegulations();
+                    }
+                }
             }
 
             @Override
             public void afterTextChanged(Editable s) { }
         });
 
-        // Handle clear button click: reset search input and reload all regulations
+        // Clear button click handler: reset search and reload all regulations
         buttonClear.setOnClickListener(v -> {
             editTextSearch.setText("");
             buttonClear.setVisibility(View.GONE);
             loadRegulations();
         });
 
-        // Set up RecyclerView and load initial data
+        // Configure RecyclerView and load initial data
         setupRecyclerView();
         loadRegulations();
     }
 
     /**
-     * Configure RecyclerView and adapter.
+     * Sets up RecyclerView and its adapter.
      */
     private void setupRecyclerView() {
         recyclerViewRegulations.setLayoutManager(new LinearLayoutManager(this));
-        // Load data from raw resources
-        regulationList = RegulationParser.parseFromRaw(this, R.raw.regulations);
+        regulationList = new ArrayList<>();
         regulationAdapter = new RegulationAdapter(regulationList, this);
         recyclerViewRegulations.setAdapter(regulationAdapter);
     }
 
     /**
-     * Load regulation data and update UI.
+     * Loads regulation data and updates the UI.
      */
     private void loadRegulations() {
-        // Load data from raw resources
-        regulationList = RegulationParser.parseFromRaw(this, R.raw.regulations);
-        if (regulationList.isEmpty()) {
-            // Show hint if no data
-            textViewHint.setVisibility(View.VISIBLE);
-            recyclerViewRegulations.setVisibility(View.GONE);
-        } else {
-            // Display data when available
-            textViewHint.setVisibility(View.GONE);
-            recyclerViewRegulations.setVisibility(View.VISIBLE);
-            regulationAdapter.updateData(regulationList);
-        }
+        // Display loading state
+        textViewHint.setText("Loading data...");
+        textViewHint.setVisibility(View.VISIBLE);
+        recyclerViewRegulations.setVisibility(View.GONE);
+
+        // Use Handler to delay data check
+        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                List<RegulationData> data = regulationService.getAllRegulations();
+                if (data != null && !data.isEmpty()) {
+                    // Data loaded, update UI
+                    regulationList = data;
+                    regulationAdapter.updateData(regulationList);
+
+                    textViewHint.setVisibility(View.GONE);
+                    recyclerViewRegulations.setVisibility(View.VISIBLE);
+                } else {
+                    // Data not yet loaded, retry after delay
+                    new Handler(Looper.getMainLooper()).postDelayed(this, 500); // Retry after 0.5 seconds
+                }
+            }
+        }, 500); // Initial delay of 0.5 seconds
     }
 
     @Override
     public void onItemClick(RegulationData regulation) {
-        // Show a toast message
+        // Display toast with selected regulation name
         Toast.makeText(this, "Selected: " + regulation.getRegulationName(), Toast.LENGTH_SHORT).show();
 
         // Navigate to regulation detail activity
