@@ -14,6 +14,10 @@ public class CategoryData extends DataItem {
     private String imgName;
     private String description;
 
+    public CategoryData() {
+        super(0);
+    }
+
 
     /**
      * Constructs a new CategoryData.
@@ -32,6 +36,7 @@ public class CategoryData extends DataItem {
         this.imgName      = imgName;
         this.description  = description;
     }
+
 
     // --- Getters & Setters ---
 

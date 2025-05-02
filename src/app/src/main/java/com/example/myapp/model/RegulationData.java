@@ -13,6 +13,10 @@ public class RegulationData extends DataItem {
     private int categoryID;
     private String content;
 
+    public RegulationData() {
+        super(0);
+    }
+
     /**
      * Constructs a new RegulationData.
      *

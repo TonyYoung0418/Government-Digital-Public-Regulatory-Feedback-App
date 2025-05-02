@@ -1,43 +1,71 @@
 package com.example.myapp.service;
 
-import android.content.Context;
 import com.example.myapp.model.CategoryData;
-import com.example.myapp.repository.CategoryRepositoryXml;
+import com.example.myapp.repository.DaoRepository;
 
 import java.util.List;
 
-/**
- * Service layer for business operations on categories.
- * Delegates to XML-backed repository.
- */
 public class CategoryService {
-    private final CategoryRepositoryXml repo;
+    // Internal DaoRepository for managing the "categories" collection
+    private final DaoRepository<CategoryData> repo;
 
     /**
-     * Constructs the service with application context for repository.
-     *
-     * @param context Android context used by repository
+     * Constructs a CategoryService by initializing the DaoRepository.
+     * The collection name is fixed as "categories" and the item type as CategoryData.
      */
-    public CategoryService(Context context) {
-        this.repo = CategoryRepositoryXml.getInstance(context);
+    public CategoryService() {
+        this.repo = new DaoRepository<>("categories", CategoryData.class);
     }
 
     /**
-     * Retrieves all categories.
+     * Retrieves all categories in sorted order by ID (in-order traversal of the AVL tree).
      *
-     * @return list of CategoryData
+     * @return A List of CategoryData sorted by ID.
      */
     public List<CategoryData> getAllCategories() {
-        return repo.getAll();
+        return repo.getAllInOrder();
     }
 
     /**
-     * Retrieves a category by its ID.
+     * Finds a single CategoryData by its ID.
      *
-     * @param categoryId unique identifier
-     * @return CategoryData or null if not found
+     * @param categoryId The ID of the category to look up.
+     * @return The matching CategoryData if found; otherwise, null.
      */
     public CategoryData getCategoryById(int categoryId) {
-        return repo.getById(categoryId);
+        // Iterate over the in-order list to locate the item
+        for (CategoryData c : repo.getAllInOrder()) {
+            if (c.getId() == categoryId) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Adds a new category to both the in-memory AVL tree and Firestore.
+     *
+     * @param category The CategoryData to add.
+     */
+    public void addCategory(CategoryData category) {
+        repo.add(category);
+    }
+
+    /**
+     * Updates an existing category in both the in-memory AVL tree and Firestore.
+     *
+     * @param category The CategoryData to update.
+     */
+    public void updateCategory(CategoryData category) {
+        repo.update(category);
+    }
+
+    /**
+     * Deletes a category from both the in-memory AVL tree and Firestore.
+     *
+     * @param category The CategoryData to delete.
+     */
+    public void deleteCategory(CategoryData category) {
+        repo.delete(category);
     }
 }

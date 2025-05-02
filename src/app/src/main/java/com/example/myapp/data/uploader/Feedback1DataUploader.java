@@ -54,7 +54,7 @@ public class Feedback1DataUploader {
             map.put("content",        feedback.getContent());
             map.put("is_public",      feedback.isPublic());
             // Convert timestamp to ISO string
-            map.put("timestamp",      feedback.getTimestamp().toString());
+            map.put("timestamp",      feedback.getTimestamp());
             map.put("user_id",        feedback.getUserID());
             // Comments omitted; add if necessary
 

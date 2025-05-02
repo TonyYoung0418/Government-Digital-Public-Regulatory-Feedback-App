@@ -53,7 +53,7 @@ public class CommentDataUploader {
             map.put("feedback_id",  comment.getFeedbackID());
             map.put("content",      comment.getContent());
             // Convert timestamp to ISO string
-            map.put("timestamp",    comment.getTimestamp().toString());
+            map.put("timestamp",    comment.getTimestamp());
             map.put("user_id",      comment.getUserID());
             // Add additional fields here if CommentData class is extended
 

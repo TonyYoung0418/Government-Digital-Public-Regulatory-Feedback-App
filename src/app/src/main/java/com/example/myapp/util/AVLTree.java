@@ -2,6 +2,9 @@ package com.example.myapp.util;
 
 import com.example.myapp.model.DataItem;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * AVLTree implementation that tracks the number of nodes (size).
  */
@@ -255,5 +258,19 @@ public class AVLTree {
         } else {
             return searchNode(node.right, id);
         }
+    }
+
+    public List<DataItem> inOrder() {
+        List<DataItem> result = new ArrayList<>();
+        inOrder(root, result);
+        return result;
+    }
+
+    // helper
+    private void inOrder(Node node, List<DataItem> list) {
+        if (node == null) return;
+        inOrder(node.left, list);    // traverse left subtree
+        list.add(node.data);         // visit this node
+        inOrder(node.right, list);   // traverse right subtree
     }
 }

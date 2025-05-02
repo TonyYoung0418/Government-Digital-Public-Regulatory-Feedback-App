@@ -1,5 +1,6 @@
 package com.example.myapp.model;
 
+import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.PropertyName;
 
 import java.time.LocalDateTime;
@@ -13,9 +14,13 @@ public class FeedbackData1 extends DataItem {
     private int regulationID;
     private String content;
     private boolean isPublic;
-    private LocalDateTime timestamp;
+    private Timestamp timestamp;
     private int userID;
     private List<CommentData> comments = new ArrayList<>();
+
+    public FeedbackData1() {
+        super(0);
+    }
 
     /**
      * Constructs a new FeedbackData.
@@ -31,7 +36,7 @@ public class FeedbackData1 extends DataItem {
                         int regulationID,
                         String content,
                         boolean isPublic,
-                        LocalDateTime timestamp,
+                        Timestamp timestamp,
                         int userID) {
         super(feedbackID);
         this.regulationID = regulationID;
@@ -85,12 +90,12 @@ public class FeedbackData1 extends DataItem {
     }
 
     @PropertyName("timestamp")
-    public LocalDateTime getTimestamp() {
+    public Timestamp getTimestamp() {
         return timestamp;
     }
 
     @PropertyName("timestamp")
-    public void setTimestamp(LocalDateTime timestamp) {
+    public void setTimestamp(Timestamp timestamp) {
         this.timestamp = timestamp;
     }
 

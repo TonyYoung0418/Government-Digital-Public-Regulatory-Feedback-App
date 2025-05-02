@@ -1,5 +1,7 @@
 package com.example.myapp.model;
 
+import com.google.firebase.firestore.PropertyName;
+
 /**
  * Represents a user account, extending the base DataItem.
  */
@@ -7,6 +9,10 @@ public class AccountData extends DataItem {
     private String name;
     private String email;
     private String password;
+
+    public AccountData() {
+        super(0);
+    }
 
     /**
      * Constructs a new AccountData instance.
@@ -23,12 +29,13 @@ public class AccountData extends DataItem {
         this.password = password;
     }
 
-    // --- Getters and Setters ---
-
-
-    @Override
+    @PropertyName("account_id")
     public int getId() {
         return super.getId();
+    }
+    @PropertyName("account_id")
+    public void setId(int id) {
+        super.setId(id);
     }
 
     /** @return the account holder's name */
