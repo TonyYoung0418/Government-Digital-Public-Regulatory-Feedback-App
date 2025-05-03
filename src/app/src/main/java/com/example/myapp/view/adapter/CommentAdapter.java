@@ -55,7 +55,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
             holder.textTimestamp.setText("Unknown date");
         }
 
-        // Set the user ID (in a real app, you would display the username instead)
+        // Set the user ID
         holder.textUser.setText("User #" + comment.getUserID());
     }
 

@@ -132,7 +132,7 @@ public class FeedbackAdapter extends RecyclerView.Adapter<FeedbackAdapter.Feedba
             holder.textTimestamp.setText("Unknown date");
         }
 
-        // Set the user ID (in a real app, you would display the username instead)
+        // Set the user ID
         holder.textUser.setText("User #" + feedback.getUserID());
 
         // Check if this feedback is liked and set the appropriate icon
@@ -156,9 +156,6 @@ public class FeedbackAdapter extends RecyclerView.Adapter<FeedbackAdapter.Feedba
                 intent.putExtra(FeedbackDetailActivity.EXTRA_FEEDBACK_TIMESTAMP,
                         feedback.getTimestamp().toDate().getTime());
             }
-
-            // You might also want to pass the regulation name if available
-            // intent.putExtra(FeedbackDetailActivity.EXTRA_REGULATION_NAME, "Regulation Name");
 
             // Start the activity
             context.startActivity(intent);
