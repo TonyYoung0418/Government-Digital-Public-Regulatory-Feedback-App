@@ -122,11 +122,14 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewComments"
                 android:layout_width="match_parent"
-                android:layout_height="300dp"
+                android:layout_height="wrap_content"
+                android:minHeight="100dp"
+                android:maxHeight="400dp"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
+                android:layout_marginBottom="16dp"
                 android:clipToPadding="false"
-                android:nestedScrollingEnabled="true"
+                android:nestedScrollingEnabled="false"
                 android:paddingBottom="8dp" />
 
             <!-- Add new comment section title -->
