@@ -98,6 +98,21 @@
                 android:textColor="#444444"
                 android:textSize="16sp" />
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp">
+
+                <Button
+                    android:id="@+id/btnEditProfile"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Edit Profile" />
+            </LinearLayout>
+
             <!-- Privacy Toggle Button -->
             <LinearLayout
                 android:layout_width="match_parent"
