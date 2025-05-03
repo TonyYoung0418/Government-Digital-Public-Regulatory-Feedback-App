@@ -80,12 +80,12 @@ public class UserRepository {
 
         String docId = String.valueOf(id);
         Map<String, Object> updates = new HashMap<>();
-        updates.put("name",               user.getName());
-        updates.put("email",              user.getEmail());
-        updates.put("password",           user.getPassword());
-        updates.put("phoneNum",           user.getPhoneNum());
-        updates.put("introduction",       user.getIntroduction());
-        updates.put("profileIsPrivate",   user.isProfileIsPrivate());
+        updates.put("name", user.getName());
+        updates.put("email", user.getEmail());
+        updates.put("password", user.getPassword());
+        updates.put("phoneNum", user.getPhoneNum());
+        updates.put("introduction", user.getIntroduction());
+        updates.put("profileIsPrivate", user.isProfileIsPrivate());
 
         colRef.document(docId)
                 .set(updates, SetOptions.merge())
@@ -108,44 +108,59 @@ public class UserRepository {
     }
 
     /**
-     * Reads a single User document by its account ID.
+     * Fetches a UserData object by its userId, with null‐safe handling for missing fields.
+     *
+     * @param userId    the numeric ID of the user document (10010–19999)
+     * @param onSuccess called with the populated UserData when the fetch completes successfully
+     * @param onFailure called with an Exception if the fetch fails or the data is invalid
      */
-    public void getUserById(int userId,
-                            @NonNull OnSuccessListener<UserData> onSuccess,
-                            @NonNull OnFailureListener onFailure) {
-        validateUserId(userId);
+    public void findUserById(int userId,
+                             OnSuccessListener<UserData> onSuccess,
+                             OnFailureListener onFailure) {
         String docId = String.valueOf(userId);
-
         colRef.document(docId)
                 .get()
-                .addOnSuccessListener((DocumentSnapshot snapshot) -> {
-                    if (snapshot.exists()) {
-                        // Map fields manually to UserData
-                        int id                = snapshot.getLong("account_id").intValue();
-                        String name           = snapshot.getString("name");
-                        String email          = snapshot.getString("email");
-                        String password       = snapshot.getString("password");
-                        long phoneNum         = snapshot.getLong("phoneNum");
-                        String introduction   = snapshot.getString("introduction");
-                        Boolean isPrivateFlag = snapshot.getBoolean("profileIsPrivate");
-                        boolean isPrivate     = isPrivateFlag != null && isPrivateFlag;
-
-                        UserData user = new UserData(
-                                id,
-                                name,
-                                email,
-                                password,
-                                phoneNum,
-                                introduction,
-                                isPrivate
-                        );
-                        onSuccess.onSuccess(user);
-                    } else {
-                        onFailure.onFailure(
-                                new Exception("User with ID " + userId + " does not exist")
-                        );
+                .addOnSuccessListener(snapshot -> {
+                    // 1. Check that the document actually exists
+                    if (!snapshot.exists()) {
+                        onFailure.onFailure(new Exception("User not found"));
+                        return;
                     }
+
+                    // 2. Safely retrieve the numeric account_id field (may be null)
+                    Long idLong = snapshot.getLong("account_id");
+                    int id;
+                    if (idLong != null) {
+                        // Use the stored account_id if present
+                        id = idLong.intValue();
+                    } else {
+                        // Fallback: parse the document ID string into an int
+                        try {
+                            id = Integer.parseInt(snapshot.getId());
+                        } catch (NumberFormatException e) {
+                            onFailure.onFailure(new Exception("Invalid user ID format"));
+                            return;
+                        }
+                    }
+
+                    // 3. Retrieve other fields safely (they may also be null)
+                    String name = snapshot.getString("name");           // may be null
+                    String password = snapshot.getString("password");
+                    String email = snapshot.getString("email");          // may be null
+                    Long phoneLong = snapshot.getLong("phone_num");
+                    long phone = (phoneLong != null) ? phoneLong : 0L;      // may be null
+                    String intro = snapshot.getString("introduction");   // may be null
+                    Boolean privFlag = snapshot.getBoolean("profile_is_private");
+                    boolean isPrivate = (privFlag != null) ? privFlag : false;
+                    // default to false if the field is missing
+
+                    // 4. Construct the UserData object with all retrieved values
+                    UserData user = new UserData(id, name, email, password, phone, intro, isPrivate);
+
+                    // 5. Invoke the success callback with the populated UserData
+                    onSuccess.onSuccess(user);
                 })
                 .addOnFailureListener(onFailure);
     }
 }
+

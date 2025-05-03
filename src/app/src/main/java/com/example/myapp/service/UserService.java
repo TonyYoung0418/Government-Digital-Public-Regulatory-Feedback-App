@@ -92,9 +92,9 @@ public class UserService {
                         String name       = snapshot.getString("name");
                         String email      = snapshot.getString("email");
                         String password   = snapshot.getString("password");
-                        long phoneNum     = snapshot.getLong("phoneNum");
+                        long phoneNum     = snapshot.getLong("phone_num");
                         String intro      = snapshot.getString("introduction");
-                        boolean isPrivate = Boolean.TRUE.equals(snapshot.getBoolean("profileIsPrivate"));
+                        boolean isPrivate = Boolean.TRUE.equals(snapshot.getBoolean("profile_is-private"));
 
                         UserData user = new UserData(
                                 id, name, email, password,
@@ -129,7 +129,7 @@ public class UserService {
         updates.put("password",         user.getPassword());
         updates.put("phoneNum",         user.getPhoneNum());
         updates.put("introduction",     user.getIntroduction());
-        updates.put("profileIsPrivate", user.isProfileIsPrivate());
+        updates.put("profile_is_private", user.isProfileIsPrivate());
 
         colRef.document(docId)
                 .set(updates, SetOptions.merge())
@@ -180,5 +180,30 @@ public class UserService {
      */
     public void addComment(CommentData comment) {
         commentRepo.add(comment);
+    }
+
+    /**
+     * Toggle the user’s “private profile” flag in Firestore.
+     *
+     * @param userId     the user’s account ID (must be 10010–19999)
+     * @param isPrivate  new privacy setting
+     * @param onSuccess  called when Firestore merge completes
+     * @param onFailure  called if something goes wrong
+     */
+    public void setUserPrivacy(int userId,
+                               boolean isPrivate,
+                               @NonNull OnSuccessListener<Void> onSuccess,
+                               @NonNull OnFailureListener onFailure) {
+        validateUserId(userId);
+
+        // Prepare a one-field update map
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("profile_is_private", isPrivate);
+
+        // Apply merge update
+        colRef.document(String.valueOf(userId))
+                .set(updates, SetOptions.merge())
+                .addOnSuccessListener(onSuccess)
+                .addOnFailureListener(onFailure);
     }
 }
