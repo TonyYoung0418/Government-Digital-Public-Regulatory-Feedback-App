@@ -161,7 +161,7 @@ public class RegulationDetailActivity extends AppCompatActivity {
      * Generate a new feedback ID based on existing list
      */
     private int generateFeedbackId() {
-        return feedbackList.stream()
+        return feedbackService.getAllFeedback().stream()
                 .mapToInt(FeedbackData1::getId)
                 .max()
                 .orElse(200000) + 1;
