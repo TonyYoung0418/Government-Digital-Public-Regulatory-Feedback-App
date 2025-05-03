@@ -20,7 +20,7 @@
             android:name=".view.activity.RegulationDetailActivity"
             android:exported="false" />
         <activity
-            android:name=".view.activity.AdminProfileActivity"
+            android:name=".view.activity.Admin_Profile_activity"
             android:exported="false" />
         <activity
             android:name=".view.activity.UserSearchActivity"
