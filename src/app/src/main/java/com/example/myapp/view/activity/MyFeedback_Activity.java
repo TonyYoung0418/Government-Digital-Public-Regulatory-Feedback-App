@@ -1,5 +1,6 @@
 package com.example.myapp.view.activity;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
@@ -25,6 +26,9 @@ import java.util.List;
 public class MyFeedback_Activity extends AppCompatActivity {
 
     private static final String TAG = "MyFeedback_Activity";
+    private static final String PREFS_NAME = "UserPrefs";
+    private static final String KEY_USER_ID = "user_id";
+
     private int userId;
     private FeedbackDataAdapter adapter;
     private FeedbackService feedbackService;
@@ -39,6 +43,16 @@ public class MyFeedback_Activity extends AppCompatActivity {
         // Enable edge-to-edge layout
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_my_feedback);
+
+        // Retrieve user ID from SharedPreferences
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        userId = prefs.getInt(KEY_USER_ID, -1);
+
+        if (userId == -1) {
+            Toast.makeText(this, "User ID missing!", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
         // Apply padding for status bar and navigation bar
         ViewCompat.setOnApplyWindowInsetsListener(
@@ -55,30 +69,20 @@ public class MyFeedback_Activity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        // Read the userId from the Intent
-        userId = getIntent().getIntExtra("USER_ID", -1);
-        if (userId < 0) {
-            Toast.makeText(this, "User ID missing!", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
-        // Initialize FeedbackService
+        // Initialize FeedbackService with context
         feedbackService = new FeedbackService(this);
 
         // Initialize views
         listView = findViewById(R.id.listViewFeedback);
         descriptionText = findViewById(R.id.descriptionText);
 
-        // Initialize empty list and adapter
+        // Initialize list and adapter
         feedbackList = new ArrayList<>();
+
+        // Regular users can only view their own feedback
         adapter = new FeedbackDataAdapter(this, feedbackService.getAllFeedbackByOneUser(userId));
         listView.setAdapter(adapter);
-
-        // Load data from Firebase
-        //loadFeedbackData();
     }
-
-
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
