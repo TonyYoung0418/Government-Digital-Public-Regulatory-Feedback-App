@@ -2,6 +2,7 @@ package com.example.myapp.view.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
@@ -24,6 +25,12 @@ public class LoginActivity extends AppCompatActivity {
     private Button buttonLogin;
 
     private AuthService authService;
+
+    // SharedPreferences constants
+    private static final String PREFS_NAME = "UserPrefs";
+    private static final String KEY_USER_ID = "user_id";
+    private static final String KEY_IS_ADMIN = "is_admin";
+    private static final String KEY_USER_NAME = "user_name";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,6 +77,8 @@ public class LoginActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     buttonLogin.setEnabled(true);
                     if (success) {
+                        // Save user information to SharedPreferences
+                        saveUserInfo(userId, isAdmin, userName);
                         onLoginSuccess(isAdmin, userId);
                     } else {
                         onLoginFailed();
@@ -80,7 +89,19 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     /**
-     * Called when login succeeds. Initializes data and starts the proper dashboard,
+     * Stores user data to SharedPreferences
+     */
+    private void saveUserInfo(int userId, boolean isAdmin, String userName) {
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putInt(KEY_USER_ID, userId);
+        editor.putBoolean(KEY_IS_ADMIN, isAdmin);
+        editor.putString(KEY_USER_NAME, userName);
+        editor.apply();
+    }
+
+    /**
+     * Called when login succeeds. Initializes data and starts the appropriate dashboard,
      * passing the userId through the Intent.
      *
      * @param isAdmin whether the authenticated user has admin privileges

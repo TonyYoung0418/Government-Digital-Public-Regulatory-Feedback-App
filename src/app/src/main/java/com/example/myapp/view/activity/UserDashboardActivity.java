@@ -1,6 +1,7 @@
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -14,6 +15,9 @@ import com.example.myapp.R;
 
 public class UserDashboardActivity extends AppCompatActivity implements View.OnClickListener {
 
+    private static final String PREFS_NAME = "UserPrefs";
+    private static final String KEY_USER_ID = "user_id";
+
     private int userId;
     // Declare all card components
     private CardView cardProfile, cardFeedback, cardRegulations, cardSearch;
@@ -26,7 +30,10 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_dashboard);
 
-        userId = getIntent().getIntExtra("USER_ID", -1);
+        // Retrieve user ID from SharedPreferences
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        userId = prefs.getInt(KEY_USER_ID, -1);
+
         if (userId < 0) {
             Toast.makeText(this, "User ID missing!", Toast.LENGTH_SHORT).show();
             finish();
@@ -83,26 +90,23 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
 
     @Override
     public void onClick(View v) {
-        Intent intent = null;
         int id = v.getId();
 
         if (id == R.id.card_profile) {
             // Navigate to profile page
-            intent = new Intent(this, Profile_activity.class);
+            Intent intent = new Intent(this, Profile_activity.class);
+            startActivity(intent);
         } else if (id == R.id.card_feedback) {
             // Navigate to feedback page
-            intent = new Intent(this, MyFeedback_Activity.class);
-            intent.putExtra("USER_ID", userId);
+            Intent intent = new Intent(this, MyFeedback_Activity.class);
             startActivity(intent);
         } else if (id == R.id.card_regulations) {
             // Navigate to regulations browsing page
-            intent = new Intent(this, BrowseActivity.class);
+            Intent intent = new Intent(this, BrowseActivity.class);
+            startActivity(intent);
         } else if (id == R.id.card_search) {
             // Navigate to search page
-            intent = new Intent(this, Search_Activity.class);
-        }
-
-        if (intent != null) {
+            Intent intent = new Intent(this, Search_Activity.class);
             startActivity(intent);
         }
     }
