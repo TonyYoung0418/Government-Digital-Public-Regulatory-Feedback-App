@@ -1,7 +1,11 @@
 package com.example.myapp.view.activity;
 
+import static androidx.core.content.ContextCompat.startActivity;
+
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -30,6 +34,7 @@ public class Profile_activity extends AppCompatActivity {
     private TextView introView;
     private ImageView profilePicture;
     private ToggleButton toggle;
+    private Button btnEdit;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -130,6 +135,13 @@ public class Profile_activity extends AppCompatActivity {
                 );
             }
         });
+
+        btnEdit = findViewById(R.id.btnEditProfile);
+        btnEdit.setOnClickListener(v -> {
+            Intent it = new Intent(this, EditProfileActivity.class);
+            it.putExtra("user_id", currentUserId);
+            startActivity(it);
+        });
     }
 
     @Override
@@ -146,5 +158,31 @@ public class Profile_activity extends AppCompatActivity {
     private int getCurrentUserId() {
         SharedPreferences prefs = getSharedPreferences("UserPrefs", MODE_PRIVATE);
         return prefs.getInt("user_id", -1);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadUserProfile();
+    }
+
+    private void loadUserProfile() {
+        UserService userService = UserService.getInstance(this);
+        int currentUserId = getCurrentUserId();
+        userService.findUserById(
+                currentUserId,
+                user -> {
+                    nameView.setText(user.getName());
+                    idView.setText("User ID: " + user.getId());
+                    emailView.setText(user.getEmail());
+                    phoneView.setText(String.valueOf(user.getPhoneNum()));
+                    introView.setText(user.getIntroduction());
+                    toggle.setChecked(!user.isProfileIsPrivate());
+                },
+                error -> Toast.makeText(
+                        this, "Failed to load profile: " + error.getMessage(),
+                        Toast.LENGTH_LONG
+                ).show()
+        );
     }
 }
