@@ -38,7 +38,7 @@
                 android:layout_weight="1"
                 android:background="@null"
                 android:hint="Enter User ID"
-                android:inputType="text"
+                android:inputType="number"
                 android:imeOptions="actionSearch"
                 android:textSize="16sp"
                 android:paddingStart="16dp"
@@ -55,14 +55,24 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Hint text -->
+    <!-- Dynamic hint text -->
     <TextView
+        android:id="@+id/textViewHint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Enter a user ID to search"
         android:textSize="16sp"
         android:textColor="#757575"
         android:gravity="center"
-        android:layout_marginTop="16dp" />
+        android:layout_marginTop="16dp"
+        android:visibility="gone" />
 
+    <!-- RecyclerView to show user list -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewUsers"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="8dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp" />
 </LinearLayout>

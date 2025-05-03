@@ -19,6 +19,7 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -206,4 +207,34 @@ public class UserService {
                 .addOnSuccessListener(onSuccess)
                 .addOnFailureListener(onFailure);
     }
+
+    /**
+     * A method to fetch all the users
+     * @param onSuccess
+     * @param onFailure
+     */
+    public void getAllUsers(@NonNull OnSuccessListener<List<UserData>> onSuccess,
+                            @NonNull OnFailureListener onFailure) {
+        colRef.get()
+                .addOnSuccessListener(querySnapshot -> {
+                    List<UserData> users = new ArrayList<>();
+                    for (DocumentSnapshot doc : querySnapshot.getDocuments()) {
+                        try {
+                            int id = doc.getLong("account_id").intValue();
+                            String name = doc.getString("name");
+                            String email = doc.getString("email");
+                            long phone = doc.getLong("phone_num");
+                            String intro = doc.getString("introduction");
+                            boolean isPrivate = Boolean.TRUE.equals(doc.getBoolean("profile_is_private"));
+
+                            users.add(new UserData(id, name, email, "", phone, intro, isPrivate));
+                        } catch (Exception e) {
+                            Log.e("UserService", "Invalid user document: " + doc.getId(), e);
+                        }
+                    }
+                    onSuccess.onSuccess(users);
+                })
+                .addOnFailureListener(onFailure);
+    }
+
 }
