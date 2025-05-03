@@ -51,8 +51,15 @@ public class UserSearchActivity extends AppCompatActivity implements UserAdapter
         loadAllUsers(); // load users initially
 
         editTextSearch.addTextChangedListener(new TextWatcher() {
+            @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 buttonClear.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
+
+                if (s.length() == 0) {
+                    userAdapter.updateData(allUsers);
+                    textViewHint.setVisibility(View.GONE);
+                    return;
+                }
 
                 try {
                     int userId = Integer.parseInt(s.toString());
@@ -69,13 +76,14 @@ public class UserSearchActivity extends AppCompatActivity implements UserAdapter
                             }
                     );
                 } catch (NumberFormatException e) {
-                    userAdapter.updateData(allUsers);
-                    textViewHint.setVisibility(View.GONE);
+                    textViewHint.setText("Invalid ID format");
+                    textViewHint.setVisibility(View.VISIBLE);
+                    userAdapter.updateData(new ArrayList<>());
                 }
             }
 
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            public void afterTextChanged(Editable s) {}
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void afterTextChanged(Editable s) {}
         });
 
         buttonClear.setOnClickListener(v -> {
