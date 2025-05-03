@@ -3,6 +3,7 @@ package com.example.myapp.view.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -13,10 +14,22 @@ import com.example.myapp.model.UserData;
 
 import java.util.List;
 
+import com.google.android.material.imageview.ShapeableImageView;
+
 public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder> {
 
     private List<UserData> userList;
     private OnUserClickListener listener;
+
+    // Profile picture set
+    private final int[] profileImages = {
+            R.drawable.prof1,
+            R.drawable.prof2,
+            R.drawable.prof3,
+            R.drawable.prof4,
+            R.drawable.prof5,
+            R.drawable.prof6
+    };
 
     public UserAdapter(List<UserData> userList, OnUserClickListener listener) {
         this.userList = userList;
@@ -39,6 +52,14 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
         holder.name.setText(user.getName());
         holder.email.setText("Email: " + user.getEmail());
 
+        // Assign a profile image consistently based on position
+        int imageIndex = position % profileImages.length;
+        int imageResId = profileImages[imageIndex];
+
+        holder.imageProfile.setImageResource(profileImages[imageIndex]);
+        user.setProfileImageId(imageResId);
+
+        // Handle click
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onUserClick(user);
@@ -57,6 +78,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
     }
 
     static class UserViewHolder extends RecyclerView.ViewHolder {
+        ShapeableImageView imageProfile;
         TextView userId, name, email;
 
         public UserViewHolder(@NonNull View itemView) {
@@ -64,6 +86,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
             userId = itemView.findViewById(R.id.textUserId);
             name = itemView.findViewById(R.id.textUserName);
             email = itemView.findViewById(R.id.textUserEmail);
+            imageProfile = itemView.findViewById(R.id.imageProfile);
         }
     }
 

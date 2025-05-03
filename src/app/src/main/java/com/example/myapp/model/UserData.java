@@ -1,27 +1,17 @@
 package com.example.myapp.model;
 
 import com.google.firebase.firestore.PropertyName;
+import com.google.firebase.firestore.Exclude;
 
-/**
- * Represents a standard user account.
- * Extends the base AccountData.
- */
 public class UserData extends AccountData {
     private long phoneNum;
     private String introduction;
     private boolean profileIsPrivate;
 
-    /**
-     * Constructs a new UserData instance.
-     *
-     * @param accountID        the unique ID of this user account
-     * @param name             the user's name
-     * @param email            the user's email
-     * @param password         the user's password
-     * @param phoneNum         the user's phone number
-     * @param introduction     a brief self‐introduction text
-     * @param profileIsPrivate whether the profile is private
-     */
+    // --- Excluded local-only field ---
+    @Exclude
+    private int profileImageId;
+
     public UserData(int accountID,
                     String name,
                     String email,
@@ -30,13 +20,12 @@ public class UserData extends AccountData {
                     String introduction,
                     boolean profileIsPrivate) {
         super(accountID, name, email, password);
-        this.phoneNum         = phoneNum;
-        this.introduction     = introduction;
+        this.phoneNum = phoneNum;
+        this.introduction = introduction;
         this.profileIsPrivate = profileIsPrivate;
     }
 
     // --- Getters & Setters ---
-
 
     @PropertyName("account_id")
     public int getId() {
@@ -73,5 +62,13 @@ public class UserData extends AccountData {
         this.profileIsPrivate = profileIsPrivate;
     }
 
-}
+    @Exclude
+    public int getProfileImageId() {
+        return profileImageId;
+    }
 
+    @Exclude
+    public void setProfileImageId(int profileImageId) {
+        this.profileImageId = profileImageId;
+    }
+}
