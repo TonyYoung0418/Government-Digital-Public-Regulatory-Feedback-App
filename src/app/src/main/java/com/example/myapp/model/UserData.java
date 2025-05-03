@@ -1,5 +1,7 @@
 package com.example.myapp.model;
 
+import com.google.firebase.firestore.PropertyName;
+
 /**
  * Represents a standard user account.
  * Extends the base AccountData.
@@ -36,9 +38,14 @@ public class UserData extends AccountData {
     // --- Getters & Setters ---
 
 
-    @Override
+    @PropertyName("account_id")
     public int getId() {
         return super.getId();
+    }
+
+    @PropertyName("account_id")
+    public void setId(int id) {
+        super.setId(id);
     }
 
     public long getPhoneNum() {
@@ -57,6 +64,7 @@ public class UserData extends AccountData {
         this.introduction = introduction;
     }
 
+    @PropertyName("profile_is_private")
     public boolean isProfileIsPrivate() {
         return profileIsPrivate;
     }

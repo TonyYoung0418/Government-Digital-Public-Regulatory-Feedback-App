@@ -1,10 +1,14 @@
 package com.example.myapp.view.activity;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.ToggleButton;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
@@ -13,14 +17,39 @@ import androidx.core.view.WindowInsetsCompat;
 import android.view.MenuItem;
 
 import com.example.myapp.R;
+import com.example.myapp.model.UserData;
+import com.example.myapp.service.UserService;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 
 public class Profile_activity extends AppCompatActivity {
+    private TextView nameView;
+    private TextView idView;
+    private TextView emailView;
+    private TextView phoneView;
+    private TextView introView;
+    private ImageView profilePicture;
+    private ToggleButton toggle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.profile_activity);
+
+        UserService userService = UserService.getInstance(this);
+        int currentUserId = getCurrentUserId();
+
+
+        //profilePicture = findViewById(R.id.profilePicture);
+        nameView       = findViewById(R.id.profileName);
+        idView         = findViewById(R.id.profileUserId);
+        emailView      = findViewById(R.id.profileEmail);
+        phoneView      = findViewById(R.id.profilePhone);
+        introView      = findViewById(R.id.profileIntro);
+        toggle         = findViewById(R.id.privacyToggle);
+
+
 
         // Initialize toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -36,6 +65,34 @@ public class Profile_activity extends AppCompatActivity {
             return insets;
         });
 
+        userService.findUserById(
+                currentUserId,
+                new OnSuccessListener<UserData>() {
+                    @Override
+                    public void onSuccess(UserData user) {
+                        // populate UI
+                        nameView.setText(user.getName());
+                        idView.setText("User ID: " + user.getId());
+                        emailView.setText("Email: " + user.getEmail());
+                        phoneView.setText("Phone: " + user.getPhoneNum());
+                        introView.setText(user.getIntroduction());
+
+                        // set toggle initial state (private = OFF means public)
+                        toggle.setChecked(!user.isProfileIsPrivate());
+                    }
+                },
+                new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Toast.makeText(
+                                Profile_activity.this,
+                                "Failed to load profile: " + e.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                }
+        );
+
         // Find the ToggleButton
         ToggleButton toggle = findViewById(R.id.privacyToggle);
 
@@ -44,9 +101,33 @@ public class Profile_activity extends AppCompatActivity {
             if (isChecked) {
                 // Profile is public
                 Toast.makeText(Profile_activity.this, "Profile set to Public", Toast.LENGTH_SHORT).show();
+                userService.setUserPrivacy(
+                        currentUserId,
+                        false,  // or false
+                        aVoid -> {
+                            // runs on success
+                            Toast.makeText(this, "Privacy updated", Toast.LENGTH_SHORT).show();
+                        },
+                        e -> {
+                            // runs on failure
+                            Toast.makeText(this, "Update failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        }
+                );
             } else {
                 // Profile is private
                 Toast.makeText(Profile_activity.this, "Profile set to Private", Toast.LENGTH_SHORT).show();
+                userService.setUserPrivacy(
+                        currentUserId,
+                        true,  // or false
+                        aVoid -> {
+                            // runs on success
+                            Toast.makeText(this, "Privacy updated", Toast.LENGTH_SHORT).show();
+                        },
+                        e -> {
+                            // runs on failure
+                            Toast.makeText(this, "Update failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        }
+                );
             }
         });
     }
@@ -60,5 +141,10 @@ public class Profile_activity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private int getCurrentUserId() {
+        SharedPreferences prefs = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+        return prefs.getInt("user_id", -1);
     }
 }
