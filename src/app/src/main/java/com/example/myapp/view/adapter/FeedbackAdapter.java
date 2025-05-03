@@ -1,6 +1,7 @@
 package com.example.myapp.view.adapter;
 
 import android.content.Context;
+import android.content.Intent;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapp.R;
 import com.example.myapp.model.FeedbackData1;
+import com.example.myapp.view.activity.FeedbackDetailActivity;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -138,6 +140,29 @@ public class FeedbackAdapter extends RecyclerView.Adapter<FeedbackAdapter.Feedba
 
         // Update the like button icon
         updateLikeButtonState(holder.buttonLike, isLiked);
+
+        // Add click listener to the entire item view for navigation
+        holder.itemView.setOnClickListener(v -> {
+            // Navigate to feedback detail page
+            Intent intent = new Intent(context, FeedbackDetailActivity.class);
+
+            // Pass feedback data to the detail activity
+            intent.putExtra(FeedbackDetailActivity.EXTRA_FEEDBACK_ID, feedback.getId());
+            intent.putExtra(FeedbackDetailActivity.EXTRA_FEEDBACK_CONTENT, feedback.getContent());
+            intent.putExtra(FeedbackDetailActivity.EXTRA_FEEDBACK_USER_ID, feedback.getUserID());
+
+            // Pass timestamp if available
+            if (feedback.getTimestamp() != null) {
+                intent.putExtra(FeedbackDetailActivity.EXTRA_FEEDBACK_TIMESTAMP,
+                        feedback.getTimestamp().toDate().getTime());
+            }
+
+            // You might also want to pass the regulation name if available
+            // intent.putExtra(FeedbackDetailActivity.EXTRA_REGULATION_NAME, "Regulation Name");
+
+            // Start the activity
+            context.startActivity(intent);
+        });
 
         // Set up like button click listener
         holder.buttonLike.setOnClickListener(v -> {
