@@ -13,7 +13,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- 删除按钮：右上角 -->
         <ImageButton
             android:id="@+id/btnDelete"
             android:layout_width="24dp"
@@ -25,7 +24,6 @@
             app:srcCompat="@android:drawable/ic_menu_delete"
             android:contentDescription="Delete feedback" />
 
-        <!-- 编辑按钮：删除按钮左侧，水平并列 -->
         <ImageButton
             android:id="@+id/btnEdit"
             android:layout_width="24dp"
@@ -38,7 +36,6 @@
             app:srcCompat="@android:drawable/ic_menu_edit"
             android:contentDescription="Edit feedback" />
 
-        <!-- 原内容区整体下移到按钮下面 -->
         <LinearLayout
             android:id="@+id/contentLayout"
             android:layout_width="match_parent"
