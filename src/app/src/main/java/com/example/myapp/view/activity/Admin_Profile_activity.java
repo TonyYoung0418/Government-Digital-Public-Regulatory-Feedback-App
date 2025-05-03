@@ -5,6 +5,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -29,6 +30,7 @@ public class Admin_Profile_activity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.admin_profile_activity);
 
         userService = UserService.getInstance(this);
@@ -40,6 +42,12 @@ public class Admin_Profile_activity extends AppCompatActivity {
             finish();
             return;
         }
+
+//        String name = getIntent().getStringExtra("userName");
+//        String email = getIntent().getStringExtra("userEmail");
+//        String phone = getIntent().getStringExtra("userPhone");
+//        String intro = getIntent().getStringExtra("userIntro");
+//        int imageId = getIntent().getIntExtra("profileImageId", R.drawable.ic_profile_placeholder);
 
         // UI references
         nameView = findViewById(R.id.profileName);

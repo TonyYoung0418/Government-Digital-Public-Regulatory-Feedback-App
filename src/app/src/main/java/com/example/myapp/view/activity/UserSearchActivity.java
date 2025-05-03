@@ -151,6 +151,11 @@ public class UserSearchActivity extends AppCompatActivity implements UserAdapter
     public void onUserClick(UserData user) {
         Intent intent = new Intent(this, Admin_Profile_activity.class);
         intent.putExtra("user_id", user.getId());
+        intent.putExtra("userName", user.getName());
+        intent.putExtra("userEmail", user.getEmail());
+        intent.putExtra("userPhone", String.valueOf(user.getPhoneNum()));
+        intent.putExtra("userIntro", user.getIntroduction());
+        intent.putExtra("profileImageId", user.getProfileImageId());
         startActivity(intent);
     }
 
