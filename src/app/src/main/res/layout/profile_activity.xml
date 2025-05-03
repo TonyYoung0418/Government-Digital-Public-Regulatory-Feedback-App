@@ -3,147 +3,164 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAFAFA"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#ECEFF1">
 
-    <!-- Stick-to-top Toolbar -->
+    <!-- Toolbar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#FFFFFF"
-        android:elevation="4dp"
-        android:fitsSystemWindows="true"
-        app:title="My Profile"
-        app:titleTextColor="#212121" />
+        android:layout_height="?attr/actionBarSize"
+        android:background="#3F51B5"
+        android:title="My Profile"
+        android:titleTextColor="@android:color/white"
+        android:elevation="4dp" />
 
-    <!-- Scrollable Profile Content -->
+    <!-- Scrollable profile content -->
     <ScrollView
-        android:id="@+id/scrollView"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:padding="24dp">
+        android:layout_height="match_parent"
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingTop="24dp"
-            android:paddingBottom="32dp">
+            android:gravity="center_horizontal">
 
-            <!-- Profile Picture -->
-            <ImageView
-                android:id="@+id/profilePicture"
-                android:layout_width="82dp"
-                android:layout_height="82dp"
-                android:layout_marginBottom="24dp"
-                android:background="@drawable/circle_background"
-                android:padding="4dp"
-                android:scaleType="centerCrop" />
-
-            <!-- Name -->
-            <TextView
-                android:id="@+id/profileName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="Name"
-                android:textColor="#000000"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <!-- User ID -->
-            <TextView
-                android:id="@+id/profileUserId"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="User ID"
-                android:textColor="#555555"
-                android:textSize="15sp" />
-
-            <!-- Email -->
-            <TextView
-                android:id="@+id/profileEmail"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="Email"
-                android:textColor="#333333"
-                android:textSize="15sp" />
-
-            <!-- Phone -->
-            <TextView
-                android:id="@+id/profilePhone"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:text="Phone"
-                android:textColor="#333333"
-                android:textSize="15sp" />
-
-            <!-- Introduction -->
-            <TextView
-                android:id="@+id/profileIntro"
+            <!-- Profile Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="32dp"
-                android:background="@drawable/rounded_background"
-                android:padding="20dp"
-                android:text="Introduction"
-                android:textColor="#444444"
-                android:textSize="16sp" />
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp"
+                app:cardBackgroundColor="@android:color/white"
+                android:layout_marginBottom="24dp"
+                android:padding="24dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:paddingTop="16dp"
-                android:paddingBottom="16dp">
-
-                <Button
-                    android:id="@+id/btnEditProfile"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Edit Profile" />
-            </LinearLayout>
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal">
 
-            <!-- Privacy Toggle Button -->
-            <LinearLayout
+                    <!-- Profile Picture -->
+                    <ImageView
+                        android:id="@+id/profilePicture"
+                        android:layout_width="96dp"
+                        android:layout_height="96dp"
+                        android:layout_marginBottom="16dp"
+                        android:background="@drawable/circle_background"
+                        android:padding="4dp"
+                        android:scaleType="centerCrop" />
+
+                    <!-- Name -->
+                    <TextView
+                        android:id="@+id/profileName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Name"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="#37474F"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- User ID -->
+                    <TextView
+                        android:id="@+id/profileUserId"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="User ID"
+                        android:textColor="#607D8B"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Email -->
+                    <TextView
+                        android:id="@+id/profileEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Email"
+                        android:textColor="#607D8B"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Phone -->
+                    <TextView
+                        android:id="@+id/profilePhone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Phone"
+                        android:textColor="#607D8B"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Introduction -->
+                    <TextView
+                        android:id="@+id/profileIntro"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Introduction"
+                        android:textColor="#455A64"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/rounded_background"
+                        android:padding="16dp"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Edit Profile Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEditProfile"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Edit Profile"
+                        android:textColor="@android:color/white"
+                        android:backgroundTint="#3F51B5"
+                        android:textStyle="bold"
+                        app:cornerRadius="20dp"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Privacy Toggle Section -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
-                android:background="@drawable/rounded_background"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@android:color/white"
                 android:padding="16dp">
 
-                <TextView
-                    android:id="@+id/privacyLabel"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="12dp"
-                    android:text="Profile Visibility:"
-                    android:textColor="#000000"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
-                <ToggleButton
-                    android:id="@+id/privacyToggle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/toggle_button_background"
-                    android:checked="true"
-                    android:textColor="#000000"
-                    android:textOff="Private"
-                    android:textOn="Public" />
-            </LinearLayout>
+                    <TextView
+                        android:id="@+id/privacyLabel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Profile Visibility:"
+                        android:textColor="#37474F"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
 
+                    <ToggleButton
+                        android:id="@+id/privacyToggle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textOn="Public"
+                        android:textOff="Private"
+                        android:background="@drawable/toggle_button_background"
+                        android:textColor="#FFFFFF"
+                        android:checked="true" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
