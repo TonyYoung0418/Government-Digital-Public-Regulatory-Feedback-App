@@ -7,52 +7,40 @@
 
 ## Agreed Procedure
 Stand up Procedure:
-- Each team member briefly shares their progress, technical blockers.
+- Each team member briefly shares their progress and technical blockers.
 
-- Discuss potential features from Git proposals, recent research, and previous meeting outcomes to finalize scope, user
-  personas, and success criteria for each custom feature
+- Discuss current technical challenges and identify concrete solutions.
 
-- Discuss the plan of next step and 
+- Define the development direction for the next stage and assign tasks accordingly.
 
 - The meeting facilitator records key issues and decisions, ensuring the meeting ends on time.
 
 
 ## Agenda Items
-| Number |                                                                       Item |
-|:-------|---------------------------------------------------------------------------:|
-| [1]    |                           [Review and confirm Firebase migration strategy] |
-| [2]    |                 [Discuss the method of Local data caching using AVL trees] |
-| [3]    |                                    [Discuss UI design improvement details] |
-| [4]    |                                      [Login redesign and session handling] |
-| [5]    |  [Confirm the logic and specific method of View–Service–Repository wiring] |
+| Number |                                                                      Item |
+|:-------|--------------------------------------------------------------------------:|
+| [1]    |                          [Review and confirm Firebase migration strategy] |
+| [2]    |                [Discuss the method of Local data caching using AVL trees] |
+| [3]    |                                   [Discuss UI design improvement details] |
+| [4]    |                         [Conform the Login redesign and session handling] |
+| [5]    | [Confirm the logic and specific method of View–Service–Repository wiring] |
 
 ## Meeting Minutes
 - [Summary of the progress reports, discussions, decisions, and matters to be confirmed from the meeting.]
 
 ### Report - Summary of progresses
-- Privacy-Visibility: Implemented front‑end toggle control and underlying permission flag in the user model and added
-  unit and integration tests to verify data access flows in both public and private modes and completed API endpoint
-  /settings/privacy to persist user preference.
+- Team reviewed limitations of XML-based local storage and agreed to migrate all core data types (account, regulation, feedback, etc.) to Firebase Firestore.
 
-- Process-Permission: Designed and documented separate message queues and REST endpoints for government and advisor
-  roles and implemented role-check middleware to enforce access rules and created sample messages to demonstrate
-  end‑to‑end flow and conducted initial manual testing.
+- Migrated all core data types (accounts, regulations, feedback, etc.) from XML-based storage to Firebase Firestore, setting up relevant collections.
 
-- Data-Formats: Integrated Simple JON and XML framework.
+- Introduced AVL trees as in-memory caches to optimize ID-based lookups and reduce redundant database access. 
 
-- Data-Profile: Defined role‑based profile schema.
+- Designed and implemented a generic DaoRepository to bridge Firestore with AVL tree caching. 
 
-- Search-Filter: Drafted filter criteria (date range, category, keyword) in a design doc.
+- Refactored AuthService to support asynchronous login using email/password, with role (user/admin) detection based on ID range.
 
-- Canva Flowchart: Finalized a comprehensive flowchart in Canva showing feature integration points, user journeys,
-  and data flows and exported assets for inclusion in project documentation.
+- Adopted a layered architecture (View → Service → Repository) to separate UI, logic, and data access concerns.
 
-- User Dashboard: Completed scaffolding and styling for the dashboard container and integrated subcomponents for
-  Profile, Feedback, Search, and Browse and wired up component communication via RxJS observables and verified dynamic
-  data updates in the UI.
-
-- Testing & Demonstration: Set up end‑to‑end demo using mock back‑end data and collected initial feedback from two
-  internal testers confirming usability of privacy toggles and profile editor.
 
 ### Discussions
 - Whether to continue storing some rarely updated metadata (e.g., categories) locally vs fully in Firestore.
