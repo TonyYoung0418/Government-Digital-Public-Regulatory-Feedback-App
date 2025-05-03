@@ -111,13 +111,12 @@ public class RegulationDetailActivity extends AppCompatActivity {
         feedbackAdapter = new FeedbackAdapter(this, feedbackList);
         recyclerViewFeedback.setAdapter(feedbackAdapter);
 
-        // 重要：设置嵌套滚动
         recyclerViewFeedback.setNestedScrollingEnabled(true);
-        // 不固定大小，允许动态变化
+       
         recyclerViewFeedback.setHasFixedSize(false);
-        // 设置动画
+      
         recyclerViewFeedback.setItemAnimator(new androidx.recyclerview.widget.DefaultItemAnimator());
-        // 添加分割线
+   
         recyclerViewFeedback.addItemDecoration(new DividerItemDecoration(this, LinearLayoutManager.VERTICAL));
 
         // Add scroll listener to load more items when reaching the bottom
@@ -236,17 +235,17 @@ public class RegulationDetailActivity extends AppCompatActivity {
         // Use multiple queries with different data types
         Task<QuerySnapshot> intQuery = feedbackCollection
                 .whereEqualTo("regulation_id", regulationId)
-                .limit(100)  // 增大查询限制
+                .limit(100) 
                 .get();
 
         Task<QuerySnapshot> longQuery = feedbackCollection
                 .whereEqualTo("regulation_id", (long)regulationId)
-                .limit(100)  // 增大查询限制
+                .limit(100)  
                 .get();
 
         Task<QuerySnapshot> stringQuery = feedbackCollection
                 .whereEqualTo("regulation_id", String.valueOf(regulationId))
-                .limit(100)  // 增大查询限制
+                .limit(100)  
                 .get();
 
         // Execute all queries and process results
