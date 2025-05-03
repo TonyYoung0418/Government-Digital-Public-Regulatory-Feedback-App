@@ -5,14 +5,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Toolbar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar_edit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:title="Edit Profile"
         android:background="?attr/colorPrimary"
-        android:titleTextColor="@android:color/white"/>
+        android:titleTextColor="@android:color/white" />
 
+    <!-- Scrollable Content -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -27,7 +29,8 @@
                 android:id="@+id/editName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Name"/>
+                android:hint="Name"
+                android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/editEmail"
@@ -35,7 +38,8 @@
                 android:layout_height="wrap_content"
                 android:hint="Email"
                 android:inputType="textEmailAddress"
-                android:layout_marginTop="12dp"/>
+                android:textStyle="bold"
+                android:layout_marginTop="12dp" />
 
             <EditText
                 android:id="@+id/editPassword"
@@ -43,7 +47,8 @@
                 android:layout_height="wrap_content"
                 android:hint="Password"
                 android:inputType="textPassword"
-                android:layout_marginTop="12dp"/>
+                android:textStyle="bold"
+                android:layout_marginTop="12dp" />
 
             <EditText
                 android:id="@+id/editPhone"
@@ -51,7 +56,8 @@
                 android:layout_height="wrap_content"
                 android:hint="Phone"
                 android:inputType="phone"
-                android:layout_marginTop="12dp"/>
+                android:textStyle="bold"
+                android:layout_marginTop="12dp" />
 
             <EditText
                 android:id="@+id/editIntro"
@@ -60,14 +66,16 @@
                 android:hint="Introduction"
                 android:inputType="textMultiLine"
                 android:minLines="3"
-                android:layout_marginTop="12dp"/>
+                android:textStyle="bold"
+                android:layout_marginTop="12dp" />
 
             <Button
                 android:id="@+id/btnSave"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Save"
-                android:layout_marginTop="24dp"/>
+                android:textStyle="bold"
+                android:layout_marginTop="24dp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
