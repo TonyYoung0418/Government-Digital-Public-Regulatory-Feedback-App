@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "24177431980",
+    "project_id": "digital-feedback-portal",
+    "storage_bucket": "digital-feedback-portal.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:24177431980:android:60d80730e5a4ea54b19609",
+        "android_client_info": {
+          "package_name": "com.example.myapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcOezO_BhnDp4C0uCKzrobt3_NkKygx4Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
