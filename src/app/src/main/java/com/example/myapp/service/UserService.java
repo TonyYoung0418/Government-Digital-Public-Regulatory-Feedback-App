@@ -1,52 +1,166 @@
 package com.example.myapp.service;
 
-import com.example.myapp.model.*;
-import com.example.myapp.repository.DaoRepository;
+import android.content.Context;
+import android.util.Log;
 
+import androidx.annotation.NonNull;
+
+import com.example.myapp.LocalData;
+import com.example.myapp.model.AccountData;
+import com.example.myapp.model.CommentData;
+import com.example.myapp.model.FeedbackData1;
+import com.example.myapp.model.RegulationData;
+import com.example.myapp.model.UserData;
+import com.example.myapp.repository.DaoRepository;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.firestore.CollectionReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
+
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
  * Service layer for standard user operations.
- * CRUD is handled by DaoRepository<T>.
+ * Includes lookup and update for UserData using Firestore.
+ * Other data (regulations, feedbacks, comments) remain local via DaoRepository.
+ * User IDs must be in the range [10010, 19999].
  */
 public class UserService {
+    private static final int MIN_USER_ID = 10010;
+    private static final int MAX_USER_ID = 19999;
+
+    private static UserService instance;
+    private final CollectionReference colRef;
     private final DaoRepository<AccountData>    accountRepo;
     private final DaoRepository<RegulationData> regulationRepo;
     private final DaoRepository<FeedbackData1>  feedbackRepo;
     private final DaoRepository<CommentData>    commentRepo;
 
-    public UserService() {
-        accountRepo    = new DaoRepository<>("accounts",    AccountData.class);
-        regulationRepo = new DaoRepository<>("regulations", RegulationData.class);
-        feedbackRepo   = new DaoRepository<>("feedbacks",   FeedbackData1.class);
-        commentRepo    = new DaoRepository<>("comments",    CommentData.class);
+    // Private constructor: initialize Firestore and local repositories
+    private UserService(Context context) {
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        colRef = db.collection("accounts");
+        LocalData app = (LocalData) context.getApplicationContext();
+        accountRepo    = app.getRepo("accounts");
+        regulationRepo = app.getRepo("regulations");
+        feedbackRepo   = app.getRepo("feedbacks");
+        commentRepo    = app.getRepo("comments");
     }
 
     /**
-     * Retrieve the current user’s profile by ID.
+     * Get singleton instance, requires Context on first call.
+     */
+    public static synchronized UserService getInstance(Context context) {
+        if (instance == null) {
+            instance = new UserService(context);
+        }
+        return instance;
+    }
+
+    /**
+     * Ensure user ID is within valid range.
+     */
+    private void validateUserId(int id) {
+        if (id < MIN_USER_ID || id > MAX_USER_ID) {
+            throw new IllegalArgumentException(
+                    "User ID must be between " + MIN_USER_ID + " and " + MAX_USER_ID + ". Given: " + id
+            );
+        }
+    }
+
+    /**
+     * Lookup a User by ID via Firestore.
+     * @param userId    the user account ID
+     * @param onSuccess returns UserData on success
+     * @param onFailure returns Exception on failure
+     */
+    public void findUserById(int userId,
+                             @NonNull OnSuccessListener<UserData> onSuccess,
+                             @NonNull OnFailureListener onFailure) {
+        validateUserId(userId);
+        String docId = String.valueOf(userId);
+        colRef.document(docId)
+                .get()
+                .addOnSuccessListener((DocumentSnapshot snapshot) -> {
+                    if (snapshot.exists()) {
+                        int id            = snapshot.getLong("account_id").intValue();
+                        String name       = snapshot.getString("name");
+                        String email      = snapshot.getString("email");
+                        String password   = snapshot.getString("password");
+                        long phoneNum     = snapshot.getLong("phoneNum");
+                        String intro      = snapshot.getString("introduction");
+                        boolean isPrivate = Boolean.TRUE.equals(snapshot.getBoolean("profileIsPrivate"));
+
+                        UserData user = new UserData(
+                                id, name, email, password,
+                                phoneNum, intro, isPrivate
+                        );
+                        onSuccess.onSuccess(user);
+                    } else {
+                        onFailure.onFailure(
+                                new Exception("User with ID " + userId + " not found")
+                        );
+                    }
+                })
+                .addOnFailureListener(onFailure);
+    }
+
+    /**
+     * Update fields of an existing User document via Firestore.
+     * Only non-null fields in UserData will be updated.
+     * @param user      UserData containing updated values
+     * @param onSuccess Void callback on success
+     * @param onFailure Exception callback on failure
+     */
+    public void updateUser(@NonNull UserData user,
+                           @NonNull OnSuccessListener<Void> onSuccess,
+                           @NonNull OnFailureListener onFailure) {
+        int id = user.getId();
+        validateUserId(id);
+        String docId = String.valueOf(id);
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("name",             user.getName());
+        updates.put("email",            user.getEmail());
+        updates.put("password",         user.getPassword());
+        updates.put("phoneNum",         user.getPhoneNum());
+        updates.put("introduction",     user.getIntroduction());
+        updates.put("profileIsPrivate", user.isProfileIsPrivate());
+
+        colRef.document(docId)
+                .set(updates, SetOptions.merge())
+                .addOnSuccessListener(onSuccess)
+                .addOnFailureListener(onFailure);
+    }
+
+    /**
+     * Retrieve the current user’s profile by ID (local only).
      */
     public UserData getUserProfile(int userId) {
         AccountData a = accountRepo.getById(userId);
-        return (a instanceof UserData) ? (UserData)a : null;
+        return (a instanceof UserData) ? (UserData) a : null;
     }
 
     /**
-     * Browse all public regulations.
+     * Browse all public regulations (local only).
      */
     public List<RegulationData> browseRegulations() {
         return regulationRepo.getAllInOrder();
     }
 
     /**
-     * Fetch a specific regulation by ID.
+     * Fetch a specific regulation by ID (local only).
      */
     public RegulationData getRegulationById(int regulationId) {
         return regulationRepo.getById(regulationId);
     }
 
     /**
-     * List all feedback authored by the given user.
+     * List all feedback authored by the given user (local only).
      */
     public List<FeedbackData1> getFeedbacksByUser(int userId) {
         return feedbackRepo.getAllInOrder().stream()
@@ -55,27 +169,16 @@ public class UserService {
     }
 
     /**
-     * Post new feedback.
+     * Post new feedback (local only).
      */
     public void writeFeedback(FeedbackData1 feedback) {
         feedbackRepo.add(feedback);
     }
 
     /**
-     * Add a comment to an existing feedback.
+     * Add a comment to an existing feedback (local only).
      */
     public void addComment(CommentData comment) {
         commentRepo.add(comment);
     }
-
-//    /**
-//     * “Like” a feedback entry by ID.
-//     */
-//    public void likeFeedback(int feedbackId) {
-//        FeedbackData1 fb = feedbackRepo.getById(feedbackId);
-//        if (fb != null) {
-//            fb.setLikes(fb.getLikes() + 1);
-//            feedbackRepo.update(fb);
-//        }
-//    }
 }
