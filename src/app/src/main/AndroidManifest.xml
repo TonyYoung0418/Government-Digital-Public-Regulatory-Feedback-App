@@ -47,6 +47,14 @@
             android:name=".view.activity.Search_Activity"
             android:exported="false" />
         <activity
+            android:name=".view.activity.FeedbackDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".view.activity.RegulationDetailActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".view.activity.RegulationDetailActivity" />
+        </activity>
+        <activity
             android:name=".view.activity.LoginActivity"
             android:exported="true"
             android:label="Login">
