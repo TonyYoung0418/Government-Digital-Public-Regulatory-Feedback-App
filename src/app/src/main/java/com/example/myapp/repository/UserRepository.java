@@ -1,78 +1,151 @@
-// UserRepository.java
 package com.example.myapp.repository;
 
-import android.content.Context;
-import android.util.Log;
+import androidx.annotation.NonNull;
 
-import com.example.myapp.data.DataParser;
-import com.example.myapp.data.DataSource;
-import com.example.myapp.factory_observer.DataSourceFactory;
-import com.example.myapp.data.UserLoginDataParser;
-import com.example.myapp.model.UserLoginData;
+import com.example.myapp.model.UserData;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.firestore.CollectionReference;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
 
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * Repository for user login data, backed by an XML data source.
- * Provides credential validation and retrieval of user details.
+ * Repository class for managing User documents in Firestore.
+ * IDs must be in the range [10010, 19999].
  */
 public class UserRepository {
-    private static final String USER_FILE = "user.xml";
-    private static UserRepository instance;
-    private final List<UserLoginData> users;
+    private static final int MIN_ID = 10010;
+    private static final int MAX_ID = 19999;
 
-    private UserRepository(Context context) {
-        DataParser<UserLoginData> parser = new UserLoginDataParser();
-        DataSource<UserLoginData> source = DataSourceFactory.create(
-                DataSourceFactory.SourceType.FILE,
-                context.getApplicationContext(),
-                USER_FILE,
-                parser,
-                0
-        );
-        users = source.loadData();
-        Log.d("UserRepository", "Loaded " + users.size() + " users.");
+    private static UserRepository instance;
+    private final FirebaseFirestore db;
+    private final CollectionReference colRef;
+
+    // Private constructor for singleton
+    private UserRepository() {
+        db = FirebaseFirestore.getInstance();
+        colRef = db.collection("accounts");
     }
 
     /**
-     * Returns the singleton instance, initializing on first access.
-     *
-     * @param context Android context for asset access
-     * @return UserRepository singleton
+     * Returns the singleton instance of UserRepository.
      */
-    public static synchronized UserRepository getInstance(Context context) {
+    public static synchronized UserRepository getInstance() {
         if (instance == null) {
-            instance = new UserRepository(context);
+            instance = new UserRepository();
         }
         return instance;
     }
 
     /**
-     * Validates the given credentials.
-     *
-     * @param username login name to validate
-     * @param password password to validate
-     * @return true if a matching user exists; false otherwise
+     * Validates that a user ID is within the allowed range.
      */
-    public boolean validateUser(String username, String password) {
-        return getUser(username, password) != null;
+    private void validateUserId(int id) {
+        if (id < MIN_ID || id > MAX_ID) {
+            throw new IllegalArgumentException(
+                    "User ID must be between " + MIN_ID + " and " + MAX_ID + ". Given: " + id
+            );
+        }
     }
 
     /**
-     * Retrieves the UserLoginData matching the given credentials.
-     *
-     * @param username login name to search for
-     * @param password password to match
-     * @return UserLoginData if found; null otherwise
+     * Adds a new User document (or overwrites if it already exists).
      */
-    public UserLoginData getUser(String username, String password) {
-        if (username == null || password == null) return null;
-        for (UserLoginData user : users) {
-            if (user.getUsername().equalsIgnoreCase(username)
-                    && user.getPassword().equals(password)) {
-                return user;
-            }
-        }
-        return null;
+    public void addUser(@NonNull UserData user,
+                        @NonNull OnSuccessListener<Void> onSuccess,
+                        @NonNull OnFailureListener onFailure) {
+        int id = user.getId();
+        validateUserId(id);
+
+        colRef.document(String.valueOf(id))
+                .set(user)
+                .addOnSuccessListener(onSuccess)
+                .addOnFailureListener(onFailure);
+    }
+
+    /**
+     * Updates an existing User document by merging provided fields.
+     * Only non-null values in the map will overwrite existing fields.
+     */
+    public void updateUser(@NonNull UserData user,
+                           @NonNull OnSuccessListener<Void> onSuccess,
+                           @NonNull OnFailureListener onFailure) {
+        int id = user.getId();
+        validateUserId(id);
+
+        String docId = String.valueOf(id);
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("name",               user.getName());
+        updates.put("email",              user.getEmail());
+        updates.put("password",           user.getPassword());
+        updates.put("phoneNum",           user.getPhoneNum());
+        updates.put("introduction",       user.getIntroduction());
+        updates.put("profileIsPrivate",   user.isProfileIsPrivate());
+
+        colRef.document(docId)
+                .set(updates, SetOptions.merge())
+                .addOnSuccessListener(onSuccess)
+                .addOnFailureListener(onFailure);
+    }
+
+    /**
+     * Deletes a User document by its account ID.
+     */
+    public void deleteUser(int userId,
+                           @NonNull OnSuccessListener<Void> onSuccess,
+                           @NonNull OnFailureListener onFailure) {
+        validateUserId(userId);
+
+        colRef.document(String.valueOf(userId))
+                .delete()
+                .addOnSuccessListener(onSuccess)
+                .addOnFailureListener(onFailure);
+    }
+
+    /**
+     * Reads a single User document by its account ID.
+     */
+    public void getUserById(int userId,
+                            @NonNull OnSuccessListener<UserData> onSuccess,
+                            @NonNull OnFailureListener onFailure) {
+        validateUserId(userId);
+        String docId = String.valueOf(userId);
+
+        colRef.document(docId)
+                .get()
+                .addOnSuccessListener((DocumentSnapshot snapshot) -> {
+                    if (snapshot.exists()) {
+                        // Map fields manually to UserData
+                        int id                = snapshot.getLong("account_id").intValue();
+                        String name           = snapshot.getString("name");
+                        String email          = snapshot.getString("email");
+                        String password       = snapshot.getString("password");
+                        long phoneNum         = snapshot.getLong("phoneNum");
+                        String introduction   = snapshot.getString("introduction");
+                        Boolean isPrivateFlag = snapshot.getBoolean("profileIsPrivate");
+                        boolean isPrivate     = isPrivateFlag != null && isPrivateFlag;
+
+                        UserData user = new UserData(
+                                id,
+                                name,
+                                email,
+                                password,
+                                phoneNum,
+                                introduction,
+                                isPrivate
+                        );
+                        onSuccess.onSuccess(user);
+                    } else {
+                        onFailure.onFailure(
+                                new Exception("User with ID " + userId + " does not exist")
+                        );
+                    }
+                })
+                .addOnFailureListener(onFailure);
     }
 }
