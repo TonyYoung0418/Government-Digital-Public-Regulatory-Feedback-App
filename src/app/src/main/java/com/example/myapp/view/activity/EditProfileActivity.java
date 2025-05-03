@@ -28,12 +28,11 @@ public class EditProfileActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edit_profile);
 
-        // Toolbar 返回按钮
+        // Toolbar return button
         Toolbar toolbar = findViewById(R.id.toolbar_edit);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        // 视图绑定
         editName     = findViewById(R.id.editName);
         editEmail    = findViewById(R.id.editEmail);
         editPassword = findViewById(R.id.editPassword);
@@ -41,11 +40,11 @@ public class EditProfileActivity extends AppCompatActivity {
         editIntro    = findViewById(R.id.editIntro);
         btnSave      = findViewById(R.id.btnSave);
 
-        // Service 初始化
+        // Service initialize
         userService = UserService.getInstance(this);
         userId      = getIntent().getIntExtra("user_id", -1);
 
-        // 载入当前用户数据
+        //load
         userService.findUserById(userId,
                 new OnSuccessListener<UserData>() {
                     @Override
@@ -70,7 +69,7 @@ public class EditProfileActivity extends AppCompatActivity {
                 }
         );
 
-        // 保存按钮
+        // save button
         btnSave.setOnClickListener(v -> {
             String name     = editName.getText().toString().trim();
             String email    = editEmail.getText().toString().trim();
@@ -83,13 +82,11 @@ public class EditProfileActivity extends AppCompatActivity {
 
             String intro = editIntro.getText().toString().trim();
 
-            // 构造新的 UserData（保留原来的隐私设置）
             UserData updated = new UserData(
                     userId, name, email, pwd,
                     phone, intro, currentPrivacy
             );
 
-            // 异步更新
             userService.updateUser(updated,
                     aVoid -> {
                         Toast.makeText(
@@ -97,7 +94,6 @@ public class EditProfileActivity extends AppCompatActivity {
                                 "Profile updated",
                                 Toast.LENGTH_SHORT
                         ).show();
-                        // 通知 Profile_activity 刷新，并关闭自己
                         finish();
                     },
                     e -> Toast.makeText(
