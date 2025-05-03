@@ -85,7 +85,22 @@ public class RegulationAdapter extends RecyclerView.Adapter<RegulationAdapter.Re
                     listener.onItemClick(regulation);
                 }
 
+                // Direct navigation implementation (not needed if using listener)
+                /*
+                // Create intent to navigate to detail
+                Intent intent = new Intent(v.getContext(), RegulationDetailActivity.class);
 
+                // Pass regulation data to the detail activity
+                intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_ID, regulation.getId());
+                intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_NAME, regulation.getRegulationName());
+                intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_CATEGORY,
+                        getCategoryNameById(regulation.getCategoryID()));
+                intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_CONTENT, regulation.getContent());
+                intent.putExtra(RegulationDetailActivity.EXTRA_CATEGORY_ID, regulation.getCategoryID());
+
+                // Start the activity
+                v.getContext().startActivity(intent);
+                */
             });
         }
 
