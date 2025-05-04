@@ -57,6 +57,9 @@ public class Admin_Profile_activity extends AppCompatActivity {
         introView = findViewById(R.id.profileIntro);
         profilePicture = findViewById(R.id.profilePicture); // optional
 
+        int imageResId = getIntent().getIntExtra("profileImageId", R.drawable.ic_profile_placeholder);
+        profilePicture.setImageResource(imageResId);
+
         // Set up toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);

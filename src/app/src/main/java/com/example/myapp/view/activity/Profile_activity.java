@@ -31,6 +31,12 @@ public class Profile_activity extends AppCompatActivity {
     private TextView phoneView;
     private TextView introView;
     private ImageView profilePicture;
+
+    private final int[] profileImages = {
+            R.drawable.prof1, R.drawable.prof2, R.drawable.prof3,
+            R.drawable.prof4, R.drawable.prof5, R.drawable.prof6
+    };
+
     private ToggleButton toggle;
     private Button btnEdit;
 
@@ -43,16 +49,13 @@ public class Profile_activity extends AppCompatActivity {
         UserService userService = UserService.getInstance(this);
         int currentUserId = getCurrentUserId();
 
-
-        //profilePicture = findViewById(R.id.profilePicture);
         nameView       = findViewById(R.id.profileName);
         idView         = findViewById(R.id.profileUserId);
         emailView      = findViewById(R.id.profileEmail);
         phoneView      = findViewById(R.id.profilePhone);
         introView      = findViewById(R.id.profileIntro);
         toggle         = findViewById(R.id.privacyToggle);
-
-
+        profilePicture = findViewById(R.id.profilePicture);
 
         // Initialize toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
