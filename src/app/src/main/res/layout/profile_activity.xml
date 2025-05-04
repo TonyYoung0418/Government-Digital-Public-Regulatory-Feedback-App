@@ -52,9 +52,11 @@
                         android:layout_height="112dp"
                         android:layout_marginTop="16dp"
                         android:layout_marginBottom="16dp"
-                        android:background="@drawable/circle_background"
                         android:padding="4dp"
-                        android:scaleType="centerCrop" />
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/prof2"
+                        android:clipToOutline="true"
+                        android:background="@drawable/circle_background"/>
 
                     <!-- Name -->
                     <TextView

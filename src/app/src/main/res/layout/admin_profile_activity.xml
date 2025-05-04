@@ -48,10 +48,13 @@
                         android:layout_height="112dp"
                         android:layout_marginTop="16dp"
                         android:layout_marginBottom="16dp"
-                        android:background="@drawable/circle_background"
-                        android:padding="4dp"
+                        android:src="@drawable/ic_profile_placeholder"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/ic_profile_placeholder" />
+                        android:clipToOutline="true"
+                        android:background="@drawable/circle_clip_outline"/>
+<!--                        app:shapeAppearanceOverlay="@style/CircleImage"-->
+<!--                        app:strokeColor="@android:color/white"-->
+<!--                        app:strokeWidth="2dp" />-->
 
                     <TextView
                         android:id="@+id/profileName"
