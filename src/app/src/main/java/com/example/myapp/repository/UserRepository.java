@@ -146,12 +146,12 @@ public class UserRepository {
                     }
 
                     // 3. Retrieve other fields safely (they may also be null)
-                    String name = snapshot.getString("name");           // may be null
+                    String name = snapshot.getString("name");
                     String password = snapshot.getString("password");
-                    String email = snapshot.getString("email");          // may be null
+                    String email = snapshot.getString("email");
                     Long phoneLong = snapshot.getLong("phone_num");
-                    long phone = (phoneLong != null) ? phoneLong : 0L;      // may be null
-                    String intro = snapshot.getString("introduction");   // may be null
+                    long phone = (phoneLong != null) ? phoneLong : 0L;
+                    String intro = snapshot.getString("introduction");
                     Boolean privFlag = snapshot.getBoolean("profile_is_private");
                     boolean isPrivate = (privFlag != null) ? privFlag : false;
                     // default to false if the field is missing
@@ -178,7 +178,6 @@ public class UserRepository {
                                OnSuccessListener<Void> onSuccess,
                                OnFailureListener onFailure) {
         String docId = String.valueOf(userId);
-        // Only update the single field
         Map<String, Object> updates = new HashMap<>();
         updates.put("profile_is_private", isPrivate);
 
@@ -189,7 +188,7 @@ public class UserRepository {
     }
 
     /**
-     * Fetch all user documents from Firestore.
+     * Fetch all users from Firestore, mapping each field manually instead of using toObject().
      */
     public void getAllUsers(@NonNull OnSuccessListener<List<UserData>> onSuccess,
                             @NonNull OnFailureListener onFailure) {
@@ -198,13 +197,32 @@ public class UserRepository {
                 .addOnSuccessListener(querySnapshot -> {
                     List<UserData> list = new ArrayList<>();
                     for (DocumentSnapshot doc : querySnapshot.getDocuments()) {
-                        UserData u = doc.toObject(UserData.class);
-                        if (u != null) list.add(u);
+                        if (!doc.exists()) continue;
+
+                        // Manually extract each field
+                        Long    idLong    = doc.getLong("account_id");
+                        String  name      = doc.getString("name");
+                        String  email     = doc.getString("email");
+                        String  password  = doc.getString("password");
+                        Long    phoneLong = doc.getLong("phone_num");
+                        String  intro     = doc.getString("introduction");
+                        Boolean privFlag  = doc.getBoolean("profile_is_private");
+
+                        // Convert nullables to primitives/defaults
+                        int    id         = (idLong    != null) ? idLong.intValue() : 0;
+                        Long phoneNum   = (phoneLong != null) ? phoneLong : 0;
+                        boolean isPrivate = (privFlag  != null) ? privFlag : false;
+
+                        // Build UserData instance
+                        UserData u = new UserData(id, name, email, password, phoneNum, intro, isPrivate);
+
+                        list.add(u);
                     }
                     onSuccess.onSuccess(list);
                 })
                 .addOnFailureListener(onFailure);
     }
+
 
 }
 
