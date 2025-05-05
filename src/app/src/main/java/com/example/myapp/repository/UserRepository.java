@@ -11,7 +11,9 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -83,9 +85,9 @@ public class UserRepository {
         updates.put("name", user.getName());
         updates.put("email", user.getEmail());
         updates.put("password", user.getPassword());
-        updates.put("phoneNum", user.getPhoneNum());
+        updates.put("phone_num", user.getPhoneNum());
         updates.put("introduction", user.getIntroduction());
-        updates.put("profileIsPrivate", user.isProfileIsPrivate());
+        updates.put("profile_is_private", user.isProfileIsPrivate());
 
         colRef.document(docId)
                 .set(updates, SetOptions.merge())
@@ -162,5 +164,47 @@ public class UserRepository {
                 })
                 .addOnFailureListener(onFailure);
     }
+
+    /**
+     * Set the “profile_is_private” flag for the given user.
+     *
+     * @param userId     the ID of the user
+     * @param isPrivate  true = private, false = public
+     * @param onSuccess  callback invoked when the update succeeds
+     * @param onFailure  callback invoked if the update fails
+     */
+    public void setUserPrivacy(int userId,
+                               boolean isPrivate,
+                               OnSuccessListener<Void> onSuccess,
+                               OnFailureListener onFailure) {
+        String docId = String.valueOf(userId);
+        // Only update the single field
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("profile_is_private", isPrivate);
+
+        colRef.document(docId)
+                .set(updates, SetOptions.merge())  // merge so other fields stay untouched
+                .addOnSuccessListener(onSuccess)
+                .addOnFailureListener(onFailure);
+    }
+
+    /**
+     * Fetch all user documents from Firestore.
+     */
+    public void getAllUsers(@NonNull OnSuccessListener<List<UserData>> onSuccess,
+                            @NonNull OnFailureListener onFailure) {
+        colRef
+                .get()
+                .addOnSuccessListener(querySnapshot -> {
+                    List<UserData> list = new ArrayList<>();
+                    for (DocumentSnapshot doc : querySnapshot.getDocuments()) {
+                        UserData u = doc.toObject(UserData.class);
+                        if (u != null) list.add(u);
+                    }
+                    onSuccess.onSuccess(list);
+                })
+                .addOnFailureListener(onFailure);
+    }
+
 }
 
