@@ -10,6 +10,10 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import com.example.myapp.parser.Parser;
+import com.example.myapp.parser.Token;
+import com.example.myapp.parser.Tokenizer;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -37,9 +41,16 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
     private RegulationAdapter regulationAdapter;
     private List<RegulationData> regulationList;
     private RegulationService regulationService;
+    private Tokenizer tokenizer;
+    private Parser parser;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        // Initialize parser and tokenizer
+        tokenizer = new Tokenizer();
+        parser = new Parser();
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search);
 
@@ -153,16 +164,67 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
             return;
         }
 
-        Log.d(TAG, "Filtering regulations with query: " + query);
+        List<Token> tokens = tokenizer.tokenize(query);
+        String command = parser.parse(tokens);
+        Log.d(TAG, "Parsed command: " + command);
+
         List<RegulationData> filteredList = new ArrayList<>();
-        for (RegulationData regulation : regulationList) {
-            if (regulation.getRegulationName().toLowerCase().contains(query.toLowerCase())
-                    || String.valueOf(regulation.getId()).contains(query)) {
-                filteredList.add(regulation);
+
+        if (command.contains("show all")) {
+            filteredList.addAll(regulationList);
+        } else if (command.contains("by name")) {
+            String value = extractValue(command);
+            for (RegulationData r : regulationList) {
+                if (r.getRegulationName().toLowerCase().contains(value)) {
+                    filteredList.add(r);
+                }
+            }
+        } else if (command.contains("by id")) {
+            String value = extractValue(command);
+            for (RegulationData r : regulationList) {
+                if (String.valueOf(r.getId()).contains(value)) {
+                    filteredList.add(r);
+                }
+            }
+        } else if (command.contains("by category")) {
+            String value = extractValue(command);
+            for (RegulationData r : regulationList) {
+                if (CategoryMapper.getCategoryName(r.getCategoryID()).toLowerCase().contains(value)) {
+                    filteredList.add(r);
+                }
+            }
+        } else if (command.contains("find entries containing")) {
+            String value = extractValue(command);
+            for (RegulationData r : regulationList) {
+                if (r.getRegulationName().toLowerCase().contains(value)
+                        || r.getContent().toLowerCase().contains(value)) {
+                    filteredList.add(r);
+                }
             }
         }
-        Log.d(TAG, "Filter result: Found " + filteredList.size() + " matches");
+
         regulationAdapter.updateData(filteredList);
+
+//        Log.d(TAG, "Filtering regulations with query: " + query);
+//        List<RegulationData> filteredList = new ArrayList<>();
+//        for (RegulationData regulation : regulationList) {
+//            if (regulation.getRegulationName().toLowerCase().contains(query.toLowerCase())
+//                    || String.valueOf(regulation.getId()).contains(query)) {
+//                filteredList.add(regulation);
+//            }
+//        }
+//        Log.d(TAG, "Filter result: Found " + filteredList.size() + " matches");
+//        regulationAdapter.updateData(filteredList);
+    }
+
+    private String extractValue(String command) {
+        int idx = command.indexOf("='");
+        if (idx != -1) {
+            return command.substring(idx + 2, command.length() - 1).toLowerCase();
+        } else if (command.contains("containing '")) {
+            return command.substring(command.indexOf("containing '") + 11, command.length() - 1).toLowerCase();
+        }
+        return "";
     }
 
     @Override

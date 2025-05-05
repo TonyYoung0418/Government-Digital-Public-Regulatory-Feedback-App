@@ -32,20 +32,21 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 *Instruction: please place the CORRECT link to your firebase repository here (with comp21006442@gmail.com added as an Editor)*
 
 - Firebase Repository Link: <insert-link-to-firebase-repository OR write "I do not use Firebase"> // TODO
-   - Confirm: [ ] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
+   - Confirm: [X] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
 - Two user accounts for markers' access are usable on the app's APK (do not change the username and password unless there are exceptional circumstances. Note that they are not real e-mail addresses in use):
-   - Username: comp2100@anu.edu.au	Password: comp2100 [ ] // TODO: check if done
-   - Username: comp6442@anu.edu.au	Password: comp6442 [ ] // TODO: check if done
+   - Username: comp2100@anu.edu.au	Password: comp2100 [X] // TODO: check if done
+   - Username: comp6442@anu.edu.au	Password: comp6442 [X] // TODO: check if done
 
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
 
-| UID   |  Name  |   Role |
-|:------|:------:|-------:|
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
+| UID        |     Name      |        Role |
+|:-----------|:-------------:|------------:|
+| [u7896083] |  [Feiran Wu]  |    [Editor] |
+| [u7952272] | [Yijia Wang]  |    [Editor] |
+| [u8022117] | [Yixiao Zhao] |    [Editor] |
+| [u7954427] | [ChenXu Yang] |    [Editor] |
+| [u7985777] |  [Zhihao Li]  |    [Editor] |
 
 
 ## Summary of Individual Contributions
@@ -60,7 +61,7 @@ A generic summary will not be acceptable and may result in a significant lose of
 
 *[Code Implementation. Which features did you implement? Which classes or methods was each member involved in? Provide an approximate proportion in pecentage of the contribution of each member to the whole code implementation, e.g. 30%.]*
 
-*you should ALSO provide links to the specified classes and/or functions*
+*you should ALSO provide links to the specified classes and/or functions* 
 Note that the core criteria of contribution is based on `code contribution` (the technical developing of the App).
 
 *Here is an example: (Note that you should remove the entire section (e.g. "others") if it is not applicable)*
