@@ -79,7 +79,7 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
         textProfileStatus.setText("View details");
 
         // Set feedback count
-        textFeedbackCount.setText("2 Active");
+        textFeedbackCount.setText("Feedback Record");
 
         // Set regulations browsing prompt
         textRegulationsStatus.setText("Browse all");
