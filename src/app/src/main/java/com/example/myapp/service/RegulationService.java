@@ -7,7 +7,9 @@ import com.example.myapp.LocalData;
 import com.example.myapp.model.RegulationData;
 import com.example.myapp.repository.DaoRepository;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Service layer for business operations on regulations.
@@ -50,6 +52,51 @@ public class RegulationService {
             }
         }
         return null;
+    }
+
+    /**
+     * Filters regulations by a set of category IDs
+     *
+     * @param categoryIds The set of category IDs to filter by
+     * @return A list of RegulationData matching the category filter
+     */
+    public List<RegulationData> getRegulationsByCategories(Set<Integer> categoryIds) {
+        if (categoryIds == null || categoryIds.isEmpty()) {
+            return getAllRegulations(); // Return all if no filter is applied
+        }
+
+        List<RegulationData> result = new ArrayList<>();
+        for (RegulationData r : repo.getAllInOrder()) {
+            if (categoryIds.contains(r.getCategoryID())) {
+                result.add(r);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Filters regulations by category IDs and search query
+     *
+     * @param categoryIds The set of category IDs to filter by
+     * @param searchQuery The search keyword
+     * @return A list of RegulationData matching the filters
+     */
+    public List<RegulationData> searchRegulations(Set<Integer> categoryIds, String searchQuery) {
+        List<RegulationData> regulations = getAllRegulations();
+        List<RegulationData> result = new ArrayList<>();
+
+        for (RegulationData r : regulations) {
+            boolean matchesCategory = categoryIds.isEmpty() || categoryIds.contains(r.getCategoryID());
+            boolean matchesSearch = searchQuery.isEmpty() ||
+                    r.getRegulationName().toLowerCase().contains(searchQuery.toLowerCase()) ||
+                    String.valueOf(r.getId()).contains(searchQuery);
+
+            if (matchesCategory && matchesSearch) {
+                result.add(r);
+            }
+        }
+
+        return result;
     }
 
     /**
