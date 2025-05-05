@@ -2,6 +2,7 @@ package com.example.myapp;
 
 import android.app.Application;
 
+import com.example.myapp.factory_observer.RepositoryFactory;
 import com.example.myapp.model.AccountData;
 import com.example.myapp.model.CategoryData;
 import com.example.myapp.model.CommentData;
@@ -23,11 +24,9 @@ public class LocalData extends Application {
     public void onCreate() {
         super.onCreate();
         // Initialize each repository with its collection name and POJO class
-        repos.put("accounts",   new DaoRepository<>("accounts",   AccountData.class));
-        repos.put("categories", new DaoRepository<>("categories", CategoryData.class));
-        repos.put("regulations", new DaoRepository<>("regulations", RegulationData.class));
-        repos.put("feedbacks",  new DaoRepository<>("feedbackT",  FeedbackData1.class));
-        repos.put("comments",   new DaoRepository<>("comments",   CommentData.class));
+        repos.put("regulations", RepositoryFactory.getDaoRepository("regulations", RegulationData.class));
+        repos.put("feedbacks",  RepositoryFactory.getDaoRepository("feedbackT", FeedbackData1.class));
+        repos.put("comments",   RepositoryFactory.getDaoRepository("comments", CommentData.class));
     }
 
     /**
