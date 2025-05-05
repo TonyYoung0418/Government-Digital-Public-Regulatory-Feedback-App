@@ -212,35 +212,67 @@ Production Rules:
 *List all features you have completed in their separate categories with their featureId. THe features must be one of the basic/custom features, or an approved feature from Voice Four Feature.*
 
 ### Basic Features
-1. [LogIn]. Description of the feature ... (easy)
+1. [LogIn]. Description of feature: Users can log in based on the user email and password already existing in the firebase database. The login will be verified and automatically redirected to the administrator end and the user end. (easy)
    * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * Description of feature: ... <br>
-   * Description of your implementation: ... <br>
+   * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
 
 2. [DataFiles]. Description  ... ... (...)
    * Code to the Data File [users_interaction.json](link-to-file), [search-queries.xml](link-to-file), ...
    * Link to the Firebase repo: ...
 
-3. ...
+3. [LoadShowData]. Description  ... ... (...)
+    * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
+    * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
+
+4. [DataStream]. Description  ... ... (...)
+    * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
+    * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
+
+5. [Search]. Description  ... ... (...)
+    * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
+    * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
+
+6. [UXUI]. Description  ... ... (...)
+    * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
+    * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
+
+7. [UIFeedback]. Description  ... ... (...)
+   * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
+   * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
+   
    <br>
 
 ### Custom Features
-Feature Category: Privacy <br>
-1. [Privacy-Request]. Description of the feature  (easy)
+Feature Category: Search-related features <br>
+1. [Search-Filter]. The search interface allows users to filter regulations by typing keywords and selecting from six category chips (e.g., Health, Education, Work). Each chip corresponds to a regulation category, and multiple chips can be selected at once. When filters are applied, the app queries local data and dynamically updates the result list to match the search text and selected categories.(easy)
    * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * Description of your implementation: ... <br>
-     <br>
-
-2. [Privacy-Block]. Description ... ... (medium)
-   ... ...
+   * Description of your implementation: The regulation filtering feature is implemented in RegulationService using a local AVL tree synchronized with Firestore. When a user enters a keyword and selects one or more categories, the app calls RegulationService.searchRegulations(Set<Integer> categoryIds, String searchQuery). This method filters in-memory regulation data by matching both the selected category IDs and text input (applied to regulation name or ID). Filtered results are then displayed using RegulationAdapter, supporting fast, real-time updates without network calls.
    <br><br>
 
-Feature Category: Firebase Integration <br>
-3. [FB-Auth] Description of the feature (easy)
-   * Code: [Class X, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * [Class B](../src/path/to/class/file.java#L30-85): methods A, B, C, lines of code: 30 to 85
-   * Description of your implementation: ... <br>
+Feature Category: Greater Data Usage, Handling and Sophistication <br>
+2. [Data-Profile]. Each user has a dedicated "My Profile" page displaying their name, ID, email, phone number, and introduction. Users can update selected fields (like phone and bio) through an edit interface. A system-generated profile picture is assigned based on the user ID and cannot be changed. The profile also includes a toggle to set visibility to public or private.(easy)
+    * Code:
+    * Description of your implementation: User profile data is managed through UserService, which provides getUserProfile(), findUserById(), and updateUser() to interact with Firestore. The Profile_activity loads profile data from Firestore and displays fields such as name, email, phone, and introduction. Editable fields can be changed through a dedicated edit interface and saved using updateUser(). Profile privacy is handled using setUserPrivacy(), which updates the profile_is_private field in Firestore. A system-generated avatar is mapped from user ID and shown in a fixed layout, ensuring it cannot be edited by users.
 
+   <br><br>
+3. [Data-Deletion] Deletion functionality is implemented for both admin and user roles. Admin users can delete regulations directly from the admin interface using AVL tree operations to maintain consistency. Regular users can delete their own feedback items from their profile or feedback list. (medium)
+    * Code: 
+    * Description of your implementation:Deletion is implemented via service-layer methods that update both local AVL trees and Firestore. In the admin panel, AdminService.deleteRegulation() is used to remove a regulation from both memory and persistent storage. In the user interface, feedback items can be deleted through FeedbackService.deleteFeedback(), which synchronizes deletions to Firestore and removes the entry from the local in-order list. This ensures that user and admin deletions are consistent and efficient across app sessions.
+     <br><br>
+
+Feature Category: User Interactivity <br>
+4. [Interact-Micro] Users can like feedback and comments. The liked state and like count are stored in SharedPreferences, enabling real-time UI updates. However, since the data is only stored locally, likes are not preserved across sessions or different devices. (easy)
+   * Code: 
+   * Description of your implementation: The like system is implemented entirely client-side for both feedback and comment objects. In FeedbackAdapter, each item’s like state is stored using SharedPreferences with a key prefix system (liked_{id} and count_{id}). When a like button is tapped, the new state and count are saved locally and reflected immediately in the UI. The data is not uploaded to Firestore, so likes are reset on logout or reinstall. This design provides immediate responsiveness but intentionally limits persistence for simplicity.
+
+    <br><br>
+
+Feature Category: Privacy <br>
+5. [Privacy-Visibility] Users can toggle their profile visibility using a switch on their profile page. If set to private, the user's feedback and comments become invisible to other users but remain accessible to admin users. Attempts to view private profiles redirect to a separate "Private Profile" screen.
+   * Code: 
+   * Description of your implementation: User privacy is toggled via a switch in Profile_activity, calling UserService.setUserPrivacy() to update a boolean field in Firestore. When another user attempts to view a profile, the app checks the isProfileIsPrivate flag via getUserProfile(). If the profile is private, the user is redirected to PrivateProfileActivity which displays a restricted access notice. Admins, however, can bypass this restriction via AdminService.getUserProfile() to ensure full moderation access. This logic maintains a balance between user control and administrative oversight.
+
+     <br><br>
 <hr>
 
 ### Surprise Feature
