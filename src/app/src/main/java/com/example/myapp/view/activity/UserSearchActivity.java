@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapp.R;
 import com.example.myapp.model.UserData;
+import com.example.myapp.search.UserDataSearcher;
 import com.example.myapp.service.UserService;
 import com.example.myapp.view.adapter.UserAdapter;
 import com.google.android.gms.tasks.OnFailureListener;
@@ -50,7 +51,7 @@ public class UserSearchActivity extends AppCompatActivity implements UserAdapter
         // Setup Toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle("Search User by ID");
+        getSupportActionBar().setTitle("Search User");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         // Set RecyclerView layout and adapter.
@@ -67,33 +68,19 @@ public class UserSearchActivity extends AppCompatActivity implements UserAdapter
         // Add text watcher to implement dynamic search/filter.
         editTextSearch.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                // No action needed here.
-            }
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // Show or hide clear button.
                 buttonClear.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
-
-                // If nothing is typed, reset to full list.
                 if (s.length() == 0) {
                     userAdapter.updateData(fullUserList);
                     textViewHint.setVisibility(View.GONE);
                     recyclerViewUsers.setVisibility(View.VISIBLE);
                 } else {
-                    // Filter users where the String version of the ID starts with the typed text.
-                    String input = s.toString();
-                    List<UserData> filteredList = new ArrayList<>();
-                    for (UserData user : fullUserList) {
-                        // Convert user ID to string to perform "startsWith" check.
-                        if (String.valueOf(user.getId()).startsWith(input)) {
-                            filteredList.add(user);
-                        }
-                    }
-                    // If no match is found, display a hint.
+                    List<UserData> filteredList = UserDataSearcher.searchUsers(fullUserList, s.toString());
                     if (filteredList.isEmpty()) {
-                        textViewHint.setText("No user found with ID starting with \"" + input + "\"");
+                        textViewHint.setText("No matching user found for \"" + s + "\"");
                         textViewHint.setVisibility(View.VISIBLE);
                         recyclerViewUsers.setVisibility(View.GONE);
                     } else {
@@ -105,9 +92,7 @@ public class UserSearchActivity extends AppCompatActivity implements UserAdapter
             }
 
             @Override
-            public void afterTextChanged(Editable s) {
-                // No action needed here.
-            }
+            public void afterTextChanged(Editable s) { }
         });
 
         // Clear button resets the search box and displays the full list.
@@ -120,9 +105,6 @@ public class UserSearchActivity extends AppCompatActivity implements UserAdapter
         });
     }
 
-    /**
-     * Loads all users from the Firestore using UserService.
-     */
     private void loadUsers() {
         userService.getAllUsers(new OnSuccessListener<List<UserData>>() {
             @Override
@@ -143,10 +125,6 @@ public class UserSearchActivity extends AppCompatActivity implements UserAdapter
         });
     }
 
-    /**
-     * Handles click events on a user in the list.
-     * For example, launch Admin_Profile_activity to view detailed profile.
-     */
     @Override
     public void onUserClick(UserData user) {
         Intent intent = new Intent(this, Admin_Profile_activity.class);
