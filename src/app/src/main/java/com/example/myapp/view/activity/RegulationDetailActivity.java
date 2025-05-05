@@ -110,7 +110,6 @@ public class RegulationDetailActivity extends AppCompatActivity {
     private void loadFeedbackForRegulation(int regulationId) {
         progressBar.setVisibility(View.VISIBLE);
         textNoFeedback.setVisibility(View.GONE);
-        feedbackAdapter.clearData();
 
         List<FeedbackData1> all = feedbackService.getAllFeedback();
         List<FeedbackData1> filtered = all.stream()
