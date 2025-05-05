@@ -16,7 +16,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapp.R;
 import com.example.myapp.model.FeedbackData1;
+import com.example.myapp.model.UserData;
+import com.example.myapp.service.AuthService;
+import com.example.myapp.service.UserService;
+import com.example.myapp.view.activity.Admin_Profile_activity;
 import com.example.myapp.view.activity.FeedbackDetailActivity;
+import com.example.myapp.view.activity.PrivateProfileActivity;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -48,11 +55,14 @@ public class FeedbackAdapter extends RecyclerView.Adapter<FeedbackAdapter.Feedba
     private final List<FeedbackData1> feedbackList;
     private final SimpleDateFormat dateFormat;
 
+    private final UserService userService;
+
     public FeedbackAdapter(Context context, List<FeedbackData1> feedbackList) {
         this.context = context;
         this.feedbackList = feedbackList;
         // Display timestamps in "MMM dd, yyyy HH:mm" format
         this.dateFormat = new SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault());
+        this.userService  = UserService.getInstance(context);
     }
 
     @NonNull
@@ -79,7 +89,45 @@ public class FeedbackAdapter extends RecyclerView.Adapter<FeedbackAdapter.Feedba
         }
 
         // 2) Bind user ID
-        holder.textUser.setText("User #" + fb.getUserID());
+        userService.getUserProfile(fb.getUserID(),
+                user -> {
+
+                    String label = user.getName() + "#" + fb.getUserID();
+                    holder.textUser.setText(label);
+                    holder.textUser.setClickable(true);
+                },
+                e -> {
+                    String label = "Unknown #" + fb.getUserID();
+                    holder.textUser.setText(label);
+                });
+
+        holder.textUser.setClickable(true);
+        holder.textUser.setOnClickListener(v -> {
+            userService.getUserProfile(
+                    fb.getUserID(),
+                    new OnSuccessListener<UserData>() {
+                        @Override
+                        public void onSuccess(UserData user) {
+                            if (user.isProfileIsPrivate()) {
+                                Intent it = new Intent(context, PrivateProfileActivity.class);
+                                context.startActivity(it);
+                            } else {
+                                Intent it = new Intent(context, Admin_Profile_activity.class);
+                                it.putExtra("user_id", user.getId());
+                                context.startActivity(it);
+                            }
+                        }
+                    },
+                    new OnFailureListener() {
+                        @Override
+                        public void onFailure(@NonNull Exception e) {
+                            Toast.makeText(context,
+                                    "Cannot load profile: " + e.getMessage(),
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    }
+            );
+        });
 
         // 3) Read like state and count from SharedPreferences
         SharedPreferences prefs = context

@@ -30,7 +30,9 @@
                 android:layout_weight="1"
                 android:textColor="#2196F3"
                 android:textSize="14sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
 
             <!-- Timestamp -->
             <TextView
