@@ -147,11 +147,9 @@ public class UserService {
     public void getUserProfile(int userId,
                                @NonNull OnSuccessListener<UserData> onSuccess,
                                @NonNull OnFailureListener onFailure) {
-        // 1. 校验 ID 范围
         validateUserId(userId);
         String docId = String.valueOf(userId);
 
-        // 2. 直接向 Firestore 发起读取请求
         colRef.document(docId)
                 .get()
                 .addOnSuccessListener(snapshot -> {
@@ -160,7 +158,7 @@ public class UserService {
                                 new Exception("User with ID " + userId + " not found"));
                         return;
                     }
-                    // 3. 从快照中提取字段并构造 UserData
+
                     int   id       = snapshot.getLong("account_id").intValue();
                     String name    = snapshot.getString("name");
                     String email   = snapshot.getString("email");
@@ -173,7 +171,7 @@ public class UserService {
                     UserData user = new UserData(
                             id, name, email, pwd, phone, intro, isPriv
                     );
-                    // 4. 成功回调
+
                     onSuccess.onSuccess(user);
                 })
                 .addOnFailureListener(onFailure);
