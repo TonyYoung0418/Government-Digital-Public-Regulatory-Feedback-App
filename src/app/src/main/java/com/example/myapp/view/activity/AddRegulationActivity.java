@@ -37,7 +37,7 @@ public class AddRegulationActivity extends AppCompatActivity {
         EditText etContent   = findViewById(R.id.etContent);
         Button   btnSave     = findViewById(R.id.buttonSave);
 
-        // 自动生成 ID = max(existing IDs) + 1
+        //ID = max(existing IDs) + 1
         List<RegulationData> all = regulationService.getAllRegulations();
         int maxId = 0;
         for (RegulationData r : all) {
@@ -46,7 +46,7 @@ public class AddRegulationActivity extends AppCompatActivity {
         int newId = maxId + 1;
         etRegId.setText(String.valueOf(newId));
 
-        // Save 按钮逻辑
+        // Save 
         btnSave.setOnClickListener(v -> {
             try {
                 int id       = Integer.parseInt(etRegId.getText().toString().trim());
