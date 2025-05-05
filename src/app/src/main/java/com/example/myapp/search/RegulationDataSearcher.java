@@ -20,15 +20,18 @@ public class RegulationDataSearcher {
 
         List<RegulationData> filteredList = new ArrayList<>();
         for (RegulationData r : regulationList) {
+            String categoryName = CategoryMapper.getCategoryName(r.getCategoryID()).toLowerCase();
+
             if (command.contains("by name") && fuzzyMatch(r.getRegulationName().toLowerCase(), value)) {
                 filteredList.add(r);
             } else if (command.contains("by id") && fuzzyMatch(String.valueOf(r.getId()), value)) {
                 filteredList.add(r);
-            } else if (command.contains("by category") &&
-                    fuzzyMatch(CategoryMapper.getCategoryName(r.getCategoryID()).toLowerCase(), value)) {
+            } else if (command.contains("by category") && fuzzyMatch(categoryName, value)) {
                 filteredList.add(r);
             } else if (command.contains("containing") &&
-                    (r.getRegulationName().toLowerCase().contains(value) || r.getContent().toLowerCase().contains(value))) {
+                    (r.getRegulationName().toLowerCase().contains(value)
+                            || r.getContent().toLowerCase().contains(value)
+                            || categoryName.contains(value))) {
                 filteredList.add(r);
             } else if (command.contains("show all")) {
                 filteredList.add(r);
@@ -42,7 +45,7 @@ public class RegulationDataSearcher {
         int idx = command.indexOf("='");
         if (idx != -1) {
             return command.substring(idx + 2, command.length() - 1).toLowerCase();
-        } else if (command.contains("containing '")) {
+        } else if (command.contains("containing '") && command.endsWith("'")) {
             return command.substring(command.indexOf("containing '") + 11, command.length() - 1).toLowerCase();
         }
         return "";
