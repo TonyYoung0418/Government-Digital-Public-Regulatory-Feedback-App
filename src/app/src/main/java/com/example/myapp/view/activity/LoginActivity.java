@@ -110,9 +110,6 @@ public class LoginActivity extends AppCompatActivity {
     private void onLoginSuccess(boolean isAdmin, int userId) {
         Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
 
-        // Initialize application data (e.g., load feedback stream)
-        DataRepository.getInstance().initData(this);
-
         // Prepare Intent and pass userId as extra
         Intent intent = isAdmin
                 ? new Intent(this, AdminDashboardActivity.class)

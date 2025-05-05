@@ -21,7 +21,7 @@ public class UploadManager {
         SharedPreferences prefs =
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         boolean already = prefs.getBoolean(KEY_UPLOADED, false);
-        if (already) {
+        if (false) {
             Log.d("UploadManager", "upload to Firestore");
 
             new AdminDataUploader(context)
