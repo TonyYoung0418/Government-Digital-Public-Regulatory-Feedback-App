@@ -37,6 +37,11 @@ public class UserData extends AccountData {
         super.setId(id);
     }
 
+    @Override
+    public String getName() {
+        return super.getName();
+    }
+
     public long getPhoneNum() {
         return phoneNum;
     }

@@ -37,7 +37,7 @@ public class UserService {
 
     private static UserService instance;
     private final CollectionReference colRef;
-    private final DaoRepository<AccountData>    accountRepo;
+
     private final DaoRepository<RegulationData> regulationRepo;
     private final DaoRepository<FeedbackData1>  feedbackRepo;
     private final DaoRepository<CommentData>    commentRepo;
@@ -47,7 +47,6 @@ public class UserService {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         colRef = db.collection("accounts");
         LocalData app = (LocalData) context.getApplicationContext();
-        accountRepo    = app.getRepo("accounts");
         regulationRepo = app.getRepo("regulations");
         feedbackRepo   = app.getRepo("feedbacks");
         commentRepo    = app.getRepo("comments");
@@ -139,11 +138,45 @@ public class UserService {
     }
 
     /**
-     * Retrieve the current user’s profile by ID (local only).
+     * Fetch a User profile directly from Firestore by ID.
+     *
+     * @param userId     the user account ID
+     * @param onSuccess  returns the loaded UserData
+     * @param onFailure  returns an Exception on error
      */
-    public UserData getUserProfile(int userId) {
-        AccountData a = accountRepo.getById(userId);
-        return (a instanceof UserData) ? (UserData) a : null;
+    public void getUserProfile(int userId,
+                               @NonNull OnSuccessListener<UserData> onSuccess,
+                               @NonNull OnFailureListener onFailure) {
+        // 1. 校验 ID 范围
+        validateUserId(userId);
+        String docId = String.valueOf(userId);
+
+        // 2. 直接向 Firestore 发起读取请求
+        colRef.document(docId)
+                .get()
+                .addOnSuccessListener(snapshot -> {
+                    if (!snapshot.exists()) {
+                        onFailure.onFailure(
+                                new Exception("User with ID " + userId + " not found"));
+                        return;
+                    }
+                    // 3. 从快照中提取字段并构造 UserData
+                    int   id       = snapshot.getLong("account_id").intValue();
+                    String name    = snapshot.getString("name");
+                    String email   = snapshot.getString("email");
+                    String pwd     = snapshot.getString("password");
+                    long   phone   = snapshot.getLong("phone_num");
+                    String intro   = snapshot.getString("introduction");
+                    boolean isPriv = Boolean.TRUE.equals(
+                            snapshot.getBoolean("profile_is_private"));
+
+                    UserData user = new UserData(
+                            id, name, email, pwd, phone, intro, isPriv
+                    );
+                    // 4. 成功回调
+                    onSuccess.onSuccess(user);
+                })
+                .addOnFailureListener(onFailure);
     }
 
     /**
