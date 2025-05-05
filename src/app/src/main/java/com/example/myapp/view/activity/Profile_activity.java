@@ -62,6 +62,7 @@ public class Profile_activity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setDisplayShowHomeEnabled(true);
+        getSupportActionBar().setTitle("My Profile");
 
         EdgeToEdge.enable(this);
 

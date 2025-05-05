@@ -128,7 +128,7 @@ public class UserService {
         updates.put("name",             user.getName());
         updates.put("email",            user.getEmail());
         updates.put("password",         user.getPassword());
-        updates.put("phoneNum",         user.getPhoneNum());
+        updates.put("phone_num",         user.getPhoneNum());
         updates.put("introduction",     user.getIntroduction());
         updates.put("profile_is_private", user.isProfileIsPrivate());
 
