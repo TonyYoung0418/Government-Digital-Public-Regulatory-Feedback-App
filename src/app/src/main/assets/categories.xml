@@ -1,36 +1,36 @@
 <Categories>
     <CategoryData>
-        <id>11</id>
+        <id>3</id>
         <categoryName>Ageing</categoryName>
         <imgName>ageing.png</imgName>
         <description>This category covers 8 policies, including Senior Housing Standards, Pension Scheme Adjustment, Senior Employment Protection, Elderly Transportation Assistance, Caregiver Support Program, Senior Health Outreach Program, Retirement Savings Match Program, and Healthy Aging Public Awareness Campaign.</description>
     </CategoryData>
     <CategoryData>
-        <id>12</id>
+        <id>5</id>
         <categoryName>Education</categoryName>
         <imgName>education.png</imgName>
         <description>This category covers 8 policies, including Education Accessibility Initiative, University Affordability Framework, Universal Preschool Initiative, STEM Education Expansion, School Mental Health Curriculum, Online Learning Quality Standards, Financial Literacy in Schools, and University Mental Health Fund.</description>
     </CategoryData>
     <CategoryData>
-        <id>13</id>
+        <id>6</id>
         <categoryName>Health</categoryName>
         <imgName>health.png</imgName>
         <description>This category covers 8 policies, including Mental Health in Schools Program, Preventative Health Check Initiative, Vaccination Access Regulation, Universal Healthcare Access, Public Health Data Transparency, Vaccination Record Digitalization, Nutrition Label Modernization, and Childhood Obesity Prevention Program.</description>
     </CategoryData>
     <CategoryData>
-        <id>14</id>
+        <id>2</id>
         <categoryName>Living Arrangement</categoryName>
         <imgName>living_arrangement.png</imgName>
         <description>This category covers 8 policies, including Home Share Policy, Rental Law Reform, Affordable Housing Initiative, Short-term Rental Licensing, Tenant Dispute Resolution Program, Accessible Public Transport Initiative, First-Time Homebuyer Assistance, and Affordable Senior Housing Grants.</description>
     </CategoryData>
     <CategoryData>
-        <id>15</id>
+        <id>1</id>
         <categoryName>Raising kids</categoryName>
         <imgName>raising_kids.png</imgName>
         <description>This category covers 9 policies, including Childcare Subsidy Reform, Parental Leave Extension, Foster Care Support Reform, Child Nutrition Expansion Act, Early Literacy Campaign, Child Protection Act Update, School Meal Quality Improvement, Parenting Support Workshops, and National After-School Care Expansion.</description>
     </CategoryData>
     <CategoryData>
-        <id>16</id>
+        <id>4</id>
         <categoryName>Work</categoryName>
         <imgName>work.png</imgName>
         <description>This category covers 10 policies, including Workplace Flexibility Act, Remote Work Safety Standards, Employee Retraining Program, Freelancer Rights Act, Remote Work Tax Deduction, Gig Economy Worker Rights, Youth Employment Subsidy, Workplace Mental Health Standards, Workplace Diversity Incentives, and Universal Paid Sick Leave.</description>

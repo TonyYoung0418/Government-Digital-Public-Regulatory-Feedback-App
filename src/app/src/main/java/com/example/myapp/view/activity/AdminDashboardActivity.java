@@ -40,7 +40,7 @@ public class AdminDashboardActivity extends AppCompatActivity implements View.On
 
         if (id == R.id.card_regulations) {
             // Navigate to regulation search page
-            intent = new Intent(this, RegulationSearchActivity.class);
+            intent = new Intent(this, AdminRegulationSearchActivity.class);
         } else if (id == R.id.card_user_search) {
             // Navigate to user search page
             intent = new Intent(this, UserSearchActivity.class);
