@@ -426,15 +426,14 @@ This design ensures robustness and usability across different search scenarios.
 
 2. [DataFiles]. Description  ... ... (...)
    * Code to the Data File [users_interaction.json](link-to-file), [search-queries.xml](link-to-file), ...
-   * Link to the Firebase repo: ...
+   * Link to the Firebase repo: It can read local XML and JSON files and batch‐upload their contents to Firebase. On program startup, it then loads the data from Firebase into the local tree.
 
 3. [LoadShowData]. Description  ... ... (...)
     * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-    * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
-
+    * Description of your implementation: Using a generic repository layer backed by an in-memory AVL tree that is initialized from Firebase on startup, supports batch imports from local XML/JSON via repo.add(...) (which also writes to Firestore), and then exposes the tree’s in-order list as a LiveData<List<T>>; Activities simply call observe(...) to automatically receive updates whenever data is added, deleted, or synced, so the RecyclerView stays in sync without any manual refresh calls.
 4. [DataStream]. Description  ... ... (...)
     * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-    * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
+    * Description of your implementation: A DataStream is implemented by exposing a `LiveData<List<FeedbackData1>>` via `FeedbackService.getFeedbackLiveData()`, and having both `addFeedback()` and `deleteFeedback()` call `feedbackLiveData.postValue(...)`, so that any UI-layer `observe()` callbacks are automatically triggered with the updated list to refresh the view.
 
 5. [Search]. Description  ... ... (...)
     * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
