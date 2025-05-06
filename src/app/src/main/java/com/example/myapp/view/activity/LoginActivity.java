@@ -12,7 +12,6 @@ import android.widget.Toast;
 import com.example.myapp.R;
 import com.example.myapp.service.AuthService;
 import com.example.myapp.service.AuthService.LoginCallback;
-import com.example.myapp.repository.DataRepository;
 
 /**
  * Activity for handling user login via email and password.
