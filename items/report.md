@@ -229,19 +229,63 @@ Here is a partial (short) example for the subsection `Data Structures`:*
 
 Production Rules:
 ```
-    <Non-Terminal> ::= <some output>
-    <Non-Terminal> ::= <some output>
+<query>            ::= <search_command> | <find_command> | <greeting> | <fallback>
+<search_command>   ::= "search" <collection> [<field>] <value>+
+<find_command>     ::= "find" <value>+
+<greeting>         ::= <greet> <noun>
+<fallback>         ::= <value>+
+
+<collection>       ::= "regulation" | "account" | "feedback" | "user"
+<field>            ::= "id" | "name" | "content" | "email" | "category"
+
+<value>            ::= <word>+ | <quoted_string>
+<quoted_string>    ::= '"' <word>+ '"'
+<word>             ::= [a-zA-Z0-9]+
+
+<greet>            ::= "hello" | "hi" | "hey"
+<noun>             ::= "there" | "user" | "admin"
 ```
 
 ### <u>Tokenizers and Parsers</u>
 
 *[Where do you use tokenisers and parsers? How are they built? What are the advantages of the designs?]*
 
+- We use tokenizers and parsers in our search functionality to interpret user input and convert it into structured commands.
+Our admin can search regulations and user profiles with our parser and our user can search regulations with parser as well.
+- The tokenizer processes the input string and categorizes each part as tokens such as SEARCH, FIELD, COLLECTION, VALUE, etc. 
+It supports quoted strings, plural normalization, and recognizes keywords and field names. 
+The parser then analyzes these tokens and constructs a semantic command like "Search in regulation by id = '20006'". 
+This abstraction layer allows the searchers to handle a wide variety of inputs consistently and simplifies testing and debugging.
+- The main advantage of our design can be separating of concerns: the tokenizer and parser handle query understanding, 
+while the search logic focuses solely on data filtering. 
+The modularity improves maintainability and makes it easy to expand the grammar to support new features.
+
 <hr>
 
 ### Others
 
 *[What other design decisions have you made which you feel are relevant? Feel free to separate these into their own subheadings.]*
+
+- Free-Text Fallbacks:
+To support user-friendly search, the parser includes fallback mechanisms. If a user types only a number, the parser assumes it's an ID search. 
+If the input is a single non-numeric word, it's treated as a general keyword search. 
+These fallbacks allow users to search without needing to know the exact syntax.
+
+- Unified Command Format
+All parser outputs follow a consistent structure (e.g., "Search in user by id = '10003'"), which makes it easy for different searcher classes 
+to interpret the command uniformly. This approach enhances code reuse and consistency.
+
+- Extensibility
+The grammar and tokenizer are designed to be easily extended. Adding new collections, fields, or keywords requires minimal changes. 
+This scalability ensures the system can evolve as the application grows.
+
+- RegulationDataSearcher and UserDataSearcher
+These two classes are responsible for performing actual data filtering based on the parsed command string. Each class receives a list of data objects and a query string, 
+which is first passed through the tokenizer and parser. The command output is then interpreted to determine which fields (e.g., ID, name, content, category) should be checked.
+RegulationDataSearcher filters regulations by ID, name, content, or category, and supports both explicit field-based queries and free-text searches. 
+UserDataSearcher handles user-related queries by matching against ID, name, and email. 
+Both classes include fallback logic so that even a short query like “20006” or “James” can still produce meaningful results. 
+This design ensures robustness and usability across different search scenarios.
 
 <br>
 <hr>
