@@ -215,4 +215,10 @@ public class FeedbackAdapter extends RecyclerView.Adapter<FeedbackAdapter.Feedba
             buttonLike    = itemView.findViewById(R.id.buttonLike);
         }
     }
+
+    public void setData(List<FeedbackData1> list) {
+        this.feedbackList.clear();
+        this.feedbackList.addAll(list);
+        notifyDataSetChanged();
+    }
 }

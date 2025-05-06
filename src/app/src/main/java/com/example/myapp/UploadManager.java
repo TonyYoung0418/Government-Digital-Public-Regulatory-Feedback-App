@@ -28,7 +28,7 @@ public class UploadManager {
                     .uploadFromXml("admin.xml");
             Log.d("UploaderManager", "admin success");
             new UserDataUploader(context)
-                    .uploadFromXml("user.xml");
+                    .uploadFromXml("user_new.xml");
             new RegulationDataUploader(context)
                     .uploadFromJson();
             new CommentDataUploader(context)

@@ -4,6 +4,8 @@ import android.content.Context;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 
 import com.example.myapp.LocalData;
 import com.example.myapp.model.FeedbackData1;
@@ -16,6 +18,7 @@ import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Service layer for managing feedback entries.
@@ -27,6 +30,8 @@ public class FeedbackService {
 
     // DAO-backed repository for feedback data
     private final DaoRepository<FeedbackData1> repo;
+    private final MutableLiveData<List<FeedbackData1>> feedbackLiveData = new MutableLiveData<>();
+
 
 
     /**
@@ -36,6 +41,11 @@ public class FeedbackService {
     public FeedbackService(Context context) {
         LocalData app = (LocalData) context.getApplicationContext();
         this.repo = app.getRepo("feedbacks");
+        feedbackLiveData.setValue(repo.getAllInOrder());
+    }
+
+    public LiveData<List<FeedbackData1>> getFeedbackLiveData() {
+        return feedbackLiveData;
     }
 
 
@@ -68,14 +78,6 @@ public class FeedbackService {
         return null;
     }
 
-    /**
-     * Adds a new feedback entry, updating both the in-memory tree and Firestore.
-     *
-     * @param feedback The FeedbackData1 to add.
-     */
-    public void addFeedback(FeedbackData1 feedback) {
-        repo.add(feedback);
-    }
 
     /**
      * Updates an existing feedback entry, updating both the in-memory tree and Firestore.
@@ -86,14 +88,7 @@ public class FeedbackService {
         repo.update(feedback);
     }
 
-    /**
-     * Deletes a feedback entry, removing it from both the in-memory tree and Firestore.
-     *
-     * @param feedback The FeedbackData1 to delete.
-     */
-    public void deleteFeedback(FeedbackData1 feedback) {
-        repo.delete(feedback);
-    }
+
 
     public List<FeedbackData1> getAllFeedbackByOneUser(int id){
         List<FeedbackData1> alldata = getAllFeedback();
@@ -104,4 +99,26 @@ public class FeedbackService {
         }
         return re;
     }
+
+    public interface FeedbackListener {
+        void onFeedbackAdded(FeedbackData1 feedback);
+        void onFeedbackDeleted(FeedbackData1 feedback);
+    }
+
+
+    private final List<FeedbackListener> listeners = new CopyOnWriteArrayList<>();
+
+    public void registerListener(FeedbackListener l)   { listeners.add(l); }
+    public void unregisterListener(FeedbackListener l) { listeners.remove(l); }
+
+    public void addFeedback(FeedbackData1 feedback) {
+        repo.add(feedback);
+        feedbackLiveData.postValue(repo.getAllInOrder());
+    }
+
+    public void deleteFeedback(FeedbackData1 feedback) {
+        repo.delete(feedback);
+        feedbackLiveData.postValue(repo.getAllInOrder());
+    }
+
 }

@@ -12,6 +12,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.lifecycle.Observer;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -19,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapp.R;
 import com.example.myapp.model.FeedbackData1;
 import com.example.myapp.service.FeedbackService;
+import com.example.myapp.util.FeedbackSimulator;
 import com.example.myapp.view.adapter.FeedbackAdapter;
 
 import java.util.Date;
@@ -49,6 +51,8 @@ public class RegulationDetailActivity extends AppCompatActivity {
     private FeedbackService feedbackService;
     private int regulationId;
 
+    private FeedbackSimulator toggleSimulator;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,6 +60,7 @@ public class RegulationDetailActivity extends AppCompatActivity {
 
         // Initialize FeedbackService
         feedbackService = new FeedbackService(this);
+
 
         // Bind views
         textRegulationId     = findViewById(R.id.textRegulationId);
@@ -72,13 +77,41 @@ public class RegulationDetailActivity extends AppCompatActivity {
         // RecyclerView setup
         feedbackList = new java.util.ArrayList<>();
         LinearLayoutManager lm = new LinearLayoutManager(this);
-        recyclerViewFeedback.setLayoutManager(lm);
+        recyclerViewFeedback.setLayoutManager(new LinearLayoutManager(this));
         feedbackAdapter = new FeedbackAdapter(this, feedbackList);
         recyclerViewFeedback.setAdapter(feedbackAdapter);
-        recyclerViewFeedback.addItemDecoration(new DividerItemDecoration(this, lm.getOrientation()));
+        recyclerViewFeedback.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
+        regulationId = getIntent().getIntExtra(EXTRA_REGULATION_ID, -1);
+
+        int idForToggle = generateFeedbackId();
+        FeedbackData1 toggleFeedback = new FeedbackData1(
+                idForToggle,
+                regulationId,
+                "Toggling feedback",
+                true,
+                new com.google.firebase.Timestamp(new Date()),
+                getCurrentUserId()
+        );
+
+        toggleSimulator = new FeedbackSimulator(feedbackService, toggleFeedback);
+        toggleSimulator.start();
+
+        feedbackService.getFeedbackLiveData().observe(this, new Observer<List<FeedbackData1>>() {
+            @Override
+            public void onChanged(List<FeedbackData1> list) {
+                List<FeedbackData1> filtered = list.stream()
+                        .filter(f -> f.getRegulation() == regulationId)
+                        .sorted((a,b)-> b.getTimestamp().compareTo(a.getTimestamp()))
+                        .collect(Collectors.toList());
+
+                feedbackAdapter.setData(filtered);
+                textNoFeedback.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
+            }
+        });
+
 
         // Get regulation details from Intent
-        regulationId = getIntent().getIntExtra(EXTRA_REGULATION_ID, -1);
+
         if (regulationId < 0) {
             Toast.makeText(this, "Invalid regulation ID", Toast.LENGTH_SHORT).show();
             finish();
@@ -90,7 +123,14 @@ public class RegulationDetailActivity extends AppCompatActivity {
         textContent.setText(getIntent().getStringExtra(EXTRA_REGULATION_CONTENT));
 
         // Load existing feedback
-        loadFeedbackForRegulation(regulationId);
+        feedbackService.getFeedbackLiveData().observe(this, list -> {
+            List<FeedbackData1> filtered = list.stream()
+                    .filter(f -> f.getRegulation() == regulationId)
+                    .sorted((a,b)->b.getTimestamp().compareTo(a.getTimestamp()))
+                    .collect(Collectors.toList());
+            feedbackAdapter.setData(filtered);
+            textNoFeedback.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
+        });
 
         // Submit feedback listener
         buttonSubmitFeedback.setOnClickListener(v -> {
@@ -178,5 +218,13 @@ public class RegulationDetailActivity extends AppCompatActivity {
     public boolean onSupportNavigateUp() {
         onBackPressed();
         return true;
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (toggleSimulator != null) {
+            toggleSimulator.stop();
+        }
     }
 }
