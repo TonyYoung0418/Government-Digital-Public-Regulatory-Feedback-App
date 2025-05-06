@@ -87,44 +87,83 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 ## Application Description
 
-*[What is your application, what does it do? Include photos or diagrams if necessary]*
 
-*Here is a pet specific application example*
+**Digital Public Regulation Feedback Portal** is an Android application designed to provide a transparent, interactive platform for public feedback on government regulations. Citizens can browse, comment, and discuss regulations, while maintaining control over their privacy. Administrators are granted tools to manage regulations and respond to feedback effectively.
 
-*PetBook is a social media application specifically targetting pet owners... it provides... certified practitioners, such as veterians are indicated by a label next to their profile...*
+Upon launch, users are presented with a **login screen** where they authenticate using their email and password. All account data is stored in Firebase Firestore.
 
-### Problem Statement
+- If the user ID falls within the normal user range (10010–19999), the app directs them to the **User Interface**.
+- If the account is within the admin range (10000–10009), they are taken to the **Admin Interface**.
 
-*[Problem statement that defines the purpose of your App]*
+###  User Interface Features
 
+Once logged in as a user, the interface contains four primary modules:
 
-### Application Use Cases and/or Examples
+1. **My Profile**  
+   Displays user information including an auto-generated avatar, username, phone number, email, password, introduction, and a privacy toggle. Users can edit all fields except the avatar. Changes are synced to Firebase in real-time.
 
-*[Provide use cases and examples of people using your application. Who are the target users of your application? How do the users use your application?]*
+2. **My Feedback**  
+   Shows all feedback previously submitted by the user. Users can edit or delete any of their feedback entries.
 
-*Here is a pet training application example*
+3. **Browse All Regulations**  
+   Regulations are categorized into six predefined groups (e.g., Health, Education, Work). Users can view details, post feedback, and comment under each regulation.
 
-*Molly wants to inquiry about her cat, McPurr's recent troublesome behaviour*
-1. *Molly notices that McPurr has been hostile since...*
-2. *She makes a post about... with the tag...*
-3. *Lachlan, a vet, writes a reply to Molly's post...*
-4. ...
-5. *Molly gives Lachlan's reply a 'tick' response*
+4. **Search Regulations**  
+   Users can search regulations using keywords and filter results by category. They can also post feedback and comments from the search results.
 
-*Here is a map navigation application example*
+In feedback and comment sections, the author's username is shown. Tapping on it leads to their profile page unless the profile is set to private, in which case the access is denied.
 
-*Targets Users: Drivers*
+---
 
-* *Users can use it to navigate in order to reach the destinations.*
-* *Users can learn the traffic conditions*
-* ...
+##  Problem Statement
 
-*Target Users: Those who want to find some good restaurants*
+Current methods for collecting public feedback on regulations often suffer from high access barriers, limited interactivity, and lack of transparency. There is no unified, accessible platform for citizens to participate in policy discussions, especially concerning local or community regulations.
 
-* *Users can find nearby restaurants and the application can give recommendations*
-* ...
+**This app aims to:**
+- Create a transparent bridge between government and citizens;
+- Support privacy-aware, authenticated feedback and commenting;
+- Provide administrators with tools to review and respond to public input;
+- Encourage higher engagement in community-level policy-making.
 
-*List all the use cases in text descriptions or create use case diagrams. Please refer to https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-use-case-diagram/ for use case diagram.*
+---
+
+##  Use Cases & Examples
+
+###  Target Users
+
+- **General Public**: Citizens interested in browsing and responding to social, legal, and community regulations.
+- **Administrators**: Government staff responsible for reviewing feedback, managing regulations, and communicating with users.
+
+---
+
+###  General User Examples
+
+**Example 1: Ms. Chen wants to provide feedback on a recent health policy.**
+- She logs in with her email;
+- Browses the “Health” category and opens a regulation;
+- Submits her feedback using the provided form;
+- She can later edit or delete it in **My Feedback**;
+- Other users can like or comment on her feedback.
+
+**Example 2: Mr. Wang sees an interesting comment and wants to view the user’s profile.**
+- If the profile is public, he is redirected to the profile page;
+- If the profile is private, access is denied with a message.
+
+---
+
+###  Admin Examples
+
+**Example 3: Admin Mr. Liu wants to moderate feedback on a regulation.**
+- Logs into the admin dashboard;
+- Searches for the regulation by title or ID;
+- Views feedback and responds to relevant comments;
+- Can delete inappropriate feedback if necessary.
+
+**Example 4: Admin Ms. Zhang wants to review a user's full profile.**
+- Uses the ID search function to locate the user;
+- Regardless of privacy setting, the profile is shown;
+- She can review all submitted feedback and comments.
+
 
 <hr> 
 
