@@ -1,7 +1,7 @@
 package com.example.myapp.parser;
 
 /**
- * Enum class for token type
+ * Enum type for token
  */
 public enum TokenType {
     SEARCH,
@@ -12,5 +12,7 @@ public enum TokenType {
     COLLECTION,
     FIELD,
     VALUE,
+    QUOTED_VALUE,
     UNKNOWN
 }
+

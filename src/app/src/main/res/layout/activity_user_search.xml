@@ -38,7 +38,7 @@
                 android:layout_weight="1"
                 android:background="@null"
                 android:hint="Enter User ID"
-                android:inputType="number"
+                android:inputType="text"
                 android:imeOptions="actionSearch"
                 android:textSize="16sp"
                 android:paddingStart="16dp"
