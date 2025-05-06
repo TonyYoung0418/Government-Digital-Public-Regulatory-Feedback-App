@@ -196,29 +196,154 @@ Here is a partial (short) example for the subsection `Data Structures`:*
 
 *I used the following data structures in my project:*
 
-1. *LinkedList*
-   * *Objective: used for storing xxxx for xxx feature.*
-   * *Code Locations: defined in [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and [class AnotherClass, lines l1-l2](url); processed using [dataStructureHandlerMethod](url) and ...
-   * *Reasons:*
-      * *It is more efficient than Arraylist for insertion with a time complexity O(1)*
-      * *We don't need to access the item by index for xxx feature because...*
-      * For the (part), the data ... (characteristics) ...
 
-2. ...
+### 1. AVL Tree
 
-3. ...
+**Objective:**  
+Used as a local, ordered cache for Firestore collections (such as regulations, feedback, and comments), ensuring O(log n) for insert, delete, and search operations.
+
+**Code Locations:**
+- `util/AVLTree.java`: full implementation of a self-balancing tree
+- Constructed and used in `DaoRepository<T>` via `insertNode`, `deleteNode`, `searchNode`, `inOrder`
+- Accessed through `LocalData.getRepo(...)` in services such as `FeedbackService`, `RegulationService`, `CommentService`
+
+**Reasons:**
+- Balanced search for high-performance local queries
+- In-order traversal supports sorted RecyclerView display
+- Provides fast offline access and reduces reliance on Firestore latency
+
+---
+
+### 2. HashMap (Bi-Directional)
+
+**Objective:**  
+Used for category ID ↔ category name mapping to support filtering, display, and search functionality.
+
+**Code Locations:**
+- `util/CategoryMapper.java`: defines `ID_TO_NAME_MAP` and `NAME_TO_ID_MAP`
+- Referenced in `Search_Activity`, `RegulationAdapter`, `RegulationDetailActivity`
+
+**Reasons:**
+- Constant-time O(1) lookup
+- Centralized mapping avoids duplication
+- Thread-safe after initialization (read-only access)
+
+---
+
+### 3. CopyOnWriteArrayList
+
+**Objective:**  
+Stores feedback listeners and ensures thread-safe add/remove operations.
+
+**Code Locations:**
+- In `FeedbackService.java`, defined as `private final List<FeedbackListener> listeners = new CopyOnWriteArrayList<>();`
+
+**Reasons:**
+- Safe iteration during concurrent modifications
+- Suitable for small listener sets with frequent reads
+
+---
+
+### 4. Map<String, DaoRepository<>>
+
+**Objective:**  
+Registers local cached repositories for Firestore collections using string keys.
+
+**Code Locations:**
+- `LocalData.java`: `repos` map initialized in `onCreate()` with `"regulations"`, `"feedbacks"`, `"comments"`
+
+**Reasons:**
+- Acts as a central service locator
+- Key names directly match Firestore collection names for simplicity
+
+---
+
+### 5. SharedPreferences
+
+**Objective:**  
+Stores lightweight local data such as login session and per-feedback like status.
+
+**Code Locations:**
+- `LoginActivity`: stores `user_id`, `is_admin`, etc.
+- `FeedbackAdapter`: stores `liked_<id>`, `count_<id>`
+
+**Reasons:**
+- Easy to use, no network required
+- Enables instant UI reflection of user actions
+
+---
+
+### 6. ArrayList / List<T>
+
+**Objective:**  
+Used for ordered UI display data such as feedback and comment lists.
+
+**Reasons:**
+- Fast access and iteration
+- Integrates smoothly with RecyclerView and Firestore serialization
+
+---
 
 <hr>
 
 ### Design Patterns
 *[What design patterns did your team utilise? Where and why?]*
 
-1. *xxx Pattern*
-   * *Objective: used for storing xxxx for xxx feature.*
-   * *Code Locations: defined in [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and [class AnotherClass, lines l1-l2](url); processed using [dataStructureHandlerMethod](url) and ...
-   * *Reasons:*
-      * ...
+### 1. Singleton Pattern
 
+**Objective:**  
+Ensures services like `AuthService`, `UserRepository`, and `AdminService` are globally unique.
+
+**Code Locations:**
+- All service classes implement `getInstance()` and private constructors
+
+**Reasons:**
+- Avoids duplicate Firestore listeners
+- Centralizes configuration and state
+- Saves memory in Android's limited resource environment
+
+---
+
+### 2. Factory Pattern
+
+**Objective:**  
+Abstracts the creation of different types of repositories and hides generic complexity.
+
+**Code Locations:**
+- `RepositoryFactory.java`: provides static methods `getDaoRepository(...)`, `getUserRepository()`, `getAdminRepository()`
+
+**Reasons:**
+- Promotes extensibility (adding new types requires minimal change)
+- Improves readability by simplifying client code
+
+---
+
+### 3. Observer Pattern
+
+**Objective:**  
+Automatically updates the UI when feedback or other data changes.
+
+**Code Locations:**
+- `FeedbackService`: exposes `LiveData<List<FeedbackData1>>` and `FeedbackListener`
+- Observed in `RegulationDetailActivity` using `observe(...)`
+
+**Reasons:**
+- Seamlessly binds data to lifecycle-aware components
+- Eliminates the need for manual polling
+
+---
+
+### 4. MVC Architecture
+
+**Objective:**  
+Separates the data (Model), UI (View), and logic (ViewModel/Service) layers.
+
+**Reasons:**
+- Enhances maintainability
+- Easier to test individual components
+- Aligns with Android Jetpack architecture guidelines
+
+---
 <hr>
 
 ### Parser
