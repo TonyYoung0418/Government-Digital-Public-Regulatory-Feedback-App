@@ -5,34 +5,67 @@ import java.util.*;
 public class Tokenizer {
     private static final Set<String> GREETINGS = Set.of("hello", "hi", "hey");
     private static final Set<String> NOUNS = Set.of("there", "user", "admin");
-    private static final Set<String> COLLECTIONS = Set.of("regulation", "regulations", "account", "accounts", "feedback");
+    private static final Set<String> COLLECTIONS = Set.of("regulation", "account", "feedback", "user");
     private static final Set<String> FIELDS = Set.of("id", "name", "content", "email", "category");
 
     public List<Token> tokenize(String input) {
         List<Token> tokens = new ArrayList<>();
-        String[] words = input.trim().toLowerCase().split("\\s+");
 
-        for (String word : words) {
-            if (word.equals("search")) {
-                tokens.add(new Token(TokenType.SEARCH, word));
-            } else if (word.equals("find")) {
-                tokens.add(new Token(TokenType.FIND, word));
-            } else if (word.equals("show")) {
-                tokens.add(new Token(TokenType.SHOW, word));
-            } else if (GREETINGS.contains(word)) {
-                tokens.add(new Token(TokenType.GREET, word));
-            } else if (NOUNS.contains(word)) {
-                tokens.add(new Token(TokenType.NOUN, word));
-            } else if (COLLECTIONS.contains(word)) {
-                tokens.add(new Token(TokenType.COLLECTION, word));
-            } else if (FIELDS.contains(word)) {
-                tokens.add(new Token(TokenType.FIELD, word));
-            } else if (word.matches("[a-zA-Z0-9]+")) {
-                tokens.add(new Token(TokenType.VALUE, word));
-            } else {
-                tokens.add(new Token(TokenType.UNKNOWN, word));
+        input = input.trim().toLowerCase();
+        boolean insideQuote = false;
+        StringBuilder quoted = new StringBuilder();
+
+        for (String raw : input.split("\\s+")) {
+            if (insideQuote) {
+                quoted.append(" ").append(raw);
+                if (raw.endsWith("\"")) {
+                    insideQuote = false;
+                    tokens.add(new Token(TokenType.QUOTED_VALUE, quoted.toString().replace("\"", "").trim()));
+                    quoted.setLength(0);
+                }
+                continue;
+            }
+
+            if (raw.startsWith("\"") && !raw.endsWith("\"")) {
+                insideQuote = true;
+                quoted.append(raw);
+                continue;
+            }
+
+            String word = raw.replace("\"", "");
+
+            switch (word) {
+                case "search":
+                    tokens.add(new Token(TokenType.SEARCH, word));
+                    break;
+                case "find":
+                    tokens.add(new Token(TokenType.FIND, word));
+                    break;
+                case "show":
+                    tokens.add(new Token(TokenType.SHOW, word));
+                    break;
+                default:
+                    if (GREETINGS.contains(word)) {
+                        tokens.add(new Token(TokenType.GREET, word));
+                    } else if (NOUNS.contains(word)) {
+                        tokens.add(new Token(TokenType.NOUN, word));
+                    } else if (COLLECTIONS.contains(singularize(word))) {
+                        tokens.add(new Token(TokenType.COLLECTION, singularize(word)));
+                    } else if (FIELDS.contains(word)) {
+                        tokens.add(new Token(TokenType.FIELD, word));
+                    } else if (word.matches("[a-zA-Z0-9]+")) {
+                        tokens.add(new Token(TokenType.VALUE, word));
+                    } else {
+                        tokens.add(new Token(TokenType.UNKNOWN, word));
+                    }
+                    break;
             }
         }
+
         return tokens;
+    }
+
+    private String singularize(String word) {
+        return word.endsWith("s") && word.length() > 1 ? word.substring(0, word.length() - 1) : word;
     }
 }
