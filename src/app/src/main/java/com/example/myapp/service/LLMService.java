@@ -1,9 +1,9 @@
 package com.example.myapp.service;
 
 import android.util.Log;
-import com.example.myapp.BuildConfig;
+
 import com.example.myapp.ai.ILLMClient;
-import com.example.myapp.ai.LLMClientFactory;
+import com.example.myapp.factory_observer.LLMClientFactory;
 
 /**
  * Service layer for Large-Language-Model Q&A.

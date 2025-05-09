@@ -1,6 +1,8 @@
-package com.example.myapp.ai;
+package com.example.myapp.factory_observer;
 
 import com.example.myapp.BuildConfig;
+import com.example.myapp.ai.GeminiClient;
+import com.example.myapp.ai.ILLMClient;
 
 /**
  * Factory for producing the single GeminiClient instance.
