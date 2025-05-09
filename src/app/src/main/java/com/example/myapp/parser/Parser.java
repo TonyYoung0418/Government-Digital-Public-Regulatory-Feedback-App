@@ -1,29 +1,33 @@
 package com.example.myapp.parser;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
- * <query>         := <search_command> | <greeting> | <fallback>
+ * Grammar:
+ * <query>          := <search_command> | <greeting> | <fallback>
  *
- * <search_command> := "search" <collection> [<field>] <value>+
+ * <search_command> := "search" <collection> <field_value_pair> { "and" <field_value_pair> }*
  *                   | "find" <value>+
  *                   | "show all"
  *
- * <collection>    := "regulation(s)?" | "account(s)?" | "feedback" | "user(s)?"
+ * <field_value_pair> := <field> <value>
  *
- * <field>         := "id" | "name" | "content" | "email" | "category"
+ * <collection>     := "regulation(s)?" | "account(s)?" | "feedback" | "user(s)?"
  *
- * <value>         := <word>+ | <quoted_string>
+ * <field>          := "id" | "name" | "content" | "email" | "category"
  *
- * <quoted_string> := '"' <word>+ '"'
- * <word>          := [a-zA-Z0-9]+
+ * <value>          := <word>+ | <quoted_string>
  *
- * <greeting>      := <greet> <noun>
- * <greet>         := "hello" | "hi" | "hey"
- * <noun>          := "there" | "user" | "admin"
+ * <quoted_string>  := '"' <word>+ '"'
+ * <word>           := [a-zA-Z0-9]+
  *
- * <fallback>      := <word>+
+ * <greeting>       := <greet> <noun>
+ * <greet>          := "hello" | "hi" | "hey"
+ * <noun>           := "there" | "user" | "admin"
+ *
+ * <fallback>       := <word>+
  */
-
-import java.util.List;
 
 public class Parser {
     public String parse(List<Token> tokens) {
@@ -42,26 +46,36 @@ public class Parser {
             return "Show all records.";
         }
 
-        // Search command: “search <collection> [field] <value>+”
-        if (tokens.get(0).type == TokenType.SEARCH) {
-            if (tokens.size() >= 4 &&
-                    tokens.get(1).type == TokenType.COLLECTION &&
-                    tokens.get(2).type == TokenType.FIELD) {
-                StringBuilder values = new StringBuilder();
-                for (int i = 3; i < tokens.size(); i++) {
-                    values.append(tokens.get(i).value).append(" ");
+        // Search command with multiple field-value pairs
+        if (tokens.get(0).type == TokenType.SEARCH && tokens.size() >= 4) {
+            if (tokens.get(1).type == TokenType.COLLECTION) {
+                StringBuilder result = new StringBuilder("Search in " + tokens.get(1).value);
+                int i = 2;
+                boolean expectField = true;
+
+                while (i < tokens.size()) {
+                    Token token = tokens.get(i);
+
+                    if (token.type == TokenType.FIELD && i + 1 < tokens.size() &&
+                            (tokens.get(i + 1).type == TokenType.VALUE || tokens.get(i + 1).type == TokenType.QUOTED_VALUE)) {
+                        result.append(" by ").append(token.value)
+                                .append(" = '").append(tokens.get(i + 1).value).append("'");
+                        i += 2;
+                        expectField = false;
+                    } else if (token.value.equals("and")) {
+                        if (expectField) {
+                            i++; // skip invalid "and"
+                            continue;
+                        }
+                        result.append(" and");
+                        expectField = true;
+                        i++;
+                    } else {
+                        i++;
+                    }
                 }
-                return "Search in " + tokens.get(1).value +
-                        " by " + tokens.get(2).value +
-                        " = '" + values.toString().trim() + "'";
-            } else if (tokens.size() >= 3 &&
-                    tokens.get(1).type == TokenType.COLLECTION) {
-                StringBuilder values = new StringBuilder();
-                for (int i = 2; i < tokens.size(); i++) {
-                    values.append(tokens.get(i).value).append(" ");
-                }
-                return "Search in " + tokens.get(1).value +
-                        " by default field = '" + values.toString().trim() + "'";
+
+                return result.toString();
             }
         }
 
@@ -88,7 +102,6 @@ public class Parser {
             return "Find entries containing '" + tokens.get(0).value + "' in all fields";
         }
 
-        // Nothing matched
         return "Could not understand the query.";
     }
 }

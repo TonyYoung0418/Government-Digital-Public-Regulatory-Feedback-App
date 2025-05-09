@@ -7,6 +7,7 @@ public class Tokenizer {
     private static final Set<String> NOUNS = Set.of("there", "user", "admin");
     private static final Set<String> COLLECTIONS = Set.of("regulation", "account", "feedback", "user");
     private static final Set<String> FIELDS = Set.of("id", "name", "content", "email", "category");
+    private static final Set<String> CONJUNCTIONS = Set.of("and");
 
     public List<Token> tokenize(String input) {
         List<Token> tokens = new ArrayList<>();
@@ -43,6 +44,9 @@ public class Tokenizer {
                     break;
                 case "show":
                     tokens.add(new Token(TokenType.SHOW, word));
+                    break;
+                case "and":
+                    tokens.add(new Token(TokenType.CONJUNCTION, word));
                     break;
                 default:
                     if (GREETINGS.contains(word)) {

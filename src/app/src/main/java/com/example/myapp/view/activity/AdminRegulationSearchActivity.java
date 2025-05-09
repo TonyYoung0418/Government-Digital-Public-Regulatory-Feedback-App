@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapp.R;
 import com.example.myapp.model.RegulationData;
+import com.example.myapp.search.RegulationDataSearcher;
 import com.example.myapp.service.RegulationService;
 import com.example.myapp.view.adapter.AdminRegulationAdapter;
 import com.example.myapp.view.activity.RegulationDetailActivity;
@@ -162,17 +163,9 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
     private void filterRegulations(String keyword) {
         if (keyword.isEmpty()) {
             textViewHint.setVisibility(View.GONE);
-            // Show all
             regulationAdapter.updateData(regulationList);
         } else {
-            // Filter logic: simple contains check
-            List<RegulationData> filtered = new ArrayList<>();
-            for (RegulationData reg : regulationList) {
-                if (reg.getRegulationName().toLowerCase().contains(keyword.toLowerCase()) ||
-                        reg.getContent().toLowerCase().contains(keyword.toLowerCase())) {
-                    filtered.add(reg);
-                }
-            }
+            List<RegulationData> filtered = RegulationDataSearcher.searchRegulations(regulationList, keyword);
             if (filtered.isEmpty()) {
                 textViewHint.setText("No matches found");
                 textViewHint.setVisibility(View.VISIBLE);

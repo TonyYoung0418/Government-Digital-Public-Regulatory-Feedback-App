@@ -6,106 +6,106 @@ import com.example.myapp.parser.Token;
 import com.example.myapp.parser.Tokenizer;
 import com.example.myapp.util.CategoryMapper;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class RegulationDataSearcher {
     private static final Tokenizer tokenizer = new Tokenizer();
-    private static final Parser    parser    = new Parser();
+    private static final Parser parser = new Parser();
 
-    public static List<RegulationData> searchRegulations(
-            List<RegulationData> regulationList,
-            String query
-    ) {
-        // 1) Tokenize & parse, then lowercase the command so .contains() is case-insensitive.
-        List<Token> tokens  = tokenizer.tokenize(query);
-        String      command = parser.parse(tokens).toLowerCase();
+    public static List<RegulationData> searchRegulations(List<RegulationData> regulationList, String query) {
+        List<Token> tokens = tokenizer.tokenize(query);
+        String command = parser.parse(tokens).toLowerCase();
 
-        // 2) Try to pull quoted/extracted values out of the parse output:
-        List<String> values = extractValues(command);
-
-        // 3) If parser gave us nothing quoted (free-text mode), split raw query:
-        if (values.isEmpty()) {
-            String raw = query.trim().toLowerCase();
-            if (raw.isEmpty()) {
-                return new ArrayList<>();
-            }
-            values = Arrays.asList(raw.split("\\s+"));
+        if (command.startsWith("show all")) {
+            return new ArrayList<>(regulationList);
         }
 
-        // 4) Filter each RegulationData against those tokens:
+        // Extract all field=value conditions from command using regex
+        Map<String, String> conditions = extractFieldConditions(command);
+
+        // If no structured command, fallback to free-text search
+        if (conditions.isEmpty()) {
+            String raw = query.trim().toLowerCase();
+            if (raw.isEmpty()) return new ArrayList<>();
+
+            return freeTextSearch(regulationList, Arrays.asList(raw.split("\\s+")));
+        }
+
         List<RegulationData> filtered = new ArrayList<>();
         for (RegulationData r : regulationList) {
-            String idStr        = String.valueOf(r.getId());
-            String nameLower    = r.getRegulationName().toLowerCase();
+            String idStr = String.valueOf(r.getId());
+            String nameLower = r.getRegulationName().toLowerCase();
             String contentLower = r.getContent().toLowerCase();
-            String categoryLower= CategoryMapper.getCategoryName(r.getCategoryID())
-                    .toLowerCase();
+            String categoryLower = CategoryMapper.getCategoryName(r.getCategoryID()).toLowerCase();
 
-            boolean matched = false;
-            for (String val : values) {
-                // 4a) Explicit field searches:
-                if (command.contains("by id") &&
-                        idStr.contains(val)) {
-                    matched = true;
+            boolean matchAll = true;
+            for (Map.Entry<String, String> entry : conditions.entrySet()) {
+                String field = entry.getKey();
+                String expected = entry.getValue();
 
-                } else if (command.contains("by name") &&
-                        nameLower.contains(val)) {
-                    matched = true;
-
-                } else if (command.contains("by category") &&
-                        categoryLower.contains(val)) {
-                    matched = true;
-
-                } else if (command.contains("containing") &&
-                        (nameLower.contains(val)
-                                || contentLower.contains(val)
-                                || categoryLower.contains(val))) {
-                    matched = true;
-
-                } else if (command.contains("show all")) {
-                    matched = true;
-
-                } else {
-                    // 4b) Free-text fallback: match ANY field
-                    if (idStr.contains(val)
-                            || nameLower.contains(val)
-                            || contentLower.contains(val)
-                            || categoryLower.contains(val)) {
-                        matched = true;
-                    }
+                boolean matches = false;
+                switch (field) {
+                    case "id":
+                        matches = idStr.equals(expected);
+                        break;
+                    case "name":
+                        matches = nameLower.contains(expected);
+                        break;
+                    case "content":
+                        matches = contentLower.contains(expected);
+                        break;
+                    case "category":
+                        matches = categoryLower.contains(expected);
+                        break;
                 }
 
-                if (matched) {
-                    filtered.add(r);
+                if (!matches) {
+                    matchAll = false;
                     break;
                 }
+            }
+
+            if (matchAll) {
+                filtered.add(r);
             }
         }
 
         return filtered;
     }
 
-    /**
-     * If parser.parse() produced a "... = '...'" or "containing '...'" clause,
-     * this will extract whatever was between the first & last single‐quote,
-     * split on spaces, lowercase, and return a List.
-     * Otherwise returns empty.
-     */
-    private static List<String> extractValues(String command) {
-        if (command == null) return List.of();
+    private static Map<String, String> extractFieldConditions(String command) {
+        Map<String, String> map = new HashMap<>();
+        Pattern pattern = Pattern.compile("by ([a-z]+) = '([^']+)'");
+        Matcher matcher = pattern.matcher(command);
 
-        int first = command.indexOf('\'');
-        int last  = command.lastIndexOf('\'');
-        if (first >= 0 && last > first) {
-            String inside = command.substring(first+1, last)
-                    .trim()
-                    .toLowerCase();
-            if (!inside.isEmpty()) {
-                return Arrays.asList(inside.split("\\s+"));
+        while (matcher.find()) {
+            String field = matcher.group(1).trim();
+            String value = matcher.group(2).trim().toLowerCase();
+            map.put(field, value);
+        }
+        return map;
+    }
+
+    private static List<RegulationData> freeTextSearch(List<RegulationData> data, List<String> values) {
+        List<RegulationData> result = new ArrayList<>();
+        for (RegulationData r : data) {
+            String idStr = String.valueOf(r.getId());
+            String nameLower = r.getRegulationName().toLowerCase();
+            String contentLower = r.getContent().toLowerCase();
+            String categoryLower = CategoryMapper.getCategoryName(r.getCategoryID()).toLowerCase();
+
+            for (String val : values) {
+                if (idStr.contains(val) ||
+                        nameLower.contains(val) ||
+                        contentLower.contains(val) ||
+                        categoryLower.contains(val)) {
+                    result.add(r);
+                    break;
+                }
             }
         }
-        return List.of();
+        return result;
     }
 }
