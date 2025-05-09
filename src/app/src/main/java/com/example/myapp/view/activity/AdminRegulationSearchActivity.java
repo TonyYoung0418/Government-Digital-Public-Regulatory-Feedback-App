@@ -39,7 +39,7 @@ import java.util.List;
  *
  * Multi-search:
  * search regulation by category (health) and id (20008)
- * search regulation by name (rental) and content (Standardize)
+ * search regulation by name (rental) and content (standardize)
  * search regulation by content (subsidy) and (category ageing)
  * search regulation by name (school) and content (for) and id (20014)
  *
