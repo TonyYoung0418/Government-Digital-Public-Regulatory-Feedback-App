@@ -112,7 +112,7 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
             intent = new Intent(this, Search_Activity.class);
         } else if (id == R.id.button_chat_ai) {
             // Navigate to QA page
-            intent = new Intent(this, QAActivity.class);
+            intent = new Intent(this, ChatActivity.class);
         } else {
             return;
         }
