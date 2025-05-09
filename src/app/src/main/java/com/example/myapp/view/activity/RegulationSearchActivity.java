@@ -71,6 +71,7 @@ public class RegulationSearchActivity extends AppCompatActivity implements Regul
                 buttonClear.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
                 if (regulationList != null && !regulationList.isEmpty()) {
                     List<RegulationData> filteredList = RegulationDataSearcher.searchRegulations(regulationList, s.toString());
+                    Log.d("RegulationSearchActivity", s.toString());
                     regulationAdapter.updateData(filteredList);
                     textViewHint.setVisibility(filteredList.isEmpty() ? View.VISIBLE : View.GONE);
                 }
