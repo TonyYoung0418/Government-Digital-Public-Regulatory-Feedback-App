@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapp.R;
 import com.example.myapp.model.RegulationData;
+import com.example.myapp.search.RegulationDataSearcher;
 import com.example.myapp.service.RegulationService;
 import com.example.myapp.util.CategoryMapper;
 import com.example.myapp.view.adapter.RegulationAdapter;
@@ -84,16 +85,13 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // Toggle clear button visibility
                 buttonClear.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
-                currentSearchQuery = s.toString();
+                if (regulationList != null && !regulationList.isEmpty()) {
+                    List<RegulationData> filteredList = RegulationDataSearcher.searchRegulations(regulationList, s.toString());
+                    Log.d("RegulationSearchActivity", s.toString());
+                    regulationAdapter.updateData(filteredList);
 
-                // Apply filters with current search query and selected categories
-                applyFilters();
-
-                // Show list regardless of search input
-                layoutInitialState.setVisibility(View.GONE);
-                recyclerViewRegulations.setVisibility(View.VISIBLE);
+                }
             }
 
             @Override
