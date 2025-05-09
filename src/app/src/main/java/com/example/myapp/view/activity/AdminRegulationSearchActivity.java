@@ -29,6 +29,35 @@ import java.util.List;
 
 /**
  * Activity for admin searching and managing regulations.
+ * Searching Rule:
+ *
+ * Single-Search:
+ * search regulation by id (type in any id)
+ * search regulation by name (type in any word in title)
+ * search regulation by content (type in any word in content)
+ * search regulation by category (type in any category)
+ *
+ * Multi-search:
+ * search regulation by category (health) and id (20008)
+ * search regulation by name (rental) and content (Standardize)
+ * search regulation by content (subsidy) and (category ageing)
+ * search regulation by name (school) and content (for) and id (20014)
+ *
+ * Quoted-search:
+ * search regulation by name "child"
+ * search regulation by content "public transport"
+ * search regulation by category "living arrangement"
+ * search regulation by name "senior housing" and content "developers"
+ *
+ * Free-search:
+ * ageing safety
+ * housing systems
+ * transport on-demand
+ *
+ * Other-search:
+ * show all
+ * hi admin
+ * hello user
  */
 public class AdminRegulationSearchActivity extends AppCompatActivity {
     private Toolbar toolbar;
