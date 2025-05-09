@@ -7,12 +7,20 @@ android {
     namespace = "com.example.myapp"
     compileSdk = 35
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         applicationId = "com.example.myapp"
         minSdk = 35
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+
+        // read them from gradle.properties
+        val geminiApiUrl: String by project
+        buildConfigField("String", "GEMINI_API_URL", "\"$geminiApiUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -31,6 +39,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 }
+
+
 
 //dependencies {
 //    // AndroidX
@@ -70,4 +80,5 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-messaging")
     implementation("com.google.firebase:firebase-installations")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
 }

@@ -22,6 +22,8 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
     // Declare all card components
     private CardView cardProfile, cardFeedback, cardRegulations, cardSearch;
 
+    private Button buttonChatAI;
+
     // Declare status text components
     private TextView textProfileStatus, textFeedbackCount, textRegulationsStatus, textSearchStatus;
 
@@ -62,6 +64,7 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
         textFeedbackCount = findViewById(R.id.text_feedback_count);
         textRegulationsStatus = findViewById(R.id.text_regulations_status);
         textSearchStatus = findViewById(R.id.text_search_status);
+        buttonChatAI = findViewById(R.id.button_chat_ai);
     }
 
     private void setClickListeners() {
@@ -70,6 +73,8 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
         cardFeedback.setOnClickListener(this);
         cardRegulations.setOnClickListener(this);
         cardSearch.setOnClickListener(this);
+        // Set click listener for AI Chat button
+        buttonChatAI.setOnClickListener(this);
     }
 
     private void updateDashboardInfo() {
@@ -91,23 +96,26 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
     @Override
     public void onClick(View v) {
         int id = v.getId();
+        Intent intent;
 
         if (id == R.id.card_profile) {
             // Navigate to profile page
-            Intent intent = new Intent(this, Profile_activity.class);
-            startActivity(intent);
+            intent = new Intent(this, Profile_activity.class);
         } else if (id == R.id.card_feedback) {
             // Navigate to feedback page
-            Intent intent = new Intent(this, MyFeedback_Activity.class);
-            startActivity(intent);
+            intent = new Intent(this, MyFeedback_Activity.class);
         } else if (id == R.id.card_regulations) {
             // Navigate to regulations browsing page
-            Intent intent = new Intent(this, BrowseActivity.class);
-            startActivity(intent);
+            intent = new Intent(this, BrowseActivity.class);
         } else if (id == R.id.card_search) {
             // Navigate to search page
-            Intent intent = new Intent(this, Search_Activity.class);
-            startActivity(intent);
+            intent = new Intent(this, Search_Activity.class);
+        } else if (id == R.id.button_chat_ai) {
+            // Navigate to QA page
+            intent = new Intent(this, QAActivity.class);
+        } else {
+            return;
         }
+        startActivity(intent);
     }
 }
