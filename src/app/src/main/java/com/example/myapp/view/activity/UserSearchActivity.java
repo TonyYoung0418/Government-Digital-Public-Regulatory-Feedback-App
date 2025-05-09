@@ -27,6 +27,15 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Searching Rule:
+ *
+ * search users by name James Smith
+ * search users by name "James Williams"
+ * search users by name James Williams and email user004@example.com
+ * search users by id 10012
+ * search users by email 6442
+ */
 public class UserSearchActivity extends AppCompatActivity implements UserAdapter.OnUserClickListener {
 
     private EditText editTextSearch;
