@@ -13,6 +13,7 @@ public enum TokenType {
     FIELD,
     VALUE,
     QUOTED_VALUE,
-    UNKNOWN
+    UNKNOWN,
+    CONJUNCTION
 }
 
