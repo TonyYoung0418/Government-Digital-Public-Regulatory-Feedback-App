@@ -1,5 +1,6 @@
 package com.example.myapp.parser;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -10,11 +11,11 @@ import java.util.List;
  *                   | "find" <value>+
  *                   | "show all"
  *
- * <field_value_pair> := <field> <value>+
+ * <field_value_pair> := <field> <value>
  *
  * <collection>     := "regulation(s)?" | "account(s)?" | "feedback" | "user(s)?"
  *
- * <field>          := "id" | "name" | "content" | "email" | "category"
+ * <field>          := "id" | "name" | "content" | "email" | "category" | "userid" | "regulationid"
  *
  * <value>          := <word>+ | <quoted_string>
  *
@@ -27,93 +28,95 @@ import java.util.List;
  *
  * <fallback>       := <word>+
  */
+
 public class Parser {
-
     public String parse(List<Token> tokens) {
-        if (tokens.isEmpty()) {
+        if (tokens.isEmpty())
             return "Empty input.";
-        }
 
-        // Greeting
+        // Greeting: "hi user"
         if (tokens.get(0).type == TokenType.GREET &&
                 tokens.size() > 1 && tokens.get(1).type == TokenType.NOUN) {
             return "Greeting detected.";
         }
 
-        // Show all
+        // Show all: "show all"
         if (tokens.get(0).type == TokenType.SHOW &&
                 tokens.size() > 1 && tokens.get(1).value.equals("all")) {
             return "Show all records.";
         }
 
-        // Search command with multi-word values
+        // Search command with multiple field-value pairs
         if (tokens.get(0).type == TokenType.SEARCH && tokens.size() >= 3) {
-            // Must have at least: search <collection> <field> <value>
-            if (tokens.size() >= 4 && tokens.get(1).type == TokenType.COLLECTION) {
-                StringBuilder result = new StringBuilder("Search in ")
-                        .append(tokens.get(1).value);
-
+            if (tokens.get(1).type == TokenType.COLLECTION) {
+                StringBuilder result = new StringBuilder("Search in " + tokens.get(1).value);
                 int i = 2;
                 boolean expectField = true;
+
                 while (i < tokens.size()) {
-                    Token tk = tokens.get(i);
+                    Token token = tokens.get(i);
 
-                    // field-value-pair
-                    if (tk.type == TokenType.FIELD) {
-                        String fieldName = tk.value;
-                        i++;
-
-                        // collect one or more VALUE or QUOTED_VALUE tokens
-                        StringBuilder val = new StringBuilder();
-                        while (i < tokens.size() &&
-                                (tokens.get(i).type == TokenType.VALUE ||
-                                        tokens.get(i).type == TokenType.QUOTED_VALUE)) {
-                            val.append(tokens.get(i).value).append(" ");
-                            i++;
-                        }
-
-                        result.append(" by ")
-                                .append(fieldName)
-                                .append(" = '")
-                                .append(val.toString().trim())
-                                .append("'");
-
+                    if (token.type == TokenType.FIELD && i + 1 < tokens.size() &&
+                            (tokens.get(i + 1).type == TokenType.VALUE || tokens.get(i + 1).type == TokenType.QUOTED_VALUE)) {
+                        result.append(" by ").append(token.value)
+                                .append(" = '").append(tokens.get(i + 1).value).append("'");
+                        i += 2;
                         expectField = false;
-                        continue;
-                    }
-
-                    // conjunction `and`
-                    if (tk.type == TokenType.CONJUNCTION && tk.value.equals("and") && !expectField) {
+                    } else if (token.value.equals("and")) {
+                        if (expectField) {
+                            i++; // skip invalid "and"
+                            continue;
+                        }
                         result.append(" and");
                         expectField = true;
                         i++;
-                        continue;
+                    } else {
+                        i++;
                     }
-
-                    // skip anything else
-                    i++;
                 }
 
                 return result.toString();
             }
         }
 
-        // Find command
+        // Find command: "find <value>+"
         if (tokens.get(0).type == TokenType.FIND && tokens.size() > 1) {
-            StringBuilder v = new StringBuilder();
-            for (int j = 1; j < tokens.size(); j++) {
-                v.append(tokens.get(j).value).append(" ");
+            StringBuilder values = new StringBuilder();
+            for (int i = 1; i < tokens.size(); i++) {
+                values.append(tokens.get(i).value).append(" ");
             }
-            return "Find entries containing '" + v.toString().trim() + "' in all fields";
+            return "Find entries containing '" + values.toString().trim() + "' in all fields";
         }
 
-        // Fallback single token (ID vs text)
-        if (tokens.size() == 1 && tokens.get(0).type == TokenType.VALUE) {
-            String w = tokens.get(0).value;
-            if (w.matches("\\d+")) {
-                return "Search in user by id = '" + w + "'";
-            } else {
-                return "Find entries containing '" + w + "' in all fields";
+        // Fallback #1: single numeric token → ID search
+        if (tokens.size() == 1 &&
+                tokens.get(0).type == TokenType.VALUE &&
+                tokens.get(0).value.matches("\\d+")) {
+            return "Search in user by id = '" + tokens.get(0).value + "'";
+        }
+
+        // Fallback #2: single non-numeric token → text search
+        if (tokens.size() == 1 &&
+                tokens.get(0).type == TokenType.VALUE &&
+                !tokens.get(0).value.matches("\\d+")) {
+            return "Find entries containing '" + tokens.get(0).value + "' in all fields";
+        }
+
+        // Fallback #3: Multiple words that don't match any pattern -> free text search
+        if (tokens.size() > 1) {
+            boolean allValues = true;
+            StringBuilder freeText = new StringBuilder();
+
+            for (Token token : tokens) {
+                if (token.type != TokenType.VALUE && token.type != TokenType.QUOTED_VALUE) {
+                    allValues = false;
+                    break;
+                }
+                freeText.append(token.value).append(" ");
+            }
+
+            if (allValues) {
+                return "Find entries containing '" + freeText.toString().trim() + "' in all fields";
             }
         }
 
