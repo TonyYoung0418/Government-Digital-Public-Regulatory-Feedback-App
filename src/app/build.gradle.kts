@@ -6,25 +6,20 @@ plugins {
 }
 
 android {
-    // Your app’s applicationId namespace
     namespace = "com.example.myapp"
     // Android SDK versions
     compileSdk = 35
 
     defaultConfig {
-        // Basic app identifiers and versioning
         applicationId = "com.example.myapp"
         minSdk = 35
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
-        // Read the Gemini endpoint (including :generateContent and ?key=…) from gradle.properties
         val geminiApiUrl: String by project
-        // Expose it into BuildConfig as a String constant
         buildConfigField("String", "GEMINI_API_URL", "\"$geminiApiUrl\"")
 
-        // Instrumentation test runner
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -77,7 +72,15 @@ dependencies {
     // ───────────────────────────────────────────────────────
     // Testing dependencies
     // ───────────────────────────────────────────────────────
+    // JUnit 4 for unit tests
     testImplementation("junit:junit:4.13.2")
+    // Mockito for mocking dependencies
+    testImplementation("org.mockito:mockito-core:4.8.0")
+    // AndroidX Core Testing for LiveData and other Android components
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
+    // Hamcrest for enhanced assertions (optional)
+    testImplementation("org.hamcrest:hamcrest-library:2.2")
+    // AndroidX test dependencies for instrumentation tests
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 }
