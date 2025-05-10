@@ -212,6 +212,14 @@ Used as a local, ordered cache for Firestore collections (such as regulations, f
 - In-order traversal supports sorted RecyclerView display
 - Provides fast offline access and reduces reliance on Firestore latency
 
+**Why Not Red-Black Tree?**
+    - Slightly less balanced → marginally slower lookups.
+    - Implementation complexity similar, but AVL’s simpler balance condition makes reasoning about height easier.
+
+**Why Not B-Tree?**
+    - B-trees are optimized for block-oriented secondary storage (disk pages). They reduce disk I/O by packing multiple keys per node.
+    - In an in-memory context, B-tree node overhead and pointer management outweigh benefits. Pointer chasing in memory favors binary trees.
+
 ---
 
 ### 2. HashMap (Bi-Directional)
@@ -228,6 +236,10 @@ Used for category ID ↔ category name mapping to support filtering, display, an
 - Centralized mapping avoids duplication
 - Thread-safe after initialization (read-only access)
 
+**Why not alternatives?**
+- **List or ArrayList of pairs:** Requires O(n) search for ID or name lookups.
+- **Enum with switch statements:** Harder to maintain and extend, not data-driven.
+- **TreeMap:** O(log n) lookups, slightly slower for our small fixed set of categories.
 ---
 
 ### 3. CopyOnWriteArrayList
@@ -242,23 +254,13 @@ Stores feedback listeners and ensures thread-safe add/remove operations.
 - Safe iteration during concurrent modifications
 - Suitable for small listener sets with frequent reads
 
----
-
-### 4. Map<String, DaoRepository<>>
-
-**Objective:**  
-Registers local cached repositories for Firestore collections using string keys.
-
-**Code Locations:**
-- `LocalData.java`: `repos` map initialized in `onCreate()` with `"regulations"`, `"feedbacks"`, `"comments"`
-
-**Reasons:**
-- Acts as a central service locator
-- Key names directly match Firestore collection names for simplicity
+**Why not alternatives?**
+- **SynchronizedList (Collections.synchronizedList):** Requires external synchronization during iteration, more error-prone.
+- **ConcurrentLinkedQueue:** Queue semantics not needed; ordering and random removal harder.
 
 ---
 
-### 5. SharedPreferences
+### 4. SharedPreferences
 
 **Objective:**  
 Stores lightweight local data such as login session and per-feedback like status.
@@ -271,9 +273,11 @@ Stores lightweight local data such as login session and per-feedback like status
 - Easy to use, no network required
 - Enables instant UI reflection of user actions
 
+**Why not alternatives?**
+- **File storage (JSON/XML):** Manual parsing, no built-in change notifications.
 ---
 
-### 6. ArrayList / List<T>
+### 5. ArrayList / List<T>
 
 **Objective:**  
 Used for ordered UI display data such as feedback and comment lists.
@@ -282,6 +286,8 @@ Used for ordered UI display data such as feedback and comment lists.
 - Fast access and iteration
 - Integrates smoothly with RecyclerView and Firestore serialization
 
+**Why not alternatives?**
+- **LinkedList:** Higher memory overhead and poor cache locality; random access is O(n).
 ---
 
 <hr>
