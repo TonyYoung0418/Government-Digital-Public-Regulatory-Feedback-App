@@ -6,8 +6,16 @@ public class Tokenizer {
     private static final Set<String> GREETINGS = Set.of("hello", "hi", "hey");
     private static final Set<String> NOUNS = Set.of("there", "user", "admin");
     private static final Set<String> COLLECTIONS = Set.of("regulation", "account", "feedback", "user");
-    private static final Set<String> FIELDS = Set.of("id", "name", "content", "email", "category");
+    // Enhanced field set with feedback-specific fields
+    private static final Set<String> FIELDS = Set.of("id", "name", "content", "email", "category",
+            "userid", "regulationid", "user", "regulation");
     private static final Set<String> CONJUNCTIONS = Set.of("and");
+
+    // Support for compound field names
+    private static final Map<String, String> COMPOUND_FIELDS = Map.of(
+            "user id", "userid",
+            "regulation id", "regulationid"
+    );
 
     public List<Token> tokenize(String input) {
         List<Token> tokens = new ArrayList<>();
@@ -16,7 +24,27 @@ public class Tokenizer {
         boolean insideQuote = false;
         StringBuilder quoted = new StringBuilder();
 
-        for (String raw : input.split("\\s+")) {
+        // Split by whitespace to get raw tokens
+        String[] rawTokens = input.split("\\s+");
+
+        // Process compound fields first
+        List<String> processedTokens = new ArrayList<>();
+
+        for (int i = 0; i < rawTokens.length; i++) {
+            // Check for compound fields
+            if (i < rawTokens.length - 1) {
+                String potentialCompound = rawTokens[i] + " " + rawTokens[i + 1];
+                if (COMPOUND_FIELDS.containsKey(potentialCompound)) {
+                    processedTokens.add(COMPOUND_FIELDS.get(potentialCompound));
+                    i++; // Skip the next token as it's part of the compound
+                    continue;
+                }
+            }
+            processedTokens.add(rawTokens[i]);
+        }
+
+        // Now process the tokens
+        for (String raw : processedTokens) {
             if (insideQuote) {
                 quoted.append(" ").append(raw);
                 if (raw.endsWith("\"")) {

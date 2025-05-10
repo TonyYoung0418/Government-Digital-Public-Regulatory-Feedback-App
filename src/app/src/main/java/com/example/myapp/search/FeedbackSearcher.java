@@ -10,7 +10,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Class for searching feedback data using the Parser framework.
+ * Class for searching feedback data using the enhanced Parser framework.
  */
 public class FeedbackSearcher {
     private static final Tokenizer tokenizer = new Tokenizer();
@@ -77,11 +77,11 @@ public class FeedbackSearcher {
                             matches = contentLower.contains(expected.toLowerCase());
                             break;
                         case "userid":
-                        case "user id":
+                        case "user":
                             matches = userIdStr.equals(expected);
                             break;
                         case "regulationid":
-                        case "regulation id":
+                        case "regulation":
                             matches = regulationIdStr.equals(expected);
                             break;
                     }
@@ -109,11 +109,11 @@ public class FeedbackSearcher {
      */
     private static Map<String, String> extractFieldConditions(String command) {
         Map<String, String> map = new HashMap<>();
-        Pattern pattern = Pattern.compile("by ([a-z\\s]+) = '([^']+)'");
+        Pattern pattern = Pattern.compile("by ([a-z]+) = '([^']+)'");
         Matcher matcher = pattern.matcher(command);
 
         while (matcher.find()) {
-            String field = matcher.group(1).trim().toLowerCase().replace(" ", "");
+            String field = matcher.group(1).trim().toLowerCase();
             String value = matcher.group(2).trim();
             map.put(field, value);
         }
