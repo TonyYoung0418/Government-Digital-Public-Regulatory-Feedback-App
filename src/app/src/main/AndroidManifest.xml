@@ -63,6 +63,7 @@
         <activity
             android:name=".view.activity.AdminDashboardActivity"
             android:exported="false" />
+        <activity android:name=".view.activity.ChartDetailActivity" />
         <activity
             android:name=".view.activity.Profile_activity"
             android:exported="false" />

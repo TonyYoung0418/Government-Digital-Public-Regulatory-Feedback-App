@@ -38,10 +38,12 @@ import java.util.List;
  * search regulation by category (type in any category)
  *
  * Multi-search:
- * search regulation by category (health) and id (20008)
- * search regulation by name (rental) and content (standardize)
- * search regulation by content (subsidy) and (category ageing)
- * search regulation by name (school) and content (for) and id (20014)
+ * search regulation by category health and id 20008
+ * search regulation by name rental and content standardize
+ * search regulation by content sub and category ageing
+ * search regulation by name school and content for and id 20014
+ * search regulation by name school and id 20014 or id 20026
+ * search regulation by name school and category education or category health
  *
  * Quoted-search:
  * search regulation by name "child"
