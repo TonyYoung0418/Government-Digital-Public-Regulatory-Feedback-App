@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -22,7 +23,7 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
     // Declare all card components
     private CardView cardProfile, cardFeedback, cardRegulations, cardSearch;
 
-    private Button buttonChatAI;
+    private ImageButton buttonChatAI;
 
     // Declare status text components
     private TextView textProfileStatus, textFeedbackCount, textRegulationsStatus, textSearchStatus;
