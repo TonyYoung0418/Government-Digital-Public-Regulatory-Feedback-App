@@ -1,72 +1,47 @@
 package com.example.myapp.ai;
 
-import okhttp3.Call;
-import okhttp3.MediaType;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
-import okhttp3.Response;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
+import okhttp3.*;
+import org.json.*;
 import java.io.IOException;
+import java.util.List;
 
-/**
- * GeminiClient
- *
- * Sends a "generateContent" request to the full Gemini endpoint (including API key)
- * and parses the JSON response out of the "candidates[0].content.parts[0].text" field.
- */
 public class GeminiClient implements ILLMClient {
-    /** Content type for JSON payloads. */
-    private static final MediaType JSON =
-            MediaType.get("application/json; charset=utf-8");
-
-    /** Shared HTTP client. */
+    private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
     private final OkHttpClient http = new OkHttpClient();
-
-    /** Full URL including :generateContent and ?key=… */
     private final String apiUrl;
 
-    /**
-     * @param apiUrl full endpoint, e.g.
-     *               https://generativelanguage.googleapis.com/v1beta/models/
-     *               gemini-2.0-flash:generateContent?key=YOUR_API_KEY
-     */
     public GeminiClient(String apiUrl) {
         this.apiUrl = apiUrl;
     }
 
-    /**
-     * Ask the model a question by building the "contents" payload:
-     *
-     * {
-     *   "contents": [
-     *     {
-     *       "parts": [ { "text": "QUESTION HERE" } ]
-     *     }
-     *   ]
-     * }
-     *
-     * and POST it to apiUrl.
-     */
+    /** Build a single prompt string by concatenating all system/user messages. */
+    private String buildPrompt(List<Message> messages) {
+        StringBuilder sb = new StringBuilder();
+        for (Message m : messages) {
+            if ("system".equals(m.role)) {
+                sb.append("[System]\n").append(m.content).append("\n\n");
+            } else {
+                sb.append(m.content).append("\n");
+            }
+        }
+        return sb.toString();
+    }
+
+    /** New overload: takes a list of messages. */
     @Override
-    public void ask(String question, Callback cb) {
-        // 1) Build JSON payload according to generateContent spec
+    public void ask(List<Message> messages, Callback cb) {
+        String prompt = buildPrompt(messages);
+
+        // Now reuse your existing logic, just passing `prompt` instead of `question`
         JSONObject part = new JSONObject();
         try {
-            part.put("text", question);
+            part.put("text", prompt);
             JSONObject container = new JSONObject();
             container.put("parts", new JSONArray().put(part));
             JSONObject root = new JSONObject();
             root.put("contents", new JSONArray().put(container));
 
-            String bodyJson = root.toString();
-            RequestBody body = RequestBody.create(bodyJson, JSON);
-
-            // 2) Build and send request
+            RequestBody body = RequestBody.create(root.toString(), JSON);
             Request req = new Request.Builder()
                     .url(apiUrl)
                     .post(body)
@@ -85,7 +60,6 @@ public class GeminiClient implements ILLMClient {
                         cb.onFailure(new IOException("HTTP " + resp.code() + ": " + text));
                         return;
                     }
-                    // 3) Parse: candidates → content → parts → text
                     try {
                         JSONObject r = new JSONObject(text);
                         JSONArray  cands = r.getJSONArray("candidates");
@@ -101,7 +75,6 @@ public class GeminiClient implements ILLMClient {
             });
 
         } catch (JSONException e) {
-            // Shouldn’t happen for simple tree build
             cb.onFailure(e);
         }
     }
