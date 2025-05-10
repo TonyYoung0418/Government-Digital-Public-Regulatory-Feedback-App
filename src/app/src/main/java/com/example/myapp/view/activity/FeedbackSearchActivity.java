@@ -32,6 +32,17 @@ import java.util.List;
 /**
  * Activity for searching and displaying feedback entries using the Parser framework.
  * Implements auto-search with typing delay.
+ *
+ * Searching Rule:
+ *
+ * search feedback by userid 10017
+ * search feedback by regulationid 20016
+ * search feedback by content public
+ * search feedback by userid 10015 or id 100045
+ * search feedback by userid 10443 and content low
+ * 100298
+ * show all
+ *
  */
 public class FeedbackSearchActivity extends AppCompatActivity {
 

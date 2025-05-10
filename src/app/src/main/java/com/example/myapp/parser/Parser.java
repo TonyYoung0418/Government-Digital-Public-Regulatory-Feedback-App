@@ -1,13 +1,12 @@
 package com.example.myapp.parser;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Grammar:
  * <query>          := <search_command> | <greeting> | <fallback>
  *
- * <search_command> := "search" <collection> <field_value_pair> { "and" <field_value_pair> }*
+ * <search_command> := "search" <collection> <field_value_pair> { ("and" | "or") <field_value_pair> }*
  *                   | "find" <value>+
  *                   | "show all"
  *
@@ -62,12 +61,8 @@ public class Parser {
                                 .append(" = '").append(tokens.get(i + 1).value).append("'");
                         i += 2;
                         expectField = false;
-                    } else if (token.value.equals("and")) {
-                        if (expectField) {
-                            i++; // skip invalid "and"
-                            continue;
-                        }
-                        result.append(" and");
+                    } else if (token.type == TokenType.CONJUNCTION && !expectField) {
+                        result.append(" ").append(token.value);
                         expectField = true;
                         i++;
                     } else {

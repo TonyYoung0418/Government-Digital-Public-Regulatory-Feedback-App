@@ -9,16 +9,10 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Class for searching feedback data using the enhanced Parser framework.
- */
 public class FeedbackSearcher {
     private static final Tokenizer tokenizer = new Tokenizer();
     private static final Parser parser = new Parser();
 
-    /**
-     * Search feedback data based on query string
-     */
     public static List<FeedbackData1> searchFeedback(List<FeedbackData1> feedbackList, String query) {
         if (query == null || query.trim().isEmpty()) {
             return new ArrayList<>(feedbackList);
@@ -31,10 +25,8 @@ public class FeedbackSearcher {
             return new ArrayList<>(feedbackList);
         }
 
-        // Extract all field=value conditions from command using regex
-        Map<String, String> conditions = extractFieldConditions(command);
+        Map<String, List<String>> conditions = extractFieldConditions(command);
 
-        // If no structured command, fallback to free-text search
         if (conditions.isEmpty() && command.contains("find entries containing")) {
             String searchValue = extractFindValue(command);
             if (searchValue != null) {
@@ -42,7 +34,6 @@ public class FeedbackSearcher {
             }
         }
 
-        // Single numeric query might be an ID search
         if (conditions.isEmpty() && query.trim().matches("\\d+")) {
             String idStr = query.trim();
             List<FeedbackData1> result = new ArrayList<>();
@@ -54,36 +45,34 @@ public class FeedbackSearcher {
             return result;
         }
 
-        // If we have field conditions, apply structured filtering
         if (!conditions.isEmpty()) {
             List<FeedbackData1> filtered = new ArrayList<>();
             for (FeedbackData1 feedback : feedbackList) {
-                String idStr = String.valueOf(feedback.getId());
-                String contentLower = feedback.getContent().toLowerCase();
-                String userIdStr = String.valueOf(feedback.getUserID());
-                String regulationIdStr = String.valueOf(feedback.getRegulation());
-
                 boolean matchAll = true;
-                for (Map.Entry<String, String> entry : conditions.entrySet()) {
+                for (Map.Entry<String, List<String>> entry : conditions.entrySet()) {
                     String field = entry.getKey();
-                    String expected = entry.getValue();
+                    List<String> expectedValues = entry.getValue();
 
                     boolean matches = false;
-                    switch (field) {
-                        case "id":
-                            matches = idStr.equals(expected);
-                            break;
-                        case "content":
-                            matches = contentLower.contains(expected.toLowerCase());
-                            break;
-                        case "userid":
-                        case "user":
-                            matches = userIdStr.equals(expected);
-                            break;
-                        case "regulationid":
-                        case "regulation":
-                            matches = regulationIdStr.equals(expected);
-                            break;
+                    for (String expected : expectedValues) {
+                        expected = expected.toLowerCase();
+                        switch (field) {
+                            case "id":
+                                matches |= String.valueOf(feedback.getId()).equals(expected);
+                                break;
+                            case "content":
+                                matches |= feedback.getContent().toLowerCase().contains(expected);
+                                break;
+                            case "userid":
+                            case "user":
+                                matches |= String.valueOf(feedback.getUserID()).equals(expected);
+                                break;
+                            case "regulationid":
+                            case "regulation":
+                                matches |= String.valueOf(feedback.getRegulation()).equals(expected);
+                                break;
+                        }
+                        if (matches) break;
                     }
 
                     if (!matches) {
@@ -100,29 +89,26 @@ public class FeedbackSearcher {
             return filtered;
         }
 
-        // Default fallback - simple text search in all fields
         return freeTextSearch(feedbackList, Arrays.asList(query.toLowerCase().split("\\s+")));
     }
 
-    /**
-     * Extract field conditions from command string
-     */
-    private static Map<String, String> extractFieldConditions(String command) {
-        Map<String, String> map = new HashMap<>();
-        Pattern pattern = Pattern.compile("by ([a-z]+) = '([^']+)'");
-        Matcher matcher = pattern.matcher(command);
+    private static Map<String, List<String>> extractFieldConditions(String cmd) {
+        Map<String, List<String>> map = new HashMap<>();
+        Pattern pattern = Pattern.compile("by ([a-z]+) = '([^']+)'", Pattern.CASE_INSENSITIVE);
+        Matcher matcher = pattern.matcher(cmd);
 
         while (matcher.find()) {
-            String field = matcher.group(1).trim().toLowerCase();
-            String value = matcher.group(2).trim();
-            map.put(field, value);
+            String field = matcher.group(1).toLowerCase();
+            String[] values = matcher.group(2).split("\\s+or\\s+");
+
+            for (String value : values) {
+                map.computeIfAbsent(field, k -> new ArrayList<>()).add(value.trim());
+            }
         }
+
         return map;
     }
 
-    /**
-     * Extract search value from find command
-     */
     private static String extractFindValue(String command) {
         Pattern pattern = Pattern.compile("find entries containing '([^']+)'");
         Matcher matcher = pattern.matcher(command);
@@ -132,9 +118,6 @@ public class FeedbackSearcher {
         return null;
     }
 
-    /**
-     * Free text search across all fields
-     */
     private static List<FeedbackData1> freeTextSearch(List<FeedbackData1> data, List<String> values) {
         List<FeedbackData1> result = new ArrayList<>();
         for (FeedbackData1 feedback : data) {
