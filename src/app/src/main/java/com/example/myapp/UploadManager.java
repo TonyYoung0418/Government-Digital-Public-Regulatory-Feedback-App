@@ -34,7 +34,7 @@ public class UploadManager {
             new CommentDataUploader(context)
                     .uploadFromXml("comments.xml");
             new Feedback1DataUploader(context)
-                    .uploadFromXml("feedback.xml");
+                    .uploadFromXml("feedback2.xml");
             new CategoryDataUploader(context)
                     .uploadFromXml("categories.xml");
 

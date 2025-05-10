@@ -29,8 +29,8 @@
     <UserData>
         <id>10013</id>
         <username>user003</username>
-        <email>user003@example.com</email>
-        <password>password</password>
+        <email>user</email>
+        <password>123</password>
         <phoneNum>4000000003</phoneNum>
         <introduction>As a healthcare worker, I'm interested in the 'Public Health Data Transparency' because require hospitals and health departments to publish anonymized patient outcome data monthly..</introduction>
         <profileIsPrivate>false</profileIsPrivate>

@@ -91,16 +91,8 @@ public class UserService {
                                @NonNull OnFailureListener onFailure) {
         userRepo.findUserById(userId, onSuccess, onFailure);
     }
+    
 
-    /** Local: list all regulations in order */
-    public List<RegulationData> browseRegulations() {
-        return regulationRepo.getAllInOrder();
-    }
-
-    /** Local: get a single regulation */
-    public RegulationData getRegulationById(int id) {
-        return regulationRepo.getById(id);
-    }
 
     /** Local: admin adds/updates/deletes a regulation */
     public void addOrUpdateRegulation(RegulationData reg) {
