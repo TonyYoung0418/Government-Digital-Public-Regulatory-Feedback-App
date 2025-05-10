@@ -54,6 +54,7 @@ dependencies {
     // ───────────────────────────────────────────────────────
     // Runtime library
     implementation("androidx.room:room-runtime:2.5.2")
+    implementation(libs.room.external.antlr)
     // Annotation processor to generate the ChatDatabase_Impl class
     annotationProcessor("androidx.room:room-compiler:2.5.2")
     // (Optional) Kotlin Extensions for Room; remove if fully Java
