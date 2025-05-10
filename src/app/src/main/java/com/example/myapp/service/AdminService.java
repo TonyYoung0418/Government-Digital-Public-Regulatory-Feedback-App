@@ -133,18 +133,6 @@ public class AdminService {
         regulationRepo.update(regulation);
     }
 
-    /**
-     * Deletes a regulation by its ID (local only).
-     * Removes from memory cache and local datastore.
-     */
-    public void deleteRegulation(int regulationId) {
-        RegulationData regulation = regulationRepo.getById(regulationId);
-        if (regulation != null) {
-            regulationRepo.delete(regulation);
-        } else {
-            Log.w("AdminService", "Regulation with ID " + regulationId + " not found for deletion.");
-        }
-    }
 
     /**
      * Search for users whose name contains the query (local only).
@@ -157,25 +145,4 @@ public class AdminService {
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Retrieve a user’s profile details by ID (local only).
-     */
-    public UserData getUserProfile(int userId) {
-        AccountData a = accountRepo.getById(userId);
-        return (a instanceof UserData) ? (UserData) a : null;
-    }
-
-    /**
-     * Add a new comment under admin authority (local only).
-     */
-    public void addComment(CommentData comment) {
-        commentRepo.add(comment);
-    }
-
-    /**
-     * List all feedback entries for moderation (local only).
-     */
-    public List<FeedbackData1> getAllFeedbacks() {
-        return feedbackRepo.getAllInOrder();
-    }
 }
