@@ -1,12 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:orientation="vertical"
+    android:background="#FAFAFA">
 
-    <com.github.mikephil.charting.charts.BarChart
-        android:id="@+id/chart_detail"
+    <!-- App Bar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/chart_detail_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_margin="16dp"/>
-</RelativeLayout>
+        android:layout_height="?attr/actionBarSize"
+        android:background="#FFFFFF"
+        android:elevation="4dp"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="Feedback Details"
+        app:titleTextColor="#212121" />
+
+    <!-- Card filling remaining space -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_margin="16dp"
+        android:layout_weight="1"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
+        app:cardUseCompatPadding="true"
+        android:background="#FFFFFF">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Subtitle / Explanation -->
+            <TextView
+                android:id="@+id/detail_chart_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Detailed feedback counts by regulation"
+                android:textColor="#424242"
+                android:textSize="16sp"
+                android:paddingBottom="8dp" />
+
+            <!-- Horizontal Bar Chart filling card -->
+            <com.github.mikephil.charting.charts.HorizontalBarChart
+                android:id="@+id/chart_detail"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Legend / Prompt at bottom -->
+    <TextView
+        android:id="@+id/detail_legend_prompt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="Click 'O' to zoom out the graph and 'I' to zoom in the graph"
+        android:textColor="#757575"
+        android:textSize="14sp"
+        android:textStyle="italic" />
+
+</LinearLayout>

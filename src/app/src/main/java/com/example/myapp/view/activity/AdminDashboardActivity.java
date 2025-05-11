@@ -3,6 +3,8 @@ package com.example.myapp.view.activity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,7 +24,11 @@ import com.github.mikephil.charting.components.XAxis;
 import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
+import com.github.mikephil.charting.data.Entry;
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
+import com.github.mikephil.charting.highlight.Highlight;
+import com.github.mikephil.charting.listener.OnChartGestureListener;
+import com.github.mikephil.charting.listener.OnChartValueSelectedListener;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -39,10 +45,12 @@ public class AdminDashboardActivity extends AppCompatActivity implements View.On
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_dashboard);
 
-        // Initialize toolbar
+        // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle("Admin Dashboard");
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Admin Dashboard");
+        }
 
         // Initialize views
         cardFeedback = findViewById(R.id.card_feedback);
@@ -56,61 +64,97 @@ public class AdminDashboardActivity extends AppCompatActivity implements View.On
         cardUserSearch.setOnClickListener(this);
 
         // Load and display chart data
-        loadRegulationsByCategoryChart();
+        loadChart();
+        styleChart();
 
-        chart.setOnClickListener(v -> {
-            Intent intent = new Intent(AdminDashboardActivity.this, ChartDetailActivity.class);
-            startActivity(intent);
+        // Gesture: single tap for detail, double tap for zoom out
+        chart.setOnChartGestureListener(new OnChartGestureListener() {
+            @Override public void onChartGestureStart(MotionEvent me, com.github.mikephil.charting.listener.ChartTouchListener.ChartGesture lastPerformedGesture) {}
+            @Override public void onChartGestureEnd(MotionEvent me, com.github.mikephil.charting.listener.ChartTouchListener.ChartGesture lastPerformedGesture) {}
+            @Override public void onChartLongPressed(MotionEvent me) {}
+            @Override public void onChartDoubleTapped(MotionEvent me) {
+                chart.zoomOut();
+            }
+            @Override public void onChartSingleTapped(MotionEvent me) {
+                startActivity(new Intent(AdminDashboardActivity.this, ChartDetailActivity.class));
+            }
+            @Override public void onChartFling(MotionEvent me1, MotionEvent me2, float velocityX, float velocityY) {}
+            @Override public void onChartScale(MotionEvent me, float scaleX, float scaleY) {}
+            @Override public void onChartTranslate(MotionEvent me, float dX, float dY) {}
         });
+
+        // Optional: enable pinch & double-tap zoom
+        chart.setPinchZoom(true);
+        chart.setDoubleTapToZoomEnabled(false); // disable default double-tap zoom, now repurposed
     }
 
-    private void loadRegulationsByCategoryChart() {
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void styleChart() {
+        chart.getLegend().setEnabled(false);
+        chart.getDescription().setEnabled(false);
+        chart.getXAxis().setDrawLabels(false);
+        chart.getXAxis().setDrawGridLines(false);
+        chart.getAxisLeft().setDrawLabels(false);
+        chart.getAxisLeft().setDrawGridLines(false);
+        chart.getAxisRight().setDrawLabels(false);
+        chart.getAxisRight().setDrawGridLines(false);
+
+        BarData data = chart.getData();
+        if (data != null) {
+            data.setDrawValues(false);
+            chart.invalidate();
+        }
+    }
+
+    private void loadChart() {
+        // 1. Fetch all feedback and all regulations
+        FeedbackService feedbackService = new FeedbackService(this);
         RegulationService regulationService = new RegulationService(this);
-        List<RegulationData> regs = regulationService.getAllRegulations();
-        if (regs == null || regs.isEmpty()) return;
 
-        // 1) Count regs per category ID
-        Map<Integer,Integer> countMap = new HashMap<>();
-        for (RegulationData r : regs) {
-            int cat = r.getCategoryID();
-            countMap.put(cat, countMap.getOrDefault(cat,0) + 1);
+        List<FeedbackData1> feedbackList = feedbackService.getAllFeedback();
+        List<RegulationData> regulationList = regulationService.getAllRegulations();
+
+        // 2. Count feedback per regulation ID
+        Map<Integer, Integer> feedbackCountMap = new HashMap<>();
+        for (FeedbackData1 fb : feedbackList) {
+            int regId = fb.getRegulation();
+            feedbackCountMap.put(regId, feedbackCountMap.getOrDefault(regId, 0) + 1);
         }
 
-        // 2) We know you have exactly 6 categories (IDs 1..6)
+        // 3. Build entries and labels
         List<BarEntry> entries = new ArrayList<>();
-        List<String>   labels  = new ArrayList<>();
-        for (int i = 1; i <= 6; i++) {
-            entries.add(new BarEntry(i-1, countMap.getOrDefault(i, 0)));
-            labels.add(CategoryMapper.getCategoryName(i));
+        List<String> labels = new ArrayList<>();
+        for (int i = 0; i < regulationList.size(); i++) {
+            RegulationData reg = regulationList.get(i);
+            int count = feedbackCountMap.getOrDefault(reg.getId(), 0);
+            entries.add(new BarEntry(i, count));
+            labels.add(reg.getRegulationName());
         }
 
-        // 3) Build & display the chart
-        BarDataSet set = new BarDataSet(entries, "Regs per Category");
-        set.setColor(Color.parseColor("#4CAF50"));
-        BarData data = new BarData(set);
-        data.setBarWidth(0.9f);
+        // 4. Style and render the chart
+        BarDataSet dataSet = new BarDataSet(entries, "Feedback per Regulation");
+        dataSet.setColor(Color.parseColor("#4CAF50"));
+        BarData barData = new BarData(dataSet);
 
-        chart.setData(data);
+        chart.setData(barData);
         chart.setFitBars(true);
         chart.getDescription().setEnabled(false);
+        chart.getXAxis().setValueFormatter(
+                new IndexAxisValueFormatter(labels)
+        );
+        chart.getXAxis().setGranularity(1f);
+        chart.getXAxis().setPosition(XAxis.XAxisPosition.BOTTOM);
         chart.getAxisRight().setEnabled(false);
-
-        XAxis x = chart.getXAxis();
-        x.setValueFormatter(new IndexAxisValueFormatter(labels));
-        x.setPosition(XAxis.XAxisPosition.BOTTOM);
-        x.setGranularity(1f);
-        x.setGranularityEnabled(true);
-
         chart.animateY(800);
         chart.invalidate();
-    }
-
-
-
-
-    // Optional: Shorten long regulation names for better readability
-    private String shorten(String name) {
-        return name.length() > 15 ? name.substring(0, 12) + "..." : name;
     }
 
     @Override
