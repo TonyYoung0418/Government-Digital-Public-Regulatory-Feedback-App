@@ -360,21 +360,30 @@ Separates the data (Model), UI (View), and logic (ViewModel/Service) layers.
 
 Production Rules:
 ```
-<query>            ::= <search_command> | <find_command> | <greeting> | <fallback>
-<search_command>   ::= "search" <collection> [<field>] <value>+
-<find_command>     ::= "find" <value>+
-<greeting>         ::= <greet> <noun>
-<fallback>         ::= <value>+
+Grammar:
 
-<collection>       ::= "regulation" | "account" | "feedback" | "user"
-<field>            ::= "id" | "name" | "content" | "email" | "category"
+<query>          := <search_command> | <greeting> | <fallback>
 
-<value>            ::= <word>+ | <quoted_string>
-<quoted_string>    ::= '"' <word>+ '"'
-<word>             ::= [a-zA-Z0-9]+
+<search_command> := "search" <collection> <field_value_pair> { ("and" | "or") <field_value_pair> }*
+                  | "find" <value>+
+                  | "show all"
 
-<greet>            ::= "hello" | "hi" | "hey"
-<noun>             ::= "there" | "user" | "admin"
+<field_value_pair> := <field> <value>
+
+<collection>     := "regulation(s)?" | "account(s)?" | "feedback" | "user(s)?"
+
+<field>          := "id" | "name" | "content" | "email" | "category" | "userid" | "regulationid"
+
+<value>          := <word>+ | <quoted_string>
+
+<quoted_string>  := '"' <word>+ '"'
+<word>           := [a-zA-Z0-9]+
+
+<greeting>       := <greet> <noun>
+<greet>          := "hello" | "hi" | "hey"
+<noun>           := "there" | "user" | "admin"
+
+<fallback>       := <word>+
 ```
 
 ### <u>Tokenizers and Parsers</u>
