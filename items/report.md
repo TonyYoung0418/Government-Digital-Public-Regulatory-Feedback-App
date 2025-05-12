@@ -478,8 +478,8 @@ Feature Category: Greater Data Usage, Handling and Sophistication <br>
 
    <br><br>
 3. [Data-Deletion] Deletion functionality is implemented for both admin and user roles. Admin users can delete regulations directly from the admin interface using AVL tree operations to maintain consistency. Regular users can delete their own feedback items from their profile or feedback list. (medium)
-    * Code: [Class AdminService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/AdminService.java?ref_type=heads),[Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads), and [Class AVLTree](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/util/AVLTree.java?ref_type=heads)
-    * Description of your implementation:Deletion is implemented via service-layer methods that update both local AVL trees and Firestore. In the admin panel, AdminService.deleteRegulation() is used to remove a regulation from both memory and persistent storage. In the user interface, feedback items can be deleted through FeedbackService.deleteFeedback(), which synchronizes deletions to Firestore and removes the entry from the local in-order list. This ensures that user and admin deletions are consistent and efficient across app sessions.
+    * Code: [Class RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads), [Class AdminService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/AdminService.java?ref_type=heads),[Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads), and [Class AVLTree](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/util/AVLTree.java?ref_type=heads)
+    * Description of your implementation:Deletion is implemented via service-layer methods that update both local AVL trees and Firestore. In the admin panel, RegulationService.deleteRegulation() is used to remove a regulation from both memory and persistent storage. In the user interface, feedback items can be deleted through FeedbackService.deleteFeedback(), which synchronizes deletions to Firestore and removes the entry from the local in-order list. This ensures that user and admin deletions are consistent and efficient across app sessions.
      <br><br>
 
 Feature Category: User Interactivity <br>
@@ -491,8 +491,8 @@ Feature Category: User Interactivity <br>
 
 Feature Category: Privacy <br>
 5. [Privacy-Visibility] Users can toggle their profile visibility using a switch on their profile page. If set to private, the user's feedback and comments become invisible to other users but remain accessible to admin users. Attempts to view private profiles redirect to a separate "Private Profile" screen.
-   * Code: 
-   * Description of your implementation: User privacy is toggled via a switch in Profile_activity, calling UserService.setUserPrivacy() to update a boolean field in Firestore. When another user attempts to view a profile, the app checks the isProfileIsPrivate flag via getUserProfile(). If the profile is private, the user is redirected to PrivateProfileActivity which displays a restricted access notice. Admins, however, can bypass this restriction via AdminService.getUserProfile() to ensure full moderation access. This logic maintains a balance between user control and administrative oversight.
+   * Code: [Class PrivateProfileActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/PrivateProfileActivity.java?ref_type=heads), and [Class UserService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/UserService.java?ref_type=heads)
+   * Description of your implementation: User privacy is toggled via a switch in Profile_activity, calling UserService.setUserPrivacy() to update a boolean field in Firestore. When another user attempts to view a profile, the app checks the isProfileIsPrivate flag via getUserProfile(). If the profile is private, the user is redirected to PrivateProfileActivity which displays a restricted access notice. Admins, however, can bypass this restriction via UserService.getUserProfile() to ensure full moderation access. This logic maintains a balance between user control and administrative oversight.
 
      <br><br>
 <hr>
@@ -501,7 +501,17 @@ Feature Category: Privacy <br>
 
 *Instructions:*
 - If implemented, explain how your solution addresses the task (any detail requirements will be released with the surprise feature specifications).
-- State that "Surprise feature is not implemented" otherwise.
+
+1. Modularity and Replaceability <br>
+We implemented modularity and replaceability for the LLM module using the factory pattern. The `ILLMClient` interface abstracts LLM interaction behavior, while `LLMClientFactory` creates instances, currently returning `GeminiClient`. This design conceals implementation details, enabling seamless switching to other LLM services (e.g., `HuggingFaceClient`) by adding new client classes without altering core logic. This approach enhances code flexibility and maintainability, meeting the client’s replaceability needs.
+
+2. Software License Selection <br>
+We selected the MIT License for its simplicity and permissiveness, ideal for integrating third-party LLM services (e.g., Gemini API) and handling public data. MIT permits free use, modification, and distribution with only a copyright notice, aligning with the openness of free Hugging Face models.  
+In our Gov App, public data (e.g., regulations) is processed via LLM outputs, and MIT supports public service use without mandating open-sourcing modifications, fitting government transparency goals. Third-party terms (e.g., API key confidentiality) are respected, as MIT’s flexibility accommodates compliance while allowing distribution. Unlike GPL, MIT avoids forcing open-source dependencies; compared to Apache, it’s simpler, reducing legal complexity. Thus, MIT balances openness, compliance, and project needs effectively.
+
+3. Ethical Considerations <br>
+A key ethical concern with LLM use is generating inaccurate or biased responses, potentially misleading users. Per IEEE Ethics (Principle 1: Public Interest), technologists must ensure systems don’t harm the public. Our Gov App uses the Gemini API, where outputs may reflect training data biases, risking incorrect advice (e.g., regulation misinterpretation). We mitigate this by providing context via system prompts, though full model control is impossible. We recommend adding a UI disclaimer urging users to verify critical information and suggest future human review mechanisms to prioritize public interest.
+
 
 <br> <hr>
 
