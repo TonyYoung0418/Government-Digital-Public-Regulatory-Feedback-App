@@ -58,22 +58,4 @@ public class CommentService {
     public void addComment(CommentData comment) {
         repo.add(comment);
     }
-
-    /**
-     * Updates an existing comment, updating both the in-memory tree and Firestore.
-     *
-     * @param comment the CommentData to update.
-     */
-    public void updateComment(CommentData comment) {
-        repo.update(comment);
-    }
-
-    /**
-     * Deletes a comment, removing it from both the in-memory tree and Firestore.
-     *
-     * @param comment the CommentData to delete.
-     */
-    public void deleteComment(CommentData comment) {
-        repo.delete(comment);
-    }
 }

@@ -30,46 +30,4 @@ public class CategoryService {
         return repo.getAllInOrder();
     }
 
-    /**
-     * Finds a single CategoryData by its ID.
-     *
-     * @param categoryId The ID of the category to look up.
-     * @return The matching CategoryData if found; otherwise, null.
-     */
-    public CategoryData getCategoryById(int categoryId) {
-        // Iterate over the in-order list to locate the item
-        for (CategoryData c : repo.getAllInOrder()) {
-            if (c.getId() == categoryId) {
-                return c;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Adds a new category to both the in-memory AVL tree and Firestore.
-     *
-     * @param category The CategoryData to add.
-     */
-    public void addCategory(CategoryData category) {
-        repo.add(category);
-    }
-
-    /**
-     * Updates an existing category in both the in-memory AVL tree and Firestore.
-     *
-     * @param category The CategoryData to update.
-     */
-    public void updateCategory(CategoryData category) {
-        repo.update(category);
-    }
-
-    /**
-     * Deletes a category from both the in-memory AVL tree and Firestore.
-     *
-     * @param category The CategoryData to delete.
-     */
-    public void deleteCategory(CategoryData category) {
-        repo.delete(category);
-    }
 }

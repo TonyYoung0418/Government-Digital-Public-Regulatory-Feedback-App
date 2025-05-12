@@ -24,7 +24,6 @@ public abstract class ChatDatabase extends RoomDatabase {
                                     ChatDatabase.class,
                                     "chat_database"
                             )
-                            .fallbackToDestructiveMigration() // 简易处理版本升级
                             .build();
                 }
             }
