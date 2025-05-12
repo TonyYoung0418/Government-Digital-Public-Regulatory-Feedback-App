@@ -436,22 +436,22 @@ This design ensures robustness and usability across different search scenarios.
 
 ### Basic Features
 1. [LogIn]. Description of feature: Users can log in based on the user email and password already existing in the firebase database. The login will be verified and automatically redirected to the administrator end and the user end. (easy)
-   * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
+   * Code: [Class LoginActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/LoginActivity.java?ref_type=heads) and [Class AuthService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/AuthService.java?ref_type=heads)
    * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
 
 2. [DataFiles]. Description  ... ... (...)
    * Code to the Data File [users_interaction.json](link-to-file), [search-queries.xml](link-to-file), ...
    * Link to the Firebase repo: It can read local XML and JSON files and batch‐upload their contents to Firebase. On program startup, it then loads the data from Firebase into the local tree.
 
-3. [LoadShowData]. Description  ... ... (...)
-    * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
+3. [LoadShowData]. Description of feature: Loads and syncs data from Firebase (and optional local XML/JSON imports) into an in-memory AVL-tree repository and exposes its sorted contents as LiveData so UI lists update automatically without manual refresh.
+    * Code: [Class LocalData](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/LocalData.java?ref_type=heads) , [Class DaoRepository](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/repository/DaoRepository.java?ref_type=heads), and [Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads)
     * Description of your implementation: Using a generic repository layer backed by an in-memory AVL tree that is initialized from Firebase on startup, supports batch imports from local XML/JSON via repo.add(...) (which also writes to Firestore), and then exposes the tree’s in-order list as a LiveData<List<T>>; Activities simply call observe(...) to automatically receive updates whenever data is added, deleted, or synced, so the RecyclerView stays in sync without any manual refresh calls.
-4. [DataStream]. Description  ... ... (...)
-    * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
+4. [DataStream]. Description of feature: Provides a reactive LiveData stream of feedback items, posting updated lists whenever data is added or removed so any observing UI components refresh instantly.
+     * Code: [Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads)
     * Description of your implementation: A DataStream is implemented by exposing a `LiveData<List<FeedbackData1>>` via `FeedbackService.getFeedbackLiveData()`, and having both `addFeedback()` and `deleteFeedback()` call `feedbackLiveData.postValue(...)`, so that any UI-layer `observe()` callbacks are automatically triggered with the updated list to refresh the view.
 
-5. [Search]. Description  ... ... (...)
-    * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
+5. [Search]. Description of feature: Allows users to input natural-language search commands (e.g. “search regulations id 123 and name ‘Act’”, “find water quality”, “show all”) which are parsed and executed against the app’s data collections.
+    * Code: [Class Tokenizer](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/Tokenizer.java?ref_type=heads), [Class Parser](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/Parser.java?ref_type=heads), [Class Token](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/Token.java?ref_type=heads), [Class TokenType] (https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/TokenType.java?ref_type=heads) ,and [Class AVLTree](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/util/AVLTree.java?ref_type=heads)
     * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
 
 6. [UXUI]. Description  ... ... (...)
@@ -467,24 +467,24 @@ This design ensures robustness and usability across different search scenarios.
 ### Custom Features
 Feature Category: Search-related features <br>
 1. [Search-Filter]. The search interface allows users to filter regulations by typing keywords and selecting from six category chips (e.g., Health, Education, Work). Each chip corresponds to a regulation category, and multiple chips can be selected at once. When filters are applied, the app queries local data and dynamically updates the result list to match the search text and selected categories.(easy)
-   * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
+   * Code: [Class RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads)
    * Description of your implementation: The regulation filtering feature is implemented in RegulationService using a local AVL tree synchronized with Firestore. When a user enters a keyword and selects one or more categories, the app calls RegulationService.searchRegulations(Set<Integer> categoryIds, String searchQuery). This method filters in-memory regulation data by matching both the selected category IDs and text input (applied to regulation name or ID). Filtered results are then displayed using RegulationAdapter, supporting fast, real-time updates without network calls.
    <br><br>
 
 Feature Category: Greater Data Usage, Handling and Sophistication <br>
 2. [Data-Profile]. Each user has a dedicated "My Profile" page displaying their name, ID, email, phone number, and introduction. Users can update selected fields (like phone and bio) through an edit interface. A system-generated profile picture is assigned based on the user ID and cannot be changed. The profile also includes a toggle to set visibility to public or private.(easy)
-    * Code:
+    * Code: [Class UserService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/UserService.java?ref_type=heads) and [Class Profile_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/Profile_activity.java?ref_type=heads)
     * Description of your implementation: User profile data is managed through UserService, which provides getUserProfile(), findUserById(), and updateUser() to interact with Firestore. The Profile_activity loads profile data from Firestore and displays fields such as name, email, phone, and introduction. Editable fields can be changed through a dedicated edit interface and saved using updateUser(). Profile privacy is handled using setUserPrivacy(), which updates the profile_is_private field in Firestore. A system-generated avatar is mapped from user ID and shown in a fixed layout, ensuring it cannot be edited by users.
 
    <br><br>
 3. [Data-Deletion] Deletion functionality is implemented for both admin and user roles. Admin users can delete regulations directly from the admin interface using AVL tree operations to maintain consistency. Regular users can delete their own feedback items from their profile or feedback list. (medium)
-    * Code: 
+    * Code: [Class AdminService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/AdminService.java?ref_type=heads),[Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads), and [Class AVLTree](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/util/AVLTree.java?ref_type=heads)
     * Description of your implementation:Deletion is implemented via service-layer methods that update both local AVL trees and Firestore. In the admin panel, AdminService.deleteRegulation() is used to remove a regulation from both memory and persistent storage. In the user interface, feedback items can be deleted through FeedbackService.deleteFeedback(), which synchronizes deletions to Firestore and removes the entry from the local in-order list. This ensures that user and admin deletions are consistent and efficient across app sessions.
      <br><br>
 
 Feature Category: User Interactivity <br>
 4. [Interact-Micro] Users can like feedback and comments. The liked state and like count are stored in SharedPreferences, enabling real-time UI updates. However, since the data is only stored locally, likes are not preserved across sessions or different devices. (easy)
-   * Code: 
+   * Code: [Class FeedbackAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackAdapter.java?ref_type=heads)
    * Description of your implementation: The like system is implemented entirely client-side for both feedback and comment objects. In FeedbackAdapter, each item’s like state is stored using SharedPreferences with a key prefix system (liked_{id} and count_{id}). When a like button is tapped, the new state and count are saved locally and reflected immediately in the UI. The data is not uploaded to Firestore, so likes are reset on logout or reinstall. This design provides immediate responsiveness but intentionally limits persistence for simplicity.
 
     <br><br>
