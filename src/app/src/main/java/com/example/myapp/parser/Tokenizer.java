@@ -6,29 +6,28 @@ public class Tokenizer {
     private static final Set<String> GREETINGS = Set.of("hello", "hi", "hey");
     private static final Set<String> NOUNS = Set.of("there", "user", "admin");
     private static final Set<String> COLLECTIONS = Set.of("regulation", "account", "feedback", "user");
-    // Enhanced field set with feedback-specific fields
+    // Fields should exclude collection names
     private static final Set<String> FIELDS = Set.of(
             "id", "name", "content", "email", "category",
-            "userid", "regulationid", "user", "regulation"
+            "userid", "regulationid"
     );
     private static final Set<String> CONJUNCTIONS = Set.of("and", "or");
 
-    // Support for compound field names
+    // Only keep regulation id as compound field; remove user id to preserve collection
     private static final Map<String, String> COMPOUND_FIELDS = Map.of(
-            "user id",       "userid",
-            "regulation id", "regulationid"
+            "regulation id", "regusearlationid"
     );
 
     public List<Token> tokenize(String input) {
         List<Token> tokens = new ArrayList<>();
 
-        // normalize & split
+        // normalize & split (support both single and double quotes)
         input = input.trim().toLowerCase();
         boolean insideQuote = false;
         List<String> rawTokens = new ArrayList<>();
         StringBuilder cur = new StringBuilder();
         for (char c : input.toCharArray()) {
-            if (c == '\'') {
+            if (c == '\'' || c == '"') {
                 insideQuote = !insideQuote;
                 cur.append(c);
             } else if (Character.isWhitespace(c) && !insideQuote) {
@@ -42,7 +41,7 @@ public class Tokenizer {
         }
         if (cur.length() > 0) rawTokens.add(cur.toString());
 
-        // merge compound fields (e.g. "user id" → "userid")
+        // merge only regulation id
         List<String> processedTokens = new ArrayList<>();
         for (int i = 0; i < rawTokens.size(); i++) {
             String t = rawTokens.get(i);
@@ -50,7 +49,7 @@ public class Tokenizer {
                 String two = t + " " + rawTokens.get(i + 1);
                 if (COMPOUND_FIELDS.containsKey(two)) {
                     processedTokens.add(COMPOUND_FIELDS.get(two));
-                    i++;
+                    i++; // skip next
                     continue;
                 }
             }
@@ -69,7 +68,6 @@ public class Tokenizer {
                 case "show":
                     tokens.add(new Token(TokenType.SHOW, word));
                     break;
-                // handle both "and" and "or" as conjunctions
                 case "and":
                 case "or":
                     tokens.add(new Token(TokenType.CONJUNCTION, word));
@@ -83,9 +81,14 @@ public class Tokenizer {
                         tokens.add(new Token(TokenType.COLLECTION, singularize(word)));
                     } else if (FIELDS.contains(word)) {
                         tokens.add(new Token(TokenType.FIELD, word));
-                    } else if (word.matches("[a-zA-Z0-9]+") ||
-                            word.matches("'[^']*'")) {
-                        tokens.add(new Token(TokenType.VALUE, word.replace("'", "")));
+                    } else if (word.matches("\"[^\"]*\"")) {
+                        // double-quoted
+                        tokens.add(new Token(TokenType.QUOTED_VALUE, word.substring(1, word.length() - 1)));
+                    } else if (word.matches("'[^']*'")) {
+                        // single-quoted
+                        tokens.add(new Token(TokenType.QUOTED_VALUE, word.substring(1, word.length() - 1)));
+                    } else if (word.matches("[a-zA-Z0-9]+")) {
+                        tokens.add(new Token(TokenType.VALUE, word));
                     } else {
                         tokens.add(new Token(TokenType.UNKNOWN, word));
                     }

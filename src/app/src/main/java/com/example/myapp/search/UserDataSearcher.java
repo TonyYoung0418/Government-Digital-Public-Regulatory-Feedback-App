@@ -9,17 +9,38 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * Provides search capabilities over a list of UserData objects, supporting
+ * free-text searches, structured queries with field-based filters, "show all",
+ * and both AND/OR logic across fields.
+ */
 public class UserDataSearcher {
 
     private static final Tokenizer tokenizer = new Tokenizer();
-    private static final Parser    parser     = new Parser();
+    private static final Parser parser = new Parser();
 
+    /**
+     * Searches the provided list of users based on the given query string.
+     * <p>
+     * Behavior:
+     * <ol>
+     *   <li>If the query is not a structured command (doesn't start with "search" or "find"),
+     *       performs a free-text search across all fields, supporting OR/AND operators.
+     *   <li>If the command starts with "show all", returns all users.
+     *   <li>If structured filters are present, applies field-based matching using
+     *       AND by default or OR across fields if "or" is detected.</li>
+     *   <li>Otherwise, falls back to free-text search within the parsed command.</li>
+     * </ol>
+     *
+     * @param userList the full list of UserData to search
+     * @param query the user-supplied query string
+     * @return a list of matching UserData instances
+     */
     public static List<UserData> searchUsers(List<UserData> userList, String query) {
-        String raw = query.trim().toLowerCase();
+        String raw = query == null ? "" : query.trim().toLowerCase();
 
-        // 1) Free-text before grammar: support both OR and AND free-text
+        // 1) Free-text before grammar for non-structured inputs
         if (!raw.startsWith("search ") && !raw.startsWith("find ") && !raw.equals("show all")) {
-            // split terms, filtering out conjunction words
             String[] tokens = raw.split("\\s+");
             List<String> terms = new ArrayList<>();
             boolean isOrSearch = false;
@@ -32,9 +53,8 @@ public class UserDataSearcher {
             }
 
             Set<UserData> resultSet = new LinkedHashSet<>();
-
             if (isOrSearch) {
-                // OR-style free-text: any term match
+                // OR free-text: union of any term match
                 for (String term : terms) {
                     for (UserData user : userList) {
                         if (matchesAnyField(user, term)) {
@@ -43,7 +63,7 @@ public class UserDataSearcher {
                     }
                 }
             } else {
-                // AND-style free-text: all terms must match
+                // AND free-text: require all terms match
                 for (UserData user : userList) {
                     boolean allMatch = true;
                     for (String term : terms) {
@@ -57,77 +77,69 @@ public class UserDataSearcher {
                     }
                 }
             }
-
             return new ArrayList<>(resultSet);
         }
 
-        // 2) Grammar + structured filters
-        List<Token> tokens  = tokenizer.tokenize(raw);
-        String      command = parser.parse(tokens).toLowerCase();
+        // 2) Grammar-based structured queries
+        List<Token> tokens = tokenizer.tokenize(raw);
+        String command = parser.parse(tokens).toLowerCase();
 
-        // Show all
+        // 2a) "show all" returns everything
         if (command.startsWith("show all")) {
             return new ArrayList<>(userList);
         }
 
-        // Extract any field=value conditions
+        // 2b) Extract structured field conditions
         Map<String, List<String>> conditions = extractFieldConditions(command);
-
-        // If parser failed to capture some fields (e.g. email with dots), extract from raw
-        if (!raw.isEmpty()) {
-            if (raw.contains("email ") && !conditions.containsKey("email")) {
-                Matcher m = Pattern.compile("email\\s+([^\\s]+)").matcher(raw);
-                if (m.find()) {
-                    conditions.put("email", Collections.singletonList(m.group(1)));
-                }
-            }
-            if (raw.contains("name ") && !conditions.containsKey("name") && raw.contains(" by name ")) {
-                Matcher m = Pattern.compile("by name\\s+([^\\s]+(?:\\s+[^\\s]+)*)").matcher(raw);
-                if (m.find()) {
-                    conditions.put("name", Collections.singletonList(m.group(1)));
-                }
-            }
-        }
-
-        List<UserData> results = new ArrayList<>();
+        boolean hasOrAcrossFields = command.contains(" or ");
 
         if (!conditions.isEmpty()) {
-            for (UserData user : userList) {
-                boolean allFieldsMatch = true;
-
+            // OR across fields: union of each single-field filter
+            if (hasOrAcrossFields) {
+                Set<UserData> union = new LinkedHashSet<>();
                 for (Map.Entry<String, List<String>> entry : conditions.entrySet()) {
                     String field = entry.getKey();
-                    List<String> options = entry.getValue(); // already split
-
+                    for (String val : entry.getValue()) {
+                        String expected = val.toLowerCase();
+                        for (UserData user : userList) {
+                            if (matchesField(user, field, expected)) {
+                                union.add(user);
+                            }
+                        }
+                    }
+                }
+                return new ArrayList<>(union);
+            }
+            // AND across fields: require all field conditions
+            List<UserData> results = new ArrayList<>();
+            for (UserData user : userList) {
+                boolean allMatch = true;
+                for (Map.Entry<String, List<String>> entry : conditions.entrySet()) {
                     boolean fieldMatch = false;
-                    for (String opt : options) {
-                        if (matchesField(user, field, opt)) {
+                    for (String val : entry.getValue()) {
+                        if (matchesField(user, entry.getKey(), val.toLowerCase())) {
                             fieldMatch = true;
                             break;
                         }
                     }
-
                     if (!fieldMatch) {
-                        allFieldsMatch = false;
+                        allMatch = false;
                         break;
                     }
                 }
-
-                if (allFieldsMatch) {
+                if (allMatch) {
                     results.add(user);
                 }
             }
             return results;
         }
 
-
-        // 3) Grammar fallback: split on quoted values or whitespace
+        // 3) Grammar fallback to free-text in parsed command
         List<String> words = extractFreeTextValues(command);
         boolean orFallback = words.contains("or");
         Set<UserData> fallbackSet = new LinkedHashSet<>();
 
         if (orFallback) {
-            // OR-style grammar fallback
             for (String w : words) {
                 if (w.equals("or")) continue;
                 for (UserData user : userList) {
@@ -137,7 +149,6 @@ public class UserDataSearcher {
                 }
             }
         } else {
-            // AND-style grammar fallback
             for (UserData user : userList) {
                 boolean allMatch = true;
                 for (String w : words) {
@@ -151,12 +162,16 @@ public class UserDataSearcher {
                 }
             }
         }
-
         return new ArrayList<>(fallbackSet);
     }
 
     /**
-     * Helper to check if any user-field contains the term (case-insensitive)
+     * Checks if any searchable field of a UserData matches the given term.
+     * Fields checked: id, name, email.
+     *
+     * @param user the UserData instance
+     * @param term the search term (raw, may contain partial text)
+     * @return true if at least one field contains the term
      */
     private static boolean matchesAnyField(UserData user, String term) {
         term = normalize(term);
@@ -166,51 +181,71 @@ public class UserDataSearcher {
     }
 
     /**
-     * Check a specific field (id, name, email)
+     * Checks if a specific field of a UserData matches the expected value.
+     * Supported fields: id, name, email.
+     *
+     * @param user the UserData instance
+     * @param field the field name to check
+     * @param value the lowercase expected string
+     * @return true if the field matches exactly (id) or contains the text (name/email)
      */
     private static boolean matchesField(UserData user, String field, String value) {
-        value = normalize(value);
         switch (field) {
-            case "id":    return String.valueOf(user.getId()).equals(value);
-            case "name":  return normalize(user.getName()).contains(value);
-            case "email": return normalize(user.getEmail()).contains(value);
-            default:       return false;
+            case "id":
+                return String.valueOf(user.getId()).equals(value);
+            case "name":
+                return normalize(user.getName()).contains(value);
+            case "email":
+                return normalize(user.getEmail()).contains(value);
+            default:
+                return false;
         }
     }
 
+    /**
+     * Normalizes a string for case-insensitive comparison: trims whitespace,
+     * collapses internal whitespace to single spaces, and lowercases.
+     *
+     * @param s the input string
+     * @return the normalized string
+     */
     private static String normalize(String s) {
         return s == null ? "" : s.toLowerCase().trim().replaceAll("\\s+", " ");
     }
 
     /**
-     * Extract all by-field = 'value' conditions from the parser-generated command
+     * Extracts structured filter conditions of the form: by <field> = '<value>'.
+     * Supports multiple values separated by " or " inside the quotes.
+     *
+     * @param cmd the parsed command string
+     * @return a map from field names to lists of expected values
      */
     private static Map<String, List<String>> extractFieldConditions(String cmd) {
         Map<String, List<String>> map = new HashMap<>();
         Pattern pattern = Pattern.compile("by ([a-z]+) = '([^']+)'", Pattern.CASE_INSENSITIVE);
         Matcher matcher = pattern.matcher(cmd);
-
         while (matcher.find()) {
             String field = matcher.group(1).toLowerCase();
-            String[] values = matcher.group(2).split("\\s+or\\s+");
-
-            for (String value : values) {
-                map.computeIfAbsent(field, k -> new ArrayList<>()).add(value.trim());
+            String[] vals = matcher.group(2).split("\\s+or\\s+");
+            for (String v : vals) {
+                map.computeIfAbsent(field, k -> new ArrayList<>()).add(v.trim());
             }
         }
-
         return map;
     }
 
     /**
-     * If the parser wrapped a quoted group, grab inside; else split on whitespace
+     * Parses free-text values from the command, extracting the quoted segment if present,
+     * otherwise splitting on whitespace.
+     *
+     * @param cmd the parsed command string
+     * @return a list of terms for free-text matching
      */
     private static List<String> extractFreeTextValues(String cmd) {
         int first = cmd.indexOf("'");
-        int last  = cmd.lastIndexOf("'");
+        int last = cmd.lastIndexOf("'");
         if (first >= 0 && last > first) {
-            String inside = cmd.substring(first+1, last).trim();
-            return Arrays.asList(inside.split("\\s+"));
+            return Arrays.asList(cmd.substring(first+1, last).trim().split("\\s+"));
         }
         return Arrays.asList(cmd.split("\\s+"));
     }
