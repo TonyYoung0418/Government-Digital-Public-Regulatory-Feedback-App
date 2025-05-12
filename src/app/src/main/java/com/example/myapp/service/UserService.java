@@ -27,17 +27,15 @@ public class UserService {
     private static UserService instance;
 
     private final UserRepository    userRepo;
-    private final DaoRepository<RegulationData> regulationRepo;
-    private final DaoRepository<FeedbackData1>  feedbackRepo;
-    private final DaoRepository<CommentData>    commentRepo;
 
     private UserService(Context ctx) {
         // Firestore-backed repo:
-        this.userRepo       = RepositoryFactory.getUserRepository();
-        // Local repos:
-        this.regulationRepo = RepositoryFactory.getDaoRepository("regulations", RegulationData.class);
-        this.feedbackRepo   = RepositoryFactory.getDaoRepository("feedbacks",    FeedbackData1.class);
-        this.commentRepo    = RepositoryFactory.getDaoRepository("comments",     CommentData.class);
+        this.userRepo = RepositoryFactory.getUserRepository();
+    }
+
+    // constructor for test
+    public UserService(UserRepository userRepo) {
+        this.userRepo = userRepo;
     }
 
     public static synchronized UserService getInstance(Context ctx) {
@@ -91,21 +89,7 @@ public class UserService {
                                @NonNull OnFailureListener onFailure) {
         userRepo.findUserById(userId, onSuccess, onFailure);
     }
-    
 
-
-    /** Local: admin adds/updates/deletes a regulation */
-    public void addOrUpdateRegulation(RegulationData reg) {
-        regulationRepo.add(reg);
-    }
-
-    /** Local: get feedback by user */
-    public List<FeedbackData1> getFeedbacksByUser(int userId) {
-        return feedbackRepo.getAllInOrder()
-                .stream()
-                .filter(f -> f.getUserID() == userId)
-                .collect(Collectors.toList());
-    }
 
     /**
      * Retrieve all users from Firestore.

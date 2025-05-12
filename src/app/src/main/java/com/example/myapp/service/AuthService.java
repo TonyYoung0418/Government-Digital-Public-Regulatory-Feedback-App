@@ -22,6 +22,10 @@ public class AuthService {
                 .collection("accounts");
     }
 
+    public AuthService(CollectionReference usersCollection) {
+        this.usersCollection = usersCollection;
+    }
+
     /**
      * Returns the singleton AuthService instance.
      */
