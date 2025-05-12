@@ -28,83 +28,83 @@ and temporary data production.
 - [Summary of the progress reports, discussions, decisions, and matters to be confirmed from the meeting.]
 
 ### Report - Summary of progresses
-- The team made the final confirmation on development idea (Digital Public Feedback Portal).
+- The team made the final confirmation on development idea (Digital Public Feedback Portal).(Feiran Wu)
 
 - The team discussed necessary functions for a Government Digital Public Feedback Portal and detailed project framework
 on building these functions as well as the design pattern implementations, DataStructure using AVL tree and how exactly 
-data can be acquired and read using Parsing.
+data can be acquired and read using Parsing.(Yijia Wang)
 
 - The team confirmed project design principles, current stage target effect (7-basic functions), later stage conception   
-and planned the target users with two operation visions (Government Admin and Advisors).
+and planned the target users with two operation visions (Government Admin and Advisors).(Chengxu Yang)
 
 - The structure of front-end part and the back-end part in Android studio was discussed, improved and implemented 
-by the team with several necessary classes and xml files for data construction.
+by the team with several necessary classes and xml files for data construction.(Zhihao Li)
 
-- Based on current project structure, the team confirmed the final task division on building 7 basic functions.
+- Based on current project structure, the team confirmed the final task division on building 7 basic functions.(Yixiao Zhao)
 
 - The team started programming officially with discussion, implementing 7 basic functions with data xml collaboratively 
-and individually. 
+and individually.(All)
 
 - Future functional maturation including building more rational data set, fixing unexpected bugs, improving the design 
-structure and collecting individual work after discussion.
+structure and collecting individual work after discussion.(All)
 
 ### Discussions
-- Final confirmation on development idea.
+- Final confirmation on development idea.(Feiran Wu)
 
-- Basic, essential features and functions a Digital Public Feedback Portal should be containing.
+- Basic, essential features and functions a Digital Public Feedback Portal should be containing.(Zhihao Li)
 
-- Operation modes for a Digital Public Feedback Portal and how should users access the app fluently.
+- Operation modes for a Digital Public Feedback Portal and how should users access the app fluently.(Chengxu Yang)
 
-- How to effectively design the project framework based on two operation modes individually.
+- How to effectively design the project framework based on two operation modes individually.(Feiran Wu)
 
-- How data can be stored, accessed and what kind of data should be stored for different operation users.
+- How data can be stored, accessed and what kind of data should be stored for different operation users.(Yixiao Zhao)
 
-- Detailed design of the back-end interfaces and data xml structure as well as data structure.
+- Detailed design of the back-end interfaces and data xml structure as well as data structure.(Zhihao Li)
 
-- The UI/UX design requirements and feedback mechanisms for the end user with 7 basic functions.
+- The UI/UX design requirements and feedback mechanisms for the end user with 7 basic functions.(Zhihao Li)
 
-- Design patterns implementation into back-end interfaces and classes.
+- Design patterns implementation into back-end interfaces and classes.(Yijia Wang)
 
-- Standardised parsing procedures implementation for data reading process.
+- Standardised parsing procedures implementation for data reading process.(Yixiao Zhao)
 
-- Detailed back-end to front-end code connecting implementation.
+- Detailed back-end to front-end code connecting implementation.(Chengxu Yang)
 
-- Operational procedures and consistency during application of the app.
+- Operational procedures and consistency during application of the app. (Yijia Wang)
 
-- Target effect the team wish to present for check-point 1.
+- Target effect the team wish to present for check-point 1.(Chengxu Yang)
 
-- How to integrate modules further for features to ensure overall code consistency and extensibility.
+- How to integrate modules further for features to ensure overall code consistency and extensibility.(Feiran Wu)
 
 ### Summary of decisions
 - The app will be designed as a Digital Public Feedback Portal with 2 operation mode (Government Admin and Advisors)
 that would allow an Admin to read and collect feedback sent by advisors. The Admin can also publish any draft policies
 and or unnecessary regulations which will then be visualised to advisors in the portal. As an advisor, they can write
-feedback to any policies, regulations that hinder innovation anonymously or with logged in.
+feedback to any policies, regulations that hinder innovation anonymously or with logged in.(Feiran Wu)
 
 - For the project framework, a Data package, a Search package, a Model package, a Util package and a View package 
 will be created for Data accessing, Standardised parsing procedure, Data items collection, Data-structure (AVL-Tree) 
-and front-end adaptor (Connecting front and end) purposes respectively.
+and front-end adaptor (Connecting front and end) purposes respectively.(Yijia Wang)
 
 - The back-end will use the MVC architecture and apply the Singleton, Factory, and Observer design patterns to
-implement the seven basic functions.
+implement the seven basic functions.(Zhihao Li)
 
 - The data stored for an advisor in the system will contain an id, a name and category. For their feedback, it would be
 stored with an advisor_id, a regulation_id and a feedback. ID is the key item when accessing them. Data is stored as an
 XML file in local for now and all the data will be accessed using standardised parsing and searched by AVL-tree data 
-structure in the back-end logic.
+structure in the back-end logic.(Yixiao Zhao)
 
 - At stage 1 (Check-point 1), the target effect would be: User uses their username and password to login. For now, it 
 will be tested using COMP6442 and COMP2100 with password 1234 to login and access data. User access feedback by search
 ID or name for the result. Simple but unified UI/UX design is required. ps. This 'user' here in this stage is acting 
-as Government Admin. Operation mode for Advisors will be designed in coming weeks.
+as Government Admin. Operation mode for Advisors will be designed in coming weeks.(Chengxu Yang)
 
 ### Matters to be confirmed
 - Degree of appropriateness of Data needs to be confirmed. Is the data appropriate for advisors? Is it ok to ask them 
-login with their real name, etc.
+login with their real name, etc.(Yixiao Zhao, finished on 2025-04-25)
 
-- Data access feasibility needs to be confirmed as well.
+- Data access feasibility needs to be confirmed as well.(Feiran Wu, finished on 2025-04-25)
 
-- Later design timeline and plan for subsequent integration testing needs to be confirmed.
+- Later design timeline and plan for subsequent integration testing needs to be confirmed.(Chengxu Yang, finished on 2025-04-25)
 
 ## Action Items
 | Task                                                                                             | Assigned To  |   Due Date   |
@@ -118,8 +118,8 @@ login with their real name, etc.
 
 ## Scribe Rotation
 The following dictates who will scribe in this and the next meeting.
-| Chengxu Yang|
-| Yijia Wang|
+| Chengxu Yang |
+| Yijia Wang |
 | :---: |
 | Yixiao Zhao |
 | Zhihao Li |

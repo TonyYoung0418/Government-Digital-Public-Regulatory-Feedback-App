@@ -31,46 +31,52 @@ Stand up Procedure:
 - [Summary of the progress reports, discussions, decisions, and matters to be confirmed from the meeting.]
 
 ### Report - Summary of progresses
-- Data-Deletion:Users can delete their own feedback in the MyFeedback page, and admins can delete regulations from the admin interface.
+- Data-Deletion:Users can delete their own feedback in the MyFeedback page, and admins can delete regulations from the admin interface.(Feiran Wu)
 
 - Data-Profile:Each user has a dedicated profile page to update personal details (name, email, phone, bio), change their password, and 
-upload a photo. They can also adjust privacy settings to control who sees each piece of information, giving them clear, centralized control over their account data.
+upload a photo. They can also adjust privacy settings to control who sees each piece of information, giving them clear, centralized control over their account data.(Yijia Wang)
 
 - Interact-Micro:Users can “like” feedback items, and their liked state is stored in memory so that it remains visible 
-and consistent throughout the app session.
+and consistent throughout the app session.(Zhihao Li)
 
 - Privacy-Visibility:Users can click on the username shown on a feedback item to visit another user’s profile page. If a user has
-set their profile to private, other users will be unable to view it.
+set their profile to private, other users will be unable to view it.(Zhihao Li)
 
-- Search-Filter: On the regulation search page, users can filter results by clicking on different categories and select multiple categories.
+- Search-Filter: On the regulation search page, users can filter results by clicking on different categories and select multiple categories.(Chengxu Yang)
 
 - Testing & Demonstration: Set up end‑to‑end demo using mock back‑end data and collected initial feedback from two 
-internal testers confirming usability of privacy toggles and profile editor.
+internal testers confirming usability of privacy toggles and profile editor.(Yixiao Zhao)
 
 ### Discussions
-- The grammar of the search parser
+- The grammar of the search parser.(Yijia Wang)
 
-- The method for storing “likes” (heart clicks)
+- The method for storing “likes” (heart clicks).(Zhihao Li)
 
-- How to use the filter
+- How to use the filter.(Chengxu Yang)
 
-- Where deletion is applied.
+- Where deletion is applied.(Yixiao Zhao)
 
-- Deleting redundant files
+- Deleting redundant files.(Feiran Wu)
 
 ### Summary of decisions
-- Developed a parser that recognizes fields such as ID and name.
+- Developed a parser that recognizes fields such as ID and name.(Yijia Wang)
 
-- Implemented storage of “likes” using bidirectional pointers.
+- Implemented storage of “likes” using bidirectional pointers.(Zhihao Li)
 
-- Added category-based filtering for regulations; enabled deletion functionality for both feedback and regulations.
+- Added category-based filtering for regulations; enabled deletion functionality for both feedback and regulations.(Yixiao Zhao)
 
-- Removed previously redundant files.
+- Removed previously redundant files.(Feiran Wu)
 
 ### Matters to be confirmed
-- The parser is being used correctly.
+- The parser is being used correctly.(Yixiao Zhao, finished in 2025-05-10)
 
-- Validate UI with user testing group.
+- Validate UI with user testing group.(Feiran Wu, finished in 2025-05-10)
+
+- Official LLM API endpoint and authentication mechanism.(Chengxu Yang, finished in 2025-05-09)
+
+- Chat window UI design and message display format.(Yijia Wang, finished in 2025-05-12)
+
+- Offline/timeout fallback and retry strategy for LLM calls.(Zhihao Li, finished in 2025-05-11)
 
 
 
@@ -87,9 +93,9 @@ internal testers confirming usability of privacy toggles and profile editor.
 
 ## Scribe Rotation
 The following dictates who will scribe in this and the next meeting.
-| Chengxu Yang|
-| Yijia Wang|
+| Chengxu Yang |
+| Yijia Wang |
 | Yixiao Zhao |
-| :---: |
 | Zhihao Li |
 | Feiran Wu |
+| :---: |

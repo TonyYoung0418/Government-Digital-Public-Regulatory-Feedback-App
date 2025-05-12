@@ -24,23 +24,23 @@ Stand up Procedure:
 - 
 ### Report - Summary of progresses
 - The team discussed the design and key implementation points for the back-end code (using MVC architecture, covering seven basic features).
-- The front-end part for Android was discussed
+- The front-end part for Android was discussed.
 
 ### Discussions
-- How to effectively modularize the project and clearly assign tasks.
+- How to effectively modularize the project and clearly assign tasks.(Yijia Wang)
 
-- Detailed design of the back-end interfaces and agreed JSON data format.
+- Detailed design of the back-end interfaces and agreed JSON data format.(Zhaohao Li)
 
-- The UI/UX design requirements and feedback mechanisms for the end user.
+- The UI/UX design requirements and feedback mechanisms for the end user.(Yixiao Zhao)
 
-- How to integrate the various modules later to ensure overall code consistency and extensibility.
+- How to integrate the various modules later to ensure overall code consistency and extensibility.（Feiran Wu）
 
 
 ### Summary of decisions
 - The back-end will use the MVC architecture and apply the Singleton, Factory, and Observer design patterns to implement the seven basic features.
 
 ### Matters to be confirmed
-- Decide on the timeline and plan for subsequent integration testing.
+- Decide on the timeline and plan for subsequent integration testing.(Chengxu Yang, finished in 2025-04-20)
 
 
 
@@ -57,7 +57,7 @@ Stand up Procedure:
 
 ## Scribe Rotation
 The following dictates who will scribe in this and the next meeting.
-| Chengxu Yang|
+| Chengxu Yang |
 | :---: |
 | Yijia Wang |
 | Yixiao Zhao |

@@ -34,52 +34,51 @@ next steps.
 ### Report - Summary of progresses
 - Privacy-Visibility: Implemented front‑end toggle control and underlying permission flag in the user model and added 
 unit and integration tests to verify data access flows in both public and private modes and completed API endpoint 
-/settings/privacy to persist user preference. 
+/settings/privacy to persist user preference.(Feiran Wu)
 
 - Process-Permission: Designed and documented separate message queues and REST endpoints for government and advisor 
 roles and implemented role-check middleware to enforce access rules and created sample messages to demonstrate 
-end‑to‑end flow and conducted initial manual testing.
+end‑to‑end flow and conducted initial manual testing.(Feiran Wu)
 
-- Data-Formats: Integrated Simple JON and XML framework.
+- Data-Formats: Integrated Simple JSON and XML framework.(Zhihao Li)
 
-- Data-Profile: Defined role‑based profile schema.
+- Data-Profile: Defined role‑based profile schema.(Zhihao Li)
 
-- Search-Filter: Drafted filter criteria (date range, category, keyword) in a design doc.
+- Search-Filter: Drafted filter criteria (date range, category, keyword) in a design doc.(Chengxu Yang)
 
 - Canva Flowchart: Finalized a comprehensive flowchart in Canva showing feature integration points, user journeys, 
-and data flows and exported assets for inclusion in project documentation.
+and data flows and exported assets for inclusion in project documentation.(Yixiao Zhao)
 
 - User Dashboard: Completed scaffolding and styling for the dashboard container and integrated subcomponents for 
-Profile, Feedback, Search, and Browse and wired up component communication via RxJS observables and verified dynamic 
-data updates in the UI.
+Profile, Feedback, Search, and Browse and wired up component communication.(Yijia Wang)
 
 - Testing & Demonstration: Set up end‑to‑end demo using mock back‑end data and collected initial feedback from two 
-internal testers confirming usability of privacy toggles and profile editor.
+internal testers confirming usability of privacy toggles and profile editor.(Yijia Wang)
 
 ### Discussions
-- Clarified how each custom feature will interact with others.
+- Clarified how each custom feature will interact with others.(Yijia Wang)
 
-- Determined the minimum viable product requirements for frontend elements.
+- Determined the minimum viable product requirements for frontend elements.(Chengxu Yang)
 
-- Reconfirmed which roles (user vs. government) can access/edit specific data.
+- Reconfirmed which roles (user vs. government) can access/edit specific data.(Zhihao Li)
 
-- Discussed feedback mechanisms and potential implementation of filters.
+- Discussed feedback mechanisms and potential implementation of filters.(Yixiao Zhao)
 
 ### Summary of decisions
-- Proceed with mockup designs as created in Canva.
+- Proceed with mockup designs as created in Canva.(Yixiao Zhao)
 
-- Finalize frontend structure for user-dashboard and subcomponents by next meeting.
+- Finalize frontend structure for user-dashboard and subcomponents by next meeting.(Chengxu Yang)
 
-- Continue testing integration with mock data for JSON/XML reading.
+- Continue testing integration with mock data for JSON/XML reading.(Yijia Wang)
 
-- Focus next sprint on backend logic to support privacy and permission rules.
+- Focus next sprint on backend logic to support privacy and permission rules.(Feiran Wu)
 
 ### Matters to be confirmed
-- Confirm model definitions and required API endpoints.
+- Confirm model definitions and required API endpoints.(Zhihao Li, finished on 2025-05-02)
 
-- Validate UI with user testing group.
+- Validate UI with user testing group.(Feiran Wu, finished on 2025-05-02)
 
-- Confirm timeline for search-filter feature.
+- Confirm timeline for search-filter feature.(Chengxu Yang, finished on 2025-05-02)
 
 
 ## Action Items
@@ -95,8 +94,8 @@ internal testers confirming usability of privacy toggles and profile editor.
 
 ## Scribe Rotation
 The following dictates who will scribe in this and the next meeting.
-| Chengxu Yang|
-| Yijia Wang|
+| Chengxu Yang |
+| Yijia Wang |
 | Yixiao Zhao |
 | :---: |
 | Zhihao Li |
