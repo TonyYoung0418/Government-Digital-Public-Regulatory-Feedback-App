@@ -1,5 +1,7 @@
 package com.example.myapp.service;
 
+import static android.content.ContentValues.TAG;
+
 import android.content.Context;
 import android.util.Log;
 
@@ -103,6 +105,24 @@ public class UserService {
     }
 
 
+    public void addUser(UserData user) {
+        DaoRepository<UserData> localRepo =
+                RepositoryFactory.getDaoRepository("accounts", UserData.class);
+        localRepo.add(user);
 
-
+        userRepo.addUser(user,
+                new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void unused) {
+                        Log.d(TAG, "addUser succeeded for ID=" + user.getId());
+                    }
+                },
+                new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.e(TAG, "addUser failed for ID=" + user.getId(), e);
+                    }
+                }
+        );
+    }
 }
