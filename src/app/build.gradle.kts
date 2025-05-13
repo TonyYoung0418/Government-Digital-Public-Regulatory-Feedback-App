@@ -1,43 +1,68 @@
+// File: app/build.gradle.kts
+
 plugins {
     // Android application plugin
     id("com.android.application")
     // Google services plugin (for Firebase)
     id("com.google.gms.google-services")
+    // JaCoCo plugin for code coverage
+    id("jacoco")
 }
 
 android {
     namespace = "com.example.myapp"
-    // Android SDK versions
     compileSdk = 35
 
     defaultConfig {
+        // Application identifiers and versioning
         applicationId = "com.example.myapp"
         minSdk = 35
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
+        // Inject Gemini API URL from gradle.properties into BuildConfig
         val geminiApiUrl: String by project
         buildConfigField("String", "GEMINI_API_URL", "\"$geminiApiUrl\"")
 
+        // Instrumentation test runner
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures {
-        // Enable generation of BuildConfig fields
+        // Generate BuildConfig so we can reference GEMINI_API_URL
         buildConfig = true
     }
 
     compileOptions {
-        // Use Java 11 compatibility (required for Room, etc.)
+        // Use Java 11 compatibility required by Room, etc.
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    buildTypes {
+        debug {
+            // Enable unit test coverage in debug builds
+            isTestCoverageEnabled = true
+        }
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+}
+
+// Configure JaCoCo tool version
+jacoco {
+    toolVersion = "0.8.12"
 }
 
 dependencies {
     // ───────────────────────────────────────────────────────
-    // AndroidX core libraries
+    // AndroidX Core & UI libraries
     // ───────────────────────────────────────────────────────
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.9.0")
@@ -46,18 +71,16 @@ dependencies {
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 
     // ───────────────────────────────────────────────────────
-    // Room (SQLite ORM) dependencies
+    // Room (SQLite ORM)
     // ───────────────────────────────────────────────────────
-    // Runtime library
     implementation("androidx.room:room-runtime:2.5.2")
-    implementation(libs.room.external.antlr)
-    // Annotation processor to generate the ChatDatabase_Impl class
+    implementation(libs.room.external.antlr)              // ANTLR runtime for Room compiler
     annotationProcessor("androidx.room:room-compiler:2.5.2")
-    // (Optional) Kotlin Extensions for Room; remove if fully Java
+    // (Optional) Kotlin extensions – remove if fully Java
     // implementation("androidx.room:room-ktx:2.5.2")
 
     // ───────────────────────────────────────────────────────
-    // Firebase BOM and Firebase libraries
+    // Firebase BoM + individual libraries
     // ───────────────────────────────────────────────────────
     implementation(platform("com.google.firebase:firebase-bom:33.13.0"))
     implementation("com.google.firebase:firebase-analytics")
@@ -71,17 +94,63 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
 
     // ───────────────────────────────────────────────────────
-    // Testing dependencies
+    // Unit & Instrumentation testing
     // ───────────────────────────────────────────────────────
-    // JUnit 4 for unit tests
-    testImplementation("junit:junit:4.13.2")
-    // Mockito for mocking dependencies
-    testImplementation("org.mockito:mockito-core:4.8.0")
-    // AndroidX Core Testing for LiveData and other Android components
-    testImplementation("androidx.arch.core:core-testing:2.2.0")
-    // Hamcrest for enhanced assertions (optional)
-    testImplementation("org.hamcrest:hamcrest-library:2.2")
-    // AndroidX test dependencies for instrumentation tests
+    testImplementation("junit:junit:4.13.2")                  // JUnit4 for unit tests
+    testImplementation("org.mockito:mockito-core:4.8.0")      // Mockito for mocks
+    testImplementation("androidx.arch.core:core-testing:2.2.0")// LiveData/testing helpers
+    testImplementation("org.hamcrest:hamcrest-library:2.2")   // Hamcrest matchers (optional)
+
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+}
+
+// ───────────────────────────────────────────────────────
+// Task: Generate JaCoCo coverage report after unit tests
+// ───────────────────────────────────────────────────────
+tasks.register<JacocoReport>("jacocoTestReport") {
+    // Make sure unit tests run first
+    dependsOn("testDebugUnitTest")
+    group = "verification"
+    description = "Generate JaCoCo coverage reports for unit tests."
+
+    // Filter out auto-generated and irrelevant classes
+    val fileFilter = listOf(
+        "**/R.class",
+        "**/R$*.class",
+        "**/BuildConfig.*",
+        "**/Manifest*.*",
+        "**/*Test*.*"
+    )
+
+    // Locate compiled class files
+    val debugTree = fileTree("${buildDir}/intermediates/javac/debug") {
+        exclude(fileFilter)
+    }
+
+    // Specify source directories
+    sourceDirectories.setFrom(files("src/main/java"))
+    classDirectories.setFrom(files(debugTree))
+
+    // Execution data from unit test run
+    executionData.setFrom(
+        fileTree(buildDir) {
+            include(
+                "jacoco/testDebugUnitTest.exec"
+            )
+        }
+    )
+
+    reports {
+        // Generate HTML report
+        html.required.set(true)
+        html.outputLocation.set(layout.buildDirectory.dir("reports/jacoco/html"))
+
+        // Generate XML report (for CI integration)
+        xml.required.set(true)
+        xml.outputLocation.set(layout.buildDirectory.file("reports/jacoco/report.xml"))
+
+        // CSV not needed
+        csv.required.set(false)
+    }
 }
