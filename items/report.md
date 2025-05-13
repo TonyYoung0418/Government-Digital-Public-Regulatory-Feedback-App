@@ -363,43 +363,71 @@ Production Rules:
 Grammar:
 
 <query>          := <search_command> | <greeting> | <fallback>
-
-<search_command> := "search" <collection> <field_value_pair> { ("and" | "or") <field_value_pair> }*
-                  | "find" <value>+
-                  | "show all"
-
-<field_value_pair> := <field> <value>
-
+<search_command> := "search" <collection> <field_value_pair> { ("and" | "or") <field_value_pair> }
+                 | "find" <value>+
+                 | "show all"
+<field_value_pair> := "by" <field> "=" <value>
 <collection>     := "regulation(s)?" | "account(s)?" | "feedback" | "user(s)?"
-
 <field>          := "id" | "name" | "content" | "email" | "category" | "userid" | "regulationid"
-
 <value>          := <word>+ | <quoted_string>
-
-<quoted_string>  := '"' <word>+ '"'
-<word>           := [a-zA-Z0-9]+
-
+<quoted_string>  := '"' <word>+ '"' | '\'' <word>+ '\''
 <greeting>       := <greet> <noun>
 <greet>          := "hello" | "hi" | "hey"
 <noun>           := "there" | "user" | "admin"
-
-<fallback>       := <word>+
+<fallback>       := arbitrary VALUE tokens
 ```
 
 ### <u>Tokenizers and Parsers</u>
 
 *[Where do you use tokenisers and parsers? How are they built? What are the advantages of the designs?]*
 
-- We use tokenizers and parsers in our search functionality to interpret user input and convert it into structured commands.
-Our admin can search regulations and user profiles with our parser and our user can search regulations with parser as well.
-- The tokenizer processes the input string and categorizes each part as tokens such as SEARCH, FIELD, COLLECTION, VALUE, etc. 
-It supports quoted strings, plural normalization, and recognizes keywords and field names. 
-The parser then analyzes these tokens and constructs a semantic command like "Search in regulation by id = '20006'". 
-This abstraction layer allows the searchers to handle a wide variety of inputs consistently and simplifies testing and debugging.
-- The main advantage of our design can be separating of concerns: the tokenizer and parser handle query understanding, 
-while the search logic focuses solely on data filtering. 
-The modularity improves maintainability and makes it easy to expand the grammar to support new features.
+We implement a Tokenizer and Parser under parser package to convert raw user queries into normalized command strings,
+which are then used by data searchers classes under search package to filter records.
+This modular approach supports robust and user-friendly searching for both admins and users port across regulations,
+user profiles, and feedback entries to search results.
 
+Under Parser Package:
+Code: [Class Parser](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/Parser.java?ref_type=heads)
+Code: [Class Token](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/Token.java?ref_type=heads)
+Code: [Class TokenType](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/TokenType.java?ref_type=heads)
+Code: [Class Tokenizer](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/Tokenizer.java?ref_type=heads)
+
+Our 'Tokenizer' Design:
+The Tokenizer breaks input into categorized tokens such as SEARCH, FIELD, COLLECTION, VALUE, QUOTED_VALUE, etc.
+It handles:
+- Plural normalization for terms like "users", "user", or "regulations" and "regulation".
+- Support for quoted multi-word values (e.g., "James Smith")
+- Recognition of conjunctions and disjunction ("and", "or")
+- All to lower case search with no ambiguity
+- Greetings for AI
+
+Our 'Parser' Design:
+The Parser consumes these tokens and outputs a command string in a consistent format allowing user to search:
+e.g.
+- search users by name james or id 10003
+- show all
+- find 10009
+- admin10009
+- search users by name 'joshua smith'
+- search users by name "james william" .etc.
+
+It supports:
+- Structured search queries with field-value pairs and conjunctions
+- Greetings like “hi admin” for AI
+- "show all" commands
+- Fallbacks for single-value input (numeric → ID search; text → free-text search)
+- Flexible "find" commands (e.g., find Alice 10003)
+- Quoting "" and ''
+
+Advantages:
+
+Separation of Concerns: Parsing and search logic are decoupled, improving clarity and testability for later use.
+
+Extensibility: New fields and commands can be added by updating grammar rules or expanding token types easily.
+
+Robustness: Built-in fallbacks make the system resilient to incomplete or ambiguous input.
+
+Consistency: Unified output ensures all searchers interpret commands uniformly.
 <hr>
 
 ### Others
@@ -407,26 +435,119 @@ The modularity improves maintainability and makes it easy to expand the grammar 
 *[What other design decisions have you made which you feel are relevant? Feel free to separate these into their own subheadings.]*
 
 - Free-Text Fallbacks:
-To support user-friendly search, the parser includes fallback mechanisms. If a user types only a number, the parser assumes it's an ID search. 
-If the input is a single non-numeric word, it's treated as a general keyword search. 
-These fallbacks allow users to search without needing to know the exact syntax.
+  To support user-friendly search, the parser includes intelligent fallback mechanisms.
+  If a user types only a number, the parser assumes it's an ID search.
+  If the input is a single non-numeric word, it's treated as a general free-text search.
+  These fallbacks allow users to search without needing to know the exact syntax, enhancing usability.
 
 - Unified Command Format
-All parser outputs follow a consistent structure (e.g., "Search in user by id = '10003'"), which makes it easy for different searcher classes 
-to interpret the command uniformly. This approach enhances code reuse and consistency.
+  All parser outputs follow a consistent structure (e.g., "search users by name james or id 10003"),
+  which makes it easy for RegulationDataSearcher, UserDataSearcher, and FeedbackSearcher to extract field conditions
+  and apply either 'AND' or 'OR' logic accordingly, making search function more user-friendly.
+  This approach also enhances code reuse and consistency.
+
+- 'AND' and 'OR' Logic
+  Searchers default to AND logic (all field conditions must match) unless "or" is explicitly detected in the command string.
+  For example:
+  search users by name james smith and id 10003 would return nothing as no user is named James Smith with id 10003 simultaneously.
+  search users by name james smith or id 10003 would return 2 users (user named James Smith and user with id 10003).
+  search users by name james smith or name joshua davis and id 10000 would return 3 users (user named James Smith, user named Joshua
+  Davis and user with id 10000)...
 
 - Extensibility
-The grammar and tokenizer are designed to be easily extended. Adding new collections, fields, or keywords requires minimal changes. 
-This scalability ensures the system can evolve as the application grows.
+  The grammar and tokenizer are designed to be easily extended.
+  Only minimal changes would be required when adding new collections, fields, or keywords is necessary.
+  This scalability ensures the system can evolve as the application grows.
 
-- RegulationDataSearcher and UserDataSearcher
-These two classes are responsible for performing actual data filtering based on the parsed command string. Each class receives a list of data objects and a query string, 
-which is first passed through the tokenizer and parser. The command output is then interpreted to determine which fields (e.g., ID, name, content, category) should be checked.
-RegulationDataSearcher filters regulations by ID, name, content, or category, and supports both explicit field-based queries and free-text searches. 
-UserDataSearcher handles user-related queries by matching against ID, name, and email. 
-Both classes include fallback logic so that even a short query like “20006” or “James” can still produce meaningful results. 
-This design ensures robustness and usability across different search scenarios.
+- Data Searchers
+  These three data search classes are responsible for performing actual data filtering based on the parsed command string.
+  Each class receives a list of data objects and a query string, which is first passed through the tokenizer and parser.
+  The command output is then interpreted to determine which fields (e.g., ID, name, content, category) should be checked.
+  RegulationDataSearcher filters regulations by ID, name, content, or category, and supports both explicit field-based queries and free-text searches.
+  UserDataSearcher handles user-related queries by matching against ID, name, and email.
+  FeedbackSearcher processes id, content, userId, and regulationId fields, and follows a similar structure.
+  Each searcher leverages the same tokenizer and parser, making our system highly maintainable and scalable.
+  They also include fallback logic so that even a short query like “20006” or “James” can still produce meaningful results,
+  ensuring robustness and usability across different search scenarios.
 
+  Under Search Package:
+  Code: [Class FeedbackSearcher](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/search/FeedbackSearcher.java?ref_type=heads)
+  Code: [Class RegulationDataSearcher](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/search/RegulationDataSearcher.java?ref_type=heads)
+  Code: [Class UserDataSearcher](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/search/UserDataSearcher.java?ref_type=heads)
+
+- Searching Rules: <br>
+    - Format: <br>
+
+      search <collection> by <field> <value> [and/or <field> <value>] ... <br>
+
+    - Notes: <br>
+
+      Use double or single quotes around multi-word values (e.g., "James Smith" or 'James Smith') <br>
+      You can use 'and' or 'or' to combine multiple conditions. <br>
+
+    - Valid Collections: <br>
+      users <br>
+      regulation / regulations <br>
+      feedback / feedbacks <br>
+
+    - Valid Fields: <br>
+        - user: id, name, email <br>
+        - regulation: id, name, content, category <br>
+        - feedback: id, content, userid, regulationid <br>
+
+    - Examples Single Search ('AND' or 'OR'): <br>
+      search users by name James <br>
+      search users by name "James Smith" and email user@example.com <br>
+      search users by id 10002 or name James Williams <br>
+      search regulations by category health <br>
+      search regulations by name "rental" and content safety <br>
+      search regulations by id 20008 or category "Ageing" <br>
+      search feedbacks by content teachers <br>
+      search feedbacks by userid 10095 and regulationid 20039 <br>
+      search feedbacks by content "public schools" or id 100002 <br>
+
+    - Examples Multi Search ('AND' and 'OR'): <br>
+      search users by name james smith or name joshua davis and id 10000 <br>
+      search users by email comp or email ad and id 10009 <br>
+      search regulations by category health or id 20001 and name parental <br>
+      search regulations by name remote and id 20005 or id 20025 <br>
+      search feedbacks by id 10240 and id 102186 or id 100002 <br>
+      search feedbacks by content accessible and id 100132 or id 100006 or userid 10279 <br>
+
+    - FIND COMMAND (Free-Text) <br>
+      Format: <br>
+      find <terms> <br>
+
+      Description: <br>
+      Performs a free-text search across all fields. <br>
+
+      Examples: <br>
+      find Jennifer <br>
+      find James Smith <br>
+      find health <br>
+      find 100001 <br>
+      find 20009 <br>
+
+    - FALLBACK SHORTCUTS <br>
+      Input: <br>
+      20008 <br>
+      Interpreted as: <br>
+      search in user by id = '20008' <br>
+
+      Input: <br>
+      James <br>
+      Interpreted as: <br>
+      find entries containing 'James' in all fields <br>
+
+      Input: <br>
+      James Williams <br>
+      Interpreted as: <br>
+      find entries containing 'james williams' in all fields <br>
+
+    - OTHER COMMANDS <br>
+      show all           => Show all records <br>
+      hi user            => Greeting detected <br>
+      hello admin        => Greeting detected <br>
 <br>
 <hr>
 
