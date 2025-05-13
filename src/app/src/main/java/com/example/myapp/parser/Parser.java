@@ -6,7 +6,7 @@ import java.util.List;
  * Parses a stream of tokens into a structured command string according to the defined grammar:
  *
  * <query>          := <search_command> | <greeting> | <fallback>
- * <search_command> := "search" <collection> <field_value_pair> { ("and" | "or") <field_value_pair> }*
+ * <search_command> := "search" <collection> <field_value_pair> { ("and" | "or") <field_value_pair> }
  *                   | "find" <value>+
  *                   | "show all"
  * <field_value_pair> := "by" <field> "=" <value>
