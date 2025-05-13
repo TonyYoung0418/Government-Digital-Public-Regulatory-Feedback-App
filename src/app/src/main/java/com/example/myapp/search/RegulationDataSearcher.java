@@ -54,8 +54,15 @@ public class RegulationDataSearcher {
                 // No input yields no results
                 return new ArrayList<>();
             }
-            // Free-text: search each word across all fields
-            return freeTextSearch(regulationList, Arrays.asList(raw.split("\\s+")));
+            // Filter out conjunction tokens "and"/"or" from free-text terms
+            String[] rawTokens = raw.split("\\s+");
+            List<String> terms = new ArrayList<>();
+            for (String tk : rawTokens) {
+                if (!tk.equals("and") && !tk.equals("or")) {
+                    terms.add(tk);
+                }
+            }
+            return freeTextSearch(regulationList, terms);
         }
 
         // 4) Structured filters present
