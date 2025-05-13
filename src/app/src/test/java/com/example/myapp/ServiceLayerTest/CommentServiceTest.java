@@ -1,4 +1,4 @@
-package com.example.myapp;
+package com.example.myapp.ServiceLayerTest;
 
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;

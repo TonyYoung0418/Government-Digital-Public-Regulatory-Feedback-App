@@ -1,4 +1,4 @@
-package com.example.myapp;
+package com.example.myapp.ServiceLayerTest;
 
 import static org.mockito.Mockito.*;
 
@@ -7,16 +7,13 @@ import android.content.Context;
 import com.example.myapp.model.UserData;
 import com.example.myapp.repository.UserRepository;
 import com.example.myapp.service.UserService;
-import com.example.myapp.factory_observer.RepositoryFactory;
 
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
-import org.mockito.MockedStatic;
 import org.mockito.MockitoAnnotations;
 
 import java.util.List;
