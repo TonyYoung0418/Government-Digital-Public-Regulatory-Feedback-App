@@ -74,7 +74,8 @@ dependencies {
     // Room (SQLite ORM)
     // ───────────────────────────────────────────────────────
     implementation("androidx.room:room-runtime:2.5.2")
-    implementation(libs.room.external.antlr)              // ANTLR runtime for Room compiler
+    implementation(libs.room.external.antlr)
+    testImplementation(libs.androidx.junit)              // ANTLR runtime for Room compiler
     annotationProcessor("androidx.room:room-compiler:2.5.2")
     // (Optional) Kotlin extensions – remove if fully Java
     // implementation("androidx.room:room-ktx:2.5.2")
