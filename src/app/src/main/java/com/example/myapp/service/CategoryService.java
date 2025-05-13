@@ -21,6 +21,10 @@ public class CategoryService {
         this.repo = app.getRepo("categories");
     }
 
+    public CategoryService(DaoRepository<CategoryData> repo) {
+        this.repo = repo;
+    }
+
     /**
      * Retrieves all categories in sorted order by ID (in-order traversal of the AVL tree).
      *
