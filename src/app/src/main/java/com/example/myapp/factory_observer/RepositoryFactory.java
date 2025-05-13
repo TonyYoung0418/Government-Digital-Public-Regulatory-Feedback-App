@@ -1,7 +1,7 @@
 package com.example.myapp.factory_observer;
 
-import com.example.myapp.model.AdminData;
-import com.example.myapp.model.UserData;
+import android.content.Context;
+
 import com.example.myapp.model.DataItem;
 import com.example.myapp.repository.AdminRepository;
 import com.example.myapp.repository.DaoRepository;
@@ -22,7 +22,7 @@ public final class RepositoryFactory {
     /**
      * Return the singleton UserRepository.
      */
-    public static UserRepository getUserRepository() {
+    public static UserRepository getUserRepository(Context applicationContext) {
         return UserRepository.getInstance();
     }
 

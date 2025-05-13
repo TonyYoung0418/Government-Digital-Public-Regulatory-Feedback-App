@@ -29,7 +29,7 @@ public class UserRepository {
     private final CollectionReference colRef;
 
     // Private constructor for singleton
-    private UserRepository() {
+    protected UserRepository() {
         db = FirebaseFirestore.getInstance();
         colRef = db.collection("accounts");
     }
