@@ -557,17 +557,36 @@ A key ethical concern with LLM use is generating inaccurate or biased responses,
 ## Team Management
 
 ### Meeting Minutes
-* Link to the minutes of your meetings like above. There must be at least 4 team meetings.
-  (each committed within 2 days after the meeting)
-* Your meetings should also have a reasonable date spanning across Week 6 to 11.*
+- *[Team Meeting 1](meeting-11-04.md)*
+  <br>Each team member briefly reports their idea, raises any roadblocks, and identifies any assistance they need.
 
+    The meeting facilitator records key issues and decisions, ensuring the meeting ends on time.
+- *[Team Meeting 2](meeting-20-04.md)*
+  <br>Confirm software development idea in detail based on Git discussions and last meeting’s results; plan functions and target user groups.
 
-- *[Team Meeting 1](link_to_md_file.md)*
-- ...
-- ...
-- [Team Meeting 4](link_to_md_file.md)
-- ... (Add any descriptions if needed) ...
+    Carry out functional division of labor and build project framework, basic programming, and temporary data production.
 
+    Confirm project progress and goals for the next stage.
+- *[Team Meeting 3](meeting-25-04.md)*
+  <br>Brief recap of last meeting’s action items and review of Git issues/PRs.
+
+    Discuss potential features from Git proposals, recent research, and previous outcomes; finalize scope and success criteria.
+
+    Define deliverables, priorities, and deadlines for the upcoming sprint.
+- *[Team Meeting 4](meeting-02-05.md)*
+  <br>Each team member shares progress and technical blockers.
+
+    Discuss current technical challenges and identify solutions.
+
+    Define development direction for the next stage and assign tasks.
+- *[Team Meeting 5](meeting-05-05.md)*
+  <br>Rapid code walkthrough to identify refactoring and optimization opportunities.
+
+    Focused discussion on feature set; clarify incomplete tasks.
+
+    Draft design/specification document capturing all decisions.
+
+    Assemble materials for Checkpoint 2: progress summaries and demo artifacts.
 <hr>
 
 ### Conflict Resolution Protocol
