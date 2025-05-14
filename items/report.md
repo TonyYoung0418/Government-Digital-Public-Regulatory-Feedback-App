@@ -84,11 +84,14 @@ example. **UID1, Name1**  I have 30% contribution, as follows: <br>
 1. **UID u7985777, Name Zhihao Li**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
     - Feature 
-    1. LLM surprised feature - [Class ChatSystemPrompt, GeminiClient, ILLMClient, Message](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/ai?ref_type=heads), [Class LLMClientFactory](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/factory_observer/LLMClientFactory.java?ref_type=heads), [Class ChatAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/ChatAdapter.java?ref_type=heads), and [Class ChatActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/ChatActivity.java?ref_type=heads)
+    1. LLM surprised feature - [Package ai](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/ai?ref_type=heads), [Class LLMClientFactory](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/factory_observer/LLMClientFactory.java?ref_type=heads), [Class ChatAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/ChatAdapter.java?ref_type=heads), and [Class ChatActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/ChatActivity.java?ref_type=heads)
     2. Interact-Micro - [Class FeedbackDetailActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/FeedbackDetailActivity.java?ref_type=heads), [Class FeedbackAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackAdapter.java?ref_type=heads)
 
     - UI Design
     [Class CommentAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/CommentAdapter.java?ref_type=heads)
+
+    - Another class <br>
+    [RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads) provides methods to create (createRegulation), read (getRegulationById/getAllRegulations), update (updateRegulation), and delete (deleteRegulation) regulation records, leveraging an in-memory AVL tree via Firestore’s DaoRepository
 
 - **Code and App Design** 
     - **Design Patterns**
@@ -120,10 +123,39 @@ example. **UID1, Name1**  I have 30% contribution, as follows: <br>
     1. Data-Profile - [Class Profile_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/Profile_activity.java?ref_type=heads), [Admin_Profile_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/Admin_Profile_activity.java?ref_type=heads), [EditProfileActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/EditProfileActivity.java?ref_type=heads), and [Class UserAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/UserAdapter.java?ref_type=heads)
     2. Data-Deletion - [Class UserService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/UserService.java?ref_type=heads), [Class FeedbackService only addFeedback() and deleteFeedback()](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads), [Class RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads)
     3. Privacy-Visibility - [Class PrivateProfileActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/PrivateProfileActivity.java?ref_type=heads)
+
+    - Another class<br>
+    [Class CategoryService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/CategoryService.java?ref_type=heads) <br>
+    [Package model](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/model?ref_type=heads)
+    1. DataItem.java
+    Base class providing a numeric id field with its getter/setter, extended by all other data model classes.
+
+    2. AccountData.java
+    Extends DataItem to represent a user account with name, email, password, and a login method for credential checks.
+
+    3. AdminData.java
+    Subclass of AccountData for administrator accounts; inherits all fields and behaviors without adding new ones.
+
+    4. UserData.java
+    Extends AccountData, adding phoneNum, introduction, profileIsPrivate, and a local-only profileImageId (excluded from Firestore).
+    
+    5. CategoryData.java
+    Represents a regulation category, with categoryName, imgName, and description; stores only category IDs and metadata.
+
+    6. RegulationData.java
+    Models a regulation item, including regulationName, categoryID, and content (full text of the regulation).
+
+    7. FeedbackData1.java
+    Represents user feedback on a regulation, containing regulationID, content, isPublic, timestamp, userID, a list of CommentData, and likes.
+
+    8. CommentData.java
+    Models a comment on feedback, with feedbackID, content, timestamp, and userID.
+
 - **Code and App Design**
     - **Services**
     - `UserService.deleteUser(userId, onSuccess, onFailure)` handles account removal in Firestore.
     - `FeedbackService.deleteFeedback(feedbackId)` removes an item.
+    - `CategoryService.getAllCategories()` retrieves all regulation categories in sorted order by ID (in-order traversal of the in-memory AVL tree).
     - **UI & Flow**
         - **ProfileActivity**
             - Shows user info, “Edit”, “Delete”, privacy toggle
@@ -154,6 +186,11 @@ example. **UID1, Name1**  I have 30% contribution, as follows: <br>
     2. LoadShowData - [Package data](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/data?ref_type=heads)
     3. UI-Test - 
 
+    - Another class<br>
+    1. [Class LocalData](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/LocalData.java?ref_type=heads) initialize and hold a map of DaoRepository instances for each Firestore collection (regulations, feedbacks, comments), and exposes a generic getRepo(collectionName) method to retrieve the appropriate repository at runtime.
+    2. [Class Upload](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/Upload.java?ref_type=heads) invokes UploadManager.init(this) to kick off any necessary data‐upload setup when the app process starts.
+    3. [Class UploadManager](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/UploadManager.java?ref_type=heads) Provides a static init(Context) method that checks a shared‐preferences flag to determine if initial data upload to Firestore has already occurred; if not, it sequentially runs various *DataUploader classes (e.g. AdminDataUploader, RegulationDataUploader) to load XML/JSON data and then marks the upload as completed.
+
     - Design Pattern Encapsulation
     1. [Class RepositoryFactory](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/factory_observer/RepositoryFactory.java?ref_type=heads): Creates and manages repository objects for Firestore interactions, supporting singleton (AdminRepository, UserRepository) and generic (DaoRepository) instances.
     2. [Class DataSourceFactory](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/factory_observer/DataSourceFactory.java?ref_type=heads): Creates DataSource objects for loading and parsing XML data, supporting file-based (XmlDataSource) or streaming (StreamDataSource) modes.
@@ -180,7 +217,11 @@ example. **UID1, Name1**  I have 30% contribution, as follows: <br>
     8. [Class AdminRegulationAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/AdminRegulationAdapter.java?ref_type=heads)
     9. [Class RegulationAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/RegulationAdapter.java?ref_type=heads)
     10. [Class FeedbackDataAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackDataAdapter.java?ref_type=heads)
+    11. [Class FeedbackAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackAdapter.java?ref_type=heads)
 
+    - Another class<br>
+    1. [Class AuthService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/AuthService.java?ref_type=heads) handles user authentication by querying the Firestore accounts collection with provided email and password, invoking a callback with the login result (success flag, admin status based on ID range, user ID, and name).
+    2. [Class CommentService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/CommentService.java?ref_type=heads) manage CommentData, backed by an in-memory AVL tree synchronized with Firestore via DaoRepository; provides methods to retrieve all comments in sorted order (getAllComments), find a specific comment by ID (getCommentById), and add new comments (addComment).
 
 - **Code and App Design**
   - Login
@@ -229,6 +270,22 @@ example. **UID1, Name1**  I have 30% contribution, as follows: <br>
     1. [Class UserSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/UserSearchActivity.java?ref_type=heads)
     2. [Class FeedbackSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/FeedbackSearchActivity.java?ref_type=heads)
     3. [AdminRegulationSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AdminRegulationSearchActivity.java?ref_type=heads)
+
+    - Another class<br>
+    [Class item_user](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/item_user.java?ref_type=heads) enables an edge-to-edge UI layout by applying system window insets as padding to the root view, ensuring content displays correctly under status/navigation bars.<br>
+    [Package util](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/util?ref_type=heads)
+    1. CategoryMapper.java
+    Utility for bidirectional mapping between category IDs and names; maintains static ID_TO_NAME_MAP and NAME_TO_ID_MAP and exposes getCategoryName(int)
+    and getCategoryId(String) lookup methods.
+
+    2. RegulationParser.java
+    Parses regulation data from JSON resources (R.raw.regulations) into a List<RegulationData> by reading the raw file, constructing a JSON object/array, and delegating to RegulationDataParser.
+    
+    3. FeedbackSimulator.java
+    Simulates toggling a single FeedbackData1 instance in Firestore every 3 seconds: on each tick it alternately calls addFeedback() and deleteFeedback() on a provided FeedbackService.
+
+    4. AVLTree.java
+    Self-balancing binary search tree for DataItem objects, tracking its size; supports insert, delete, search, and inOrder() traversal with automatic rotations to maintain AVL balance.
 
 - **Code and App Design**
     - all parsing and tokenizing design are all located in [Parser](#parser)
