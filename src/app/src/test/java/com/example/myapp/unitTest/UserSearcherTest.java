@@ -1,4 +1,4 @@
-package com.example.myapp;
+package com.example.myapp.unitTest;
 
 import com.example.myapp.model.UserData;
 import com.example.myapp.search.UserDataSearcher;

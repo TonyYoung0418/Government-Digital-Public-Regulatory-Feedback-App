@@ -1,4 +1,4 @@
-package com.example.myapp;
+package com.example.myapp.unitTest;
 
 import com.example.myapp.model.FeedbackData1;
 import com.example.myapp.search.FeedbackSearcher;
