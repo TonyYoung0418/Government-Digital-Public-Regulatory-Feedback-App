@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -70,6 +71,8 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
 
     private Button buttonAdd;
 
+    private static final String TAG = "AdminRegulation";
+
     private RegulationService regulationService;
     private AdminRegulationAdapter regulationAdapter;
     private List<RegulationData> regulationList;
@@ -91,6 +94,11 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle("Admin Regulations");
+
+        toolbar.setNavigationOnClickListener(v -> {
+            Log.d(TAG, "Up navigation clicked, finishing Activity");  // <-- log 导航
+            finish();
+        });
 
         // Initialize service and data list
         regulationService = new RegulationService(this);
@@ -255,7 +263,8 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
 
     @Override
     public boolean onSupportNavigateUp() {
-        onBackPressed();
+        Log.d(TAG, "Up navigation clicked, finishing Activity");
+        finish();
         return true;
     }
 }

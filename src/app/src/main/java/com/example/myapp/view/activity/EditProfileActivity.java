@@ -2,6 +2,7 @@ package com.example.myapp.view.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -19,6 +20,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 public class EditProfileActivity extends AppCompatActivity {
     private EditText editName, editEmail, editPassword, editPhone, editIntro;
     private Button   btnSave;
+    private static final String TAG = "EditProfile";
     private UserService userService;
     private int userId;
     private boolean currentPrivacy;
@@ -34,6 +36,11 @@ public class EditProfileActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle("Edit Profile");
 
+        // Handle Up arrow: log and finish
+        toolbar.setNavigationOnClickListener(v -> {
+            Log.d(TAG, "Up navigation clicked, finishing Activity");  // ← log Up
+            finish();                                                  // ← finish
+        });
         editName     = findViewById(R.id.editName);
         editEmail    = findViewById(R.id.editEmail);
         editPassword = findViewById(R.id.editPassword);
@@ -61,6 +68,7 @@ public class EditProfileActivity extends AppCompatActivity {
                 new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
+                        Log.d(TAG, "Load failed: " + e.getMessage());
                         Toast.makeText(
                                 EditProfileActivity.this,
                                 "Load failed: " + e.getMessage(),
@@ -90,6 +98,7 @@ public class EditProfileActivity extends AppCompatActivity {
 
             userService.updateUser(updated,
                     aVoid -> {
+                        Log.d(TAG, "Profile updated successfully");
                         Toast.makeText(
                                 EditProfileActivity.this,
                                 "Profile updated",
@@ -97,11 +106,14 @@ public class EditProfileActivity extends AppCompatActivity {
                         ).show();
                         finish();
                     },
-                    e -> Toast.makeText(
-                            EditProfileActivity.this,
-                            "Update failed: " + e.getMessage(),
-                            Toast.LENGTH_LONG
-                    ).show()
+                    e -> {
+                        Toast.makeText(
+                                EditProfileActivity.this,
+                                "Update failed: " + e.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                        Log.d(TAG, "Update failed: " + e.getMessage());
+                    }
             );
         });
     }

@@ -1,6 +1,7 @@
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -16,7 +17,7 @@ import java.util.List;
 
 public class AddRegulationActivity extends AppCompatActivity {
     private RegulationService regulationService;
-
+    private static final String TAG = "AddRegulationActivity";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,15 +56,18 @@ public class AddRegulationActivity extends AppCompatActivity {
                 String content = etContent.getText().toString().trim();
 
                 if (name.isEmpty() || content.isEmpty()) {
+                    Log.d(TAG, "NameContentError: Name and Content cannot be empty");
                     Toast.makeText(this, "Name and Content cannot be empty", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 RegulationData reg = new RegulationData(id, name, catId, content);
                 regulationService.addRegulation(reg);
+                Log.d(TAG, "Success: Added successfully");
                 Toast.makeText(this, "Added successfully", Toast.LENGTH_SHORT).show();
                 finish();
             } catch (NumberFormatException e) {
+                Log.d(TAG, "NumberFormatError: Please enter valid numbers for ID and Category");
                 Toast.makeText(this, "Please enter valid numbers for ID and Category", Toast.LENGTH_SHORT).show();
             }
         });

@@ -122,10 +122,12 @@ public class FeedbackDetailActivity extends AppCompatActivity {
 
                 loadCommentsForFeedback(feedbackId);
             } else {
+                Log.d(TAG, "Error: Invalid feedback ID");
                 Toast.makeText(this, "Error: Invalid feedback ID", Toast.LENGTH_SHORT).show();
                 finish();
             }
         } else {
+            Log.d(TAG, "Error: Feedback details not found");
             Toast.makeText(this, "Error: Feedback details not found", Toast.LENGTH_SHORT).show();
             finish();
         }
@@ -139,6 +141,7 @@ public class FeedbackDetailActivity extends AppCompatActivity {
                 // Clear the comment input field
                 editTextComment.setText("");
             } else {
+                Log.d(TAG, "Prompt: Please enter your comment");
                 Toast.makeText(FeedbackDetailActivity.this,
                         "Please enter your comment", Toast.LENGTH_SHORT).show();
             }
@@ -238,6 +241,7 @@ public class FeedbackDetailActivity extends AppCompatActivity {
             textNoComments.setVisibility(View.GONE);
 
             // Show success message
+            Log.d(TAG, "Success: Comment submitted successfully");
             Toast.makeText(this, "Comment submitted successfully", Toast.LENGTH_SHORT).show();
 
         } catch (Exception e) {
