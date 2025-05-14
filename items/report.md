@@ -798,14 +798,44 @@ A key ethical concern with LLM use is generating inaccurate or biased responses,
 *Here is an example:*
 
 1. Tests for Search
-   - Code: [TokenizerTest Class, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java) for the [Tokenizer Class, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43)
-   - *Number of test cases: ...*
-   - *Code coverage: ...*
-   - *Types of tests created and descriptions: ...*
+   - Code: [FeedbackSearcherTest.java, RegulationSearcherTest.java, UserSearcherTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/test/java/com/example/myapp/unitTest/FeedbackSearcherTest) for the [FeedbackSearcher Class, RegulationSearcher, UserSearcher](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/search/FeedbackSearcher.java)
+   - * Number of test cases: FeedbackSearcherTest: 17, RegulationSearcherTest: 13, UserSearcherTest: 14 *
+   - * Code coverage: Classes: 100 % (3/3), Methods: 100 % (18/18), Lines: 93 %, Branches: 80 % *
+   - * Types of tests created and descriptions:
+     1. Field-based queries: search by ID, by userID, by regulationID, etc.
+     2. Full-text fallback:when field lookup fails, fall back to text search. 
+     3. Logical operators:AND/OR combinations across fields. 
+     4. Edge cases:empty queries, null inputs, no-match behavior.*
 
-2. xxx
+2. Tests for AVLTree
+    - Code: [AVLTreeTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/test/java/com/example/myapp/unitTest/AVLTreeTest.java) for the [AVLTree class](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/util/AVLTree.java)
+    - * Number of test cases: 4, testEmptyTree, testInsertAndSearchAllTypes, testInOrderTraversalAllTypes ,testDeleteVariousTypes*
+    - * Code coverage: Classes: 100 % (2/2), Methods: 100 % (17/17), Lines: 87 %(88/101), Branches: 64 %(45/70)*
+    - * Types of tests created and descriptions:
+      1. Insertion & Search: inserting various DataItem subclasses and searching by ID.
+      2. In-order Traversal: inOrder() returns items sorted by ID.
+      3. Deletion: removing nodes updates tree size and traversal.
+      4. Duplicate Handling: reinserting the same ID does not increase size.*
 
-...
+3. Tests for Parser
+    - Code: [ParserTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/test/java/com/example/myapp/unitTest/ParserTest.java) for the [Parser, Token, Tokenizer class](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/parser)
+    - * Number of test cases: 18, Covers Tokenizer scenarios (greetings, quoted values, case‐insensitive splitting) and Parser scenarios (GREET, SHOW ALL, single‐field/multi‐field searches, AND/OR logic, fallback behavior, invalid inputs).*
+    - * Code coverage: Classes: 100 % (4/4), Methods: 87 % (7/8), Lines: 97 % (147/151), Branches: 87 % (115/132)*
+    - * Types of tests created and descriptions:
+      1. Tokenizer Tests: tokenization of keywords, singular/plural normalization, quoted strings.
+      2. Parser Tests: parsing GREET, SHOW ALL, field-based clauses, logical combinations, and fallback modes.*
+
+4. Tests for Service Layer
+    - Code: [AuthServiceTest.java, CategoryServiceTest.java, CommentServiceTest.java, FeedbackServiceTest.java, RegulationServiceTest.java, UserServiceTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/test/java/com/example/myapp/unitTest/ServiceLayerTest) for the [ALl the Service Class](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/service)
+    - * Number of test cases: 34*
+    - * Code coverage: Classes: Classes: 100 % (8/8), Methods: 84 % (38/45), Lines: 85 % (123/144), Branches: 87 % (43/50)*
+    - * Types of tests created and descriptions:
+      1. Login success (admin vs. non-admin), no matches, failure callback
+      2. getAllCategories() returns all categories in sorted order
+      3. getAllComments(), getCommentById(), addComment()
+      4. Local CRUD, user-filtered queries, LiveData notifications, listener management
+      5. CRUD, category filtering, combined field/text searches
+      6. Delegation of add/find/update/delete, privacy flag, bulk fetch*
 
 <br> <hr>
 
