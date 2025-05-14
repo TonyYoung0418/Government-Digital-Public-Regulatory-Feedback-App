@@ -3,6 +3,7 @@ package com.example.myapp.view.activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -31,6 +32,7 @@ public class Profile_activity extends AppCompatActivity {
     private TextView phoneView;
     private TextView introView;
     private ImageView profilePicture;
+    private static final String TAG = "Profile_activity";
 
     private final int[] profileImages = {
             R.drawable.prof1, R.drawable.prof2, R.drawable.prof3,
@@ -91,6 +93,7 @@ public class Profile_activity extends AppCompatActivity {
                 new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
+                        Log.d(TAG, "Failed to load profile: " + e.getMessage());
                         Toast.makeText(
                                 Profile_activity.this,
                                 "Failed to load profile: " + e.getMessage(),
@@ -107,31 +110,37 @@ public class Profile_activity extends AppCompatActivity {
         toggle.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
                 // Profile is public
+                Log.d(TAG, "Profile set to Public");
                 Toast.makeText(Profile_activity.this, "Profile set to Public", Toast.LENGTH_SHORT).show();
                 userService.setUserPrivacy(
                         currentUserId,
                         false,  // or false
                         aVoid -> {
                             // runs on success
+                            Log.d(TAG, "Privacy updated");
                             Toast.makeText(this, "Privacy updated", Toast.LENGTH_SHORT).show();
                         },
                         e -> {
                             // runs on failure
+                            Log.d(TAG, "Update failed: " + e.getMessage());
                             Toast.makeText(this, "Update failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
                         }
                 );
             } else {
                 // Profile is private
+                Log.d(TAG, "Profile set to Private");
                 Toast.makeText(Profile_activity.this, "Profile set to Private", Toast.LENGTH_SHORT).show();
                 userService.setUserPrivacy(
                         currentUserId,
                         true,  // or false
                         aVoid -> {
                             // runs on success
+                            Log.d(TAG, "Privacy updated");
                             Toast.makeText(this, "Privacy updated", Toast.LENGTH_SHORT).show();
                         },
                         e -> {
                             // runs on failure
+                            Log.d(TAG, "Update failed: " + e.getMessage());
                             Toast.makeText(this, "Update failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
                         }
                 );
@@ -181,10 +190,13 @@ public class Profile_activity extends AppCompatActivity {
                     introView.setText(user.getIntroduction());
                     toggle.setChecked(!user.isProfileIsPrivate());
                 },
-                error -> Toast.makeText(
-                        this, "Failed to load profile: " + error.getMessage(),
-                        Toast.LENGTH_LONG
-                ).show()
+                error -> {
+                    Toast.makeText(
+                            this, "Failed to load profile: " + error.getMessage(),
+                            Toast.LENGTH_LONG
+                    ).show();
+                    Log.d(TAG, "Failed to load profile: " + error.getMessage());
+                }
         );
     }
 }

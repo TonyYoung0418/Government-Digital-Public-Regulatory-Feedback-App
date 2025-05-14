@@ -1,6 +1,7 @@
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -85,10 +86,12 @@ public class RegulationsActivity extends AppCompatActivity {
                 recyclerView.setAdapter(adapter);
             } else {
                 // No data available
+                Log.d("Regulations", "No regulation data available");
                 Toast.makeText(RegulationsActivity.this,
                         "No regulation data available", Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
+            Log.d("Regulations", "Error: " + e.getMessage());
             Toast.makeText(RegulationsActivity.this,
                     "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }

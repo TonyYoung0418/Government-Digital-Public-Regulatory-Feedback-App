@@ -199,7 +199,7 @@ public class FeedbackAdapter extends RecyclerView.Adapter<FeedbackAdapter.Feedba
      * ViewHolder holds references to the views for each feedback item,
      * including a TextView for the like count.
      */
-    static class FeedbackViewHolder extends RecyclerView.ViewHolder {
+    public static class FeedbackViewHolder extends RecyclerView.ViewHolder {
         TextView textContent;
         TextView textTimestamp;
         TextView textUser;

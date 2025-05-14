@@ -36,6 +36,11 @@ android {
         buildConfig = true
     }
 
+    packagingOptions {
+        // pickFirst will include only one copy of this file and ignore the rest
+        pickFirst ("mockito-extensions/org.mockito.plugins.MockMaker")
+    }
+
     compileOptions {
         // Use Java 11 compatibility required by Room, etc.
         sourceCompatibility = JavaVersion.VERSION_11
@@ -45,7 +50,8 @@ android {
     buildTypes {
         debug {
             // Enable coverage collection for instrumentation tests
-            isTestCoverageEnabled = true
+            enableUnitTestCoverage = true
+            enableAndroidTestCoverage = true
         }
         release {
             isMinifyEnabled = false
@@ -102,61 +108,60 @@ dependencies {
     // Unit & Instrumentation testing
     // ───────────────────────────────────────────────────────
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.10.3")
     testImplementation("org.mockito:mockito-core:4.8.0")
+    testImplementation("org.mockito:mockito-inline:4.0.0")
     testImplementation("androidx.arch.core:core-testing:2.2.0")
     testImplementation("org.hamcrest:hamcrest-library:2.2")
+    testImplementation("androidx.test:core:1.4.0")
 
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.uiautomator:uiautomator:2.2.0")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+    androidTestImplementation ("org.mockito:mockito-android:4.+")
+    androidTestImplementation ("com.linkedin.dexmaker:dexmaker-mockito:2.+")
 }
 
 // ────────────────────────────────────────────────────────────
 // Task: Generate JaCoCo coverage report for unit tests
 // ────────────────────────────────────────────────────────────
 tasks.register<JacocoReport>("jacocoTestReport") {
-    // Make sure unit tests run first
-    dependsOn("testDebugUnitTest")
-    group = "verification"
-    description = "Generate JaCoCo coverage reports for unit tests."
+    // 先跑完所有相关测试
+    dependsOn("testDebugUnitTest", "connectedDebugAndroidTest")
 
-    // Filter out auto-generated and irrelevant classes
+    reports {
+        html.required.set(true)
+        xml.required.set(true)
+        csv.required.set(false)
+    }
+
+    // 排除无意义类
     val fileFilter = listOf(
         "**/R.class",
         "**/R$*.class",
         "**/BuildConfig.*",
         "**/Manifest*.*",
-        "**/*Test*.*"
+        "**/*Test*.*",
+        "android/**/*.*"
     )
 
-    // Locate compiled class files
-    val debugTree = fileTree("${buildDir}/intermediates/javac/debug") {
+    // 代码字节码目录：Kotlin 和 Java
+    val kotlinDebugTree = fileTree("$buildDir/tmp/kotlin-classes/debug") {
+        exclude(fileFilter)
+    }
+    val javaDebugTree = fileTree("$buildDir/intermediates/javac/debug/classes") {
         exclude(fileFilter)
     }
 
-    // Specify source directories
-    sourceDirectories.setFrom(files("src/main/java"))
-    classDirectories.setFrom(files(debugTree))
 
-    // Execution data from unit test run
+
+    classDirectories.setFrom(files(kotlinDebugTree, javaDebugTree))
+    sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin"))
     executionData.setFrom(
         fileTree(buildDir) {
-            include("jacoco/testDebugUnitTest.exec")
+            include("**/*.exec", "**/*.ec")
         }
     )
-
-    reports {
-        // Generate HTML report
-        html.required.set(true)
-        html.outputLocation.set(layout.buildDirectory.dir("reports/jacoco/html"))
-
-        // Generate XML report (for CI integration)
-        xml.required.set(true)
-        xml.outputLocation.set(layout.buildDirectory.file("reports/jacoco/report.xml"))
-
-        // CSV not needed
-        csv.required.set(false)
-    }
 }
 
 // ────────────────────────────────────────────────────────────
@@ -200,4 +205,42 @@ tasks.register<JacocoReport>("jacocoAndroidTestReport") {
         xml.required.set(true)
         xml.outputLocation.set(layout.buildDirectory.file("reports/jacoco/android.xml"))
     }
+}
+
+tasks.register<JacocoReport>("jacocoMergedReport") {
+    group       = "verification"
+    description = "Generate a combined coverage report from unitTest and instrumentation tests."
+
+    // 1) make sure both test suites have run
+    dependsOn("testDebugUnitTest", "createDebugCoverageReport")
+
+    // 2) point to the two .exec files
+    val unitTestExec     = file("$buildDir/jacoco/testDebugUnitTest.exec")
+    val androidTestExec  = file("$buildDir/outputs/code_coverage/debugAndroidTest/connected/coverage.ec")
+    executionData.from(files(unitTestExec, androidTestExec))
+
+    // 3) tell Jacoco where your .class files live
+    classDirectories.setFrom(
+        fileTree("$buildDir/intermediates/javac/debug/classes") {
+            exclude("**/R.class",
+                "**/R\$*.class",
+                "**/BuildConfig.*",
+                "**/databinding/**")
+        }
+    )
+
+    // 4) your Kotlin/Java sources
+    sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin"))
+
+    // 5) configure report outputs
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+        html.outputLocation.set(layout.buildDirectory.dir("reports/coverage"))
+    }
+}
+
+// Optionally hook it into `check`
+tasks.named("check") {
+    dependsOn("jacocoMergedReport")
 }

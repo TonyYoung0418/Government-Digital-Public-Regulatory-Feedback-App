@@ -3,6 +3,7 @@ package com.example.myapp.view.activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ProgressBar;
@@ -85,6 +86,8 @@ public class RegulationDetailActivity extends AppCompatActivity {
         recyclerViewFeedback.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
         regulationId = getIntent().getIntExtra(EXTRA_REGULATION_ID, -1);
 
+        Log.d("RegDetail", "regulationId: " + regulationId);
+
         int idForToggle = generateFeedbackId();
         FeedbackData1 toggleFeedback = new FeedbackData1(
                 idForToggle,
@@ -115,6 +118,7 @@ public class RegulationDetailActivity extends AppCompatActivity {
         // Get regulation details from Intent
 
         if (regulationId < 0) {
+            Log.d("RegDetail", "Invalid regulation ID");
             Toast.makeText(this, "Invalid regulation ID", Toast.LENGTH_SHORT).show();
             finish();
             return;
@@ -141,6 +145,7 @@ public class RegulationDetailActivity extends AppCompatActivity {
                 submitFeedback(content);
                 editTextFeedback.setText("");
             } else {
+                Log.d("RegDetail", "Please enter your feedback");
                 Toast.makeText(this, "Please enter your feedback", Toast.LENGTH_SHORT).show();
             }
         });
@@ -195,6 +200,7 @@ public class RegulationDetailActivity extends AppCompatActivity {
 
         submitProgress.setVisibility(View.GONE);
         buttonSubmitFeedback.setEnabled(true);
+        Log.d("RegDetail", "Feedback submitted");
         Toast.makeText(this, "Feedback submitted", Toast.LENGTH_SHORT).show();
     }
 
@@ -230,9 +236,5 @@ public class RegulationDetailActivity extends AppCompatActivity {
         }
     }
 
-    // in RegulationDetailActivity.java, add:
-    void setRegulationService(RegulationService svc) {
-        this.regulationService = svc;
-    }
 
 }

@@ -17,6 +17,7 @@ import java.util.Set;
 public class RegulationService {
 
     private static final List<RegulationData> STORE = new ArrayList<>();
+    private static boolean throwOnGetAll = false;
 
     /**
      * Matches the production constructor signature.
@@ -36,6 +37,10 @@ public class RegulationService {
      */
     public static void clearAll() {
         STORE.clear();
+    }
+
+    public static void setThrowOnGetAll(boolean flag) {
+        throwOnGetAll = flag;
     }
 
     /**
@@ -59,6 +64,9 @@ public class RegulationService {
      * @return all RegulationData
      */
     public List<RegulationData> getAllRegulations() {
+        if (throwOnGetAll) {
+            throw new RuntimeException("Simulated error");
+        }
         return new ArrayList<>(STORE);
     }
 

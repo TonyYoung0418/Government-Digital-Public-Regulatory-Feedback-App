@@ -102,7 +102,7 @@ public class AdminRegulationAdapter
     /**
      * ViewHolder class holds references to the item views and binds data.
      */
-    class ViewHolder extends RecyclerView.ViewHolder {
+    public class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvId, tvCategory, tvName, tvContent;
         ImageButton btnEdit, btnDelete;
 

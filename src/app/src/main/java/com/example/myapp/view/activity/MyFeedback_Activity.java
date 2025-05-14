@@ -49,6 +49,7 @@ public class MyFeedback_Activity extends AppCompatActivity {
         userId = prefs.getInt(KEY_USER_ID, -1);
 
         if (userId == -1) {
+            Log.d(TAG, "User ID missing!");
             Toast.makeText(this, "User ID missing!", Toast.LENGTH_SHORT).show();
             finish();
             return;

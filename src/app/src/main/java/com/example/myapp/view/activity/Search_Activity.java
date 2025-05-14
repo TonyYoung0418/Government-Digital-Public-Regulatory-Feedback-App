@@ -123,7 +123,7 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
 
         // Apply filters
         applyFilters();
-
+        Log.d(TAG, "All filters cleared");
         Toast.makeText(this, "All filters cleared", Toast.LENGTH_SHORT).show();
     }
 
@@ -208,7 +208,7 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
                 applyFilters();
             } else {
                 // No data available
-                Log.e(TAG, "Data is empty");
+                Log.e(TAG, "No regulation data available");
                 Toast.makeText(Search_Activity.this,
                         "No regulation data available", Toast.LENGTH_SHORT).show();
                 layoutInitialState.setVisibility(View.VISIBLE);
@@ -243,6 +243,7 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
 
     @Override
     public void onItemClick(RegulationData regulation) {
+        Log.d(TAG, "Selected: " + regulation.getRegulationName());
         // Show toast for backward compatibility
         Toast.makeText(this, "Selected: " + regulation.getRegulationName(), Toast.LENGTH_SHORT).show();
 
