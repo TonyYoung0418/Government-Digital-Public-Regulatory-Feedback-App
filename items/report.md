@@ -257,11 +257,6 @@ example. **UID1, Name1**  I have 30% contribution, as follows: <br>
           - Toolbar, EditText, Clear, Add button.
           - RecyclerView with `AdminRegulationAdapter` supporting item click, edit, delete (confirmation dialog).
           - TextWatcher filters via `RegulationDataSearcher`.
-- **Others**: (only if significant and significantly different from an "average contribution")
-    - [You are welcome to provide anything that you consider as a contribution to the project or team.] e.g., APK, setups, firebase* <br><br>
-
-  - ...
-
 
 
 ## Application Description
@@ -766,7 +761,6 @@ Feature Category: User Interactivity <br>
 4. [Interact-Micro] Users can like feedback and comments. The liked state and like count are stored in SharedPreferences, enabling real-time UI updates. However, since the data is only stored locally, likes are not preserved across sessions or different devices. (easy)
    * Code: [Class FeedbackAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackAdapter.java?ref_type=heads)
    * Description of your implementation: The like system is implemented entirely client-side for both feedback and comment objects. In FeedbackAdapter, each item’s like state is stored using SharedPreferences with a key prefix system (liked_{id} and count_{id}). When a like button is tapped, the new state and count are saved locally and reflected immediately in the UI. The data is not uploaded to Firestore, so likes are reset on logout or reinstall. This design provides immediate responsiveness but intentionally limits persistence for simplicity.
-
     <br><br>
 
 Feature Category: Privacy <br>
@@ -883,7 +877,7 @@ This shall include an agreed procedure for situations including (but not limited
 - The team have different understandings toward the requirement of the assignment.
 
 
-1. Purpose & Scope
+1. Purpose & Scope<br>
 This protocol defines a standardized process for our 6–8-week project team to identify, discuss, and resolve conflicts, ensuring:
 - Rapid consensus
 - Minimized project risk
@@ -913,7 +907,7 @@ This protocol defines a standardized process for our 6–8-week project team to 
 
    4.2 **Team Discussion** (≤ 30 minutes)
     - Each stakeholder speaks (≤ 3 minutes each)
-    - PM or Scrum Master records key points
+    - Meetings scriber records key points
 
    4.3 **Generate Options**
     - List ≥ 2 feasible solutions
