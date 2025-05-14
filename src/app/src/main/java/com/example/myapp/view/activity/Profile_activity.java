@@ -168,7 +168,7 @@ public class Profile_activity extends AppCompatActivity {
         loadUserProfile();
     }
 
-    private void loadUserProfile() {
+    void loadUserProfile() {
         UserService userService = UserService.getInstance(this);
         int currentUserId = getCurrentUserId();
         userService.findUserById(

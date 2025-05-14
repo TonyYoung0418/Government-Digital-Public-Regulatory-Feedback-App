@@ -39,6 +39,7 @@ public class DaoRepository<T extends DataItem> {
         initFromFirebase();
     }
 
+
     /**
      * Initializes the repository by fetching all documents from Firestore
      * and building the in-memory AVLTree.

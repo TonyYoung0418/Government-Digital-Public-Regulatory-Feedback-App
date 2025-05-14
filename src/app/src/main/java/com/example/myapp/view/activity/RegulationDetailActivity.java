@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapp.R;
 import com.example.myapp.model.FeedbackData1;
 import com.example.myapp.service.FeedbackService;
+import com.example.myapp.service.RegulationService;
 import com.example.myapp.util.FeedbackSimulator;
 import com.example.myapp.view.adapter.FeedbackAdapter;
 
@@ -52,6 +53,7 @@ public class RegulationDetailActivity extends AppCompatActivity {
     private int regulationId;
 
     private FeedbackSimulator toggleSimulator;
+    private RegulationService regulationService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -227,4 +229,10 @@ public class RegulationDetailActivity extends AppCompatActivity {
             toggleSimulator.stop();
         }
     }
+
+    // in RegulationDetailActivity.java, add:
+    void setRegulationService(RegulationService svc) {
+        this.regulationService = svc;
+    }
+
 }

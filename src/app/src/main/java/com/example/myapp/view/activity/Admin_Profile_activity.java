@@ -1,5 +1,7 @@
 package com.example.myapp.view.activity;
 
+import static java.lang.Thread.sleep;
+
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -36,6 +38,7 @@ public class Admin_Profile_activity extends AppCompatActivity {
         userService = UserService.getInstance(this);
 
         // Get user_id from Intent
+        boolean testMode = getIntent().getBooleanExtra("TEST_MODE", false);
         currentUserId = getIntent().getIntExtra("user_id", -1);
         if (currentUserId == -1) {
             Toast.makeText(this, "Invalid user ID", Toast.LENGTH_SHORT).show();
