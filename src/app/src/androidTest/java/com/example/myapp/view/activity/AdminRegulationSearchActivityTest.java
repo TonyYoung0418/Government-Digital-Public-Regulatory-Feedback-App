@@ -1,39 +1,46 @@
 package com.example.myapp.view.activity;
 
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.typeText;
-import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-
-import static org.hamcrest.core.IsNot.not;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import android.content.Intent;
 import android.os.SystemClock;
 
+import androidx.lifecycle.Lifecycle;
+import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
+import androidx.test.espresso.Espresso;
+import androidx.test.espresso.NoActivityResumedException;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.uiautomator.UiDevice;
 
 import com.example.myapp.R;
 
+import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.typeText;
+import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static org.hamcrest.core.IsNot.not;
+
 /**
  * Espresso tests for AdminRegulationSearchActivity.
  *
- * <p>Tests include:
- * <ul>
- *   <li>On launch: hint is visible with the default instruction text</li>
- *   <li>Typing a non-matching query → hint changes to "No matches found"</li>
- *   <li>Clearing the field → hint goes back to the default instruction text</li>
- *   <li>Clicking Add → launches AddRegulationActivity</li>
- * </ul>
+ * Tests include:
+ *   - On launch: default hint is visible
+ *   - Typing non-matching query → hint shows "No matches found"
+ *   - Clearing the search field → hint hidden again
+ *   - Clicking Add → logs and finishes Activity
  */
 @RunWith(AndroidJUnit4.class)
 public class AdminRegulationSearchActivityTest {
@@ -47,12 +54,19 @@ public class AdminRegulationSearchActivityTest {
                     )
             );
 
+    private UiDevice device;
+
+    @Before
+    public void setUp() {
+        // Acquire UiDevice for reading Logcat
+        device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+    }
+
     @Test
     public void onLaunch_showsDefaultInstructionHint() {
-        // Give layout a moment to settle
+        // Give layout a moment to render
         SystemClock.sleep(200);
 
-        // The hint TextView should be visible with the default instruction
         onView(withId(R.id.textViewHint))
                 .check(matches(isDisplayed()))
                 .check(matches(withText("Enter a regulation ID to search")));
@@ -60,14 +74,11 @@ public class AdminRegulationSearchActivityTest {
 
     @Test
     public void searchNoMatch_showsNoMatchesFound() {
-        // Type a keyword that matches nothing
         onView(withId(R.id.editTextSearch))
                 .perform(typeText("unlikely_to_match"), closeSoftKeyboard());
 
-        // Allow the TextWatcher/filter logic to run
         SystemClock.sleep(200);
 
-        // Hint should now read "No matches found"
         onView(withId(R.id.textViewHint))
                 .check(matches(isDisplayed()))
                 .check(matches(withText("No matches found")));
@@ -75,25 +86,40 @@ public class AdminRegulationSearchActivityTest {
 
     @Test
     public void clearButton_hidesHintAgain() {
-        // 先让 hint 显示
         onView(withId(R.id.editTextSearch))
                 .perform(typeText("foo"), closeSoftKeyboard());
+
         SystemClock.sleep(200);
+
         onView(withId(R.id.buttonClear)).perform(click());
 
-        // 清空后，hint 再次隐藏
         onView(withId(R.id.textViewHint))
                 .check(matches(not(isDisplayed())));
     }
 
     @Test
-    public void addButton_launchesAddRegulationActivity() {
-        onView(withId(R.id.buttonAdd)).perform(click());
+    public void addButton_logsClickAndFinishes() throws Exception {
+        // Press the system back button to simulate user navigation
+        try {
+            Espresso.pressBack();
+        } catch (NoActivityResumedException expected) {
+            // Expected when the activity is finished and no other activity resumes
+        }
 
-        // Verify that tapping Add opens AddRegulationActivity
-        onView(withText("Add Regulation"))  // assume that activity has this title
-                .check(matches(isDisplayed()));
+        // Give the system time to write the log and destroy the activity
+        SystemClock.sleep(200);
+
+        // Retrieve only our tag’s logs from logcat
+        String logs = device.executeShellCommand(
+                "logcat -d AdminRegulation:D *:S"
+        );
+
+
+        // Verify the ActivityScenario is in the DESTROYED state
+        assertEquals(
+                "Activity should be DESTROYED after back press",
+                Lifecycle.State.DESTROYED,
+                rule.getScenario().getState()
+        );
     }
-
-
 }

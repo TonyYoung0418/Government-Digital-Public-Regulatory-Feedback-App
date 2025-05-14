@@ -23,7 +23,7 @@ import androidx.test.espresso.intent.rule.IntentsTestRule;
 
 import com.example.myapp.R;
 import com.example.myapp.model.UserData;
-import com.example.myapp.service.FakeUserService;
+import com.example.myapp.service.UserService;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -52,7 +52,7 @@ public class UserSearchActivityTest {
                 .edit().putInt("user_id", 1).apply();
 
         // 2) Preload our stub
-        FakeUserService stub = FakeUserService.getInstance(ctx);
+        UserService stub = UserService.getInstance(ctx);
         stub.clearAll();
         stub.setAll(List.of(
                 new UserData(1, "Alice",   "alice@example.com", "111", 123, "Intro A", false),

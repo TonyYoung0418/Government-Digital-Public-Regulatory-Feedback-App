@@ -1,56 +1,38 @@
 package com.example.myapp.view.activity;
 
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static androidx.test.espresso.matcher.RootMatchers.withDecorView;
-import static org.hamcrest.Matchers.not;
-import static org.hamcrest.Matchers.is;
-import static org.junit.Assert.assertTrue;
-
 import android.content.Intent;
-import android.os.IBinder;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.WindowManager;
 
+import androidx.lifecycle.Lifecycle;
+import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
-import androidx.test.espresso.Root;
+import androidx.test.espresso.Espresso;
+import androidx.test.espresso.NoActivityResumedException;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
-import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
-import androidx.test.uiautomator.Until;
 
-import com.example.myapp.R;
-
-import org.hamcrest.Description;
-import org.hamcrest.TypeSafeMatcher;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import java.util.concurrent.atomic.AtomicReference;
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.matcher.ViewMatchers.withContentDescription;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
-/**
- * Espresso test suite for Admin_Profile_activity.
- *
- * <p>Tests include:
- * <ul>
- *   <li>Launching with invalid user_id → shows "Invalid user ID" Toast</li>
- * </ul>
- */
 @RunWith(AndroidJUnit4.class)
 public class AdminProfileActivityTest {
 
     @Rule
     public ActivityScenarioRule<Admin_Profile_activity> rule =
             new ActivityScenarioRule<>(
-                    // Launch activity with invalid user ID in test mode
-                    new Intent(ApplicationProvider.getApplicationContext(), Admin_Profile_activity.class)
+                    // Launch activity with an invalid user_id and TEST_MODE=true
+                    new Intent(
+                            ApplicationProvider.getApplicationContext(),
+                            Admin_Profile_activity.class)
                             .putExtra("user_id", -1)
                             .putExtra("TEST_MODE", true)
             );
@@ -59,56 +41,60 @@ public class AdminProfileActivityTest {
 
     @Before
     public void setUp() {
+        // Obtain UiDevice instance for reading Logcat
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
     }
 
     @Test
-    public void invalidUserId_toastShown() {
-        // Give system up to 2s to pop the Toast
-        boolean appeared = device.wait(
-                Until.hasObject(By.text("Invalid user ID")),
-                5000
+    public void invalidUserId_logsErrorAndFinishes() throws Exception {
+        // Wait briefly so onCreate() can log and call finish()
+        Thread.sleep(200);
+
+        // Dump only our tag’s logs from Logcat
+        String logs = device.executeShellCommand(
+                "logcat -d AdminProfile:D *:S"
+        );
+
+        // Verify that we logged the expected error message
+        assertTrue(
+                "Expected to find log message 'Invalid user ID' when input is invalid",
+                logs.contains("Invalid user ID")
+        );
+
+        // Verify that the Activity has finished and is in the DESTROYED state
+        assertEquals(
+                "Activity should finish on invalid user_id and be DESTROYED",
+                Lifecycle.State.DESTROYED,
+                rule.getScenario().getState()
         );
     }
 
     @Test
-    public void navigateUp_finishesActivity() {
-        // Relaunch with a valid user ID (so Activity doesn’t finish on start)
+    public void navigateUp_finishesActivity() throws Exception {
+        // Close the initial scenario before relaunching
         rule.getScenario().close();
-        rule = new ActivityScenarioRule<>(
-                new Intent(ApplicationProvider.getApplicationContext(), Admin_Profile_activity.class)
-                        .putExtra("user_id", 123)
-                        .putExtra("TEST_MODE", true)
+
+        // Launch the activity with a valid user_id and TEST_MODE=true
+        ActivityScenario<Admin_Profile_activity> scenario =
+                ActivityScenario.launch(
+                        new Intent(
+                                ApplicationProvider.getApplicationContext(),
+                                Admin_Profile_activity.class)
+                                .putExtra("user_id", 123)
+                                .putExtra("TEST_MODE", true)
+                );
+
+        try {
+            Espresso.pressBack();
+        } catch (NoActivityResumedException expected) {
+        }
+
+        Thread.sleep(200);
+
+        assertEquals(
+                "Activity should finish when Navigate Up (back) is clicked",
+                Lifecycle.State.DESTROYED,
+                scenario.getState()
         );
-
-    }
-
-    /**
-     * Matches Toast windows by their Window type and tokens.
-     */
-    public static class ToastMatcher extends TypeSafeMatcher<Root> {
-        @Override
-        public void describeTo(Description description) {
-            description.appendText("is a toast");
-        }
-
-        @Override
-        protected boolean matchesSafely(Root root) {
-            WindowManager.LayoutParams params =
-                    (WindowManager.LayoutParams) root.getWindowLayoutParams().get();
-            int type = params.type;
-
-            // Support Toast window types on modern Android
-            if (type == WindowManager.LayoutParams.TYPE_TOAST ||
-                    type == WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY ||
-                    type == WindowManager.LayoutParams.TYPE_APPLICATION_PANEL) {
-
-                IBinder windowToken = root.getDecorView().getWindowToken();
-                IBinder appToken    = root.getDecorView().getApplicationWindowToken();
-                // Confirm this is a system Toast, not an Activity dialog
-                return windowToken == appToken;
-            }
-            return false;
-        }
     }
 }

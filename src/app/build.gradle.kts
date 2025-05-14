@@ -1,5 +1,7 @@
 // File: app/build.gradle.kts
 
+import org.gradle.testing.jacoco.tasks.JacocoReport
+
 plugins {
     // Android application plugin
     id("com.android.application")
@@ -25,7 +27,7 @@ android {
         val geminiApiUrl: String by project
         buildConfigField("String", "GEMINI_API_URL", "\"$geminiApiUrl\"")
 
-        // Instrumentation test runner
+        // Instrumentation test runner for Espresso
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -42,7 +44,7 @@ android {
 
     buildTypes {
         debug {
-            // Enable unit test coverage in debug builds
+            // Enable coverage collection for instrumentation tests
             isTestCoverageEnabled = true
         }
         release {
@@ -55,7 +57,7 @@ android {
     }
 }
 
-// Configure JaCoCo tool version
+// Configure JaCoCo tool version globally
 jacoco {
     toolVersion = "0.8.12"
 }
@@ -77,7 +79,7 @@ dependencies {
     implementation(libs.room.external.antlr)
     implementation(libs.androidx.espresso.intents)
     implementation(libs.androidx.uiautomator)
-    testImplementation(libs.androidx.junit)              // ANTLR runtime for Room compiler
+    testImplementation(libs.androidx.junit)
     annotationProcessor("androidx.room:room-compiler:2.5.2")
     // (Optional) Kotlin extensions – remove if fully Java
     // implementation("androidx.room:room-ktx:2.5.2")
@@ -99,19 +101,19 @@ dependencies {
     // ───────────────────────────────────────────────────────
     // Unit & Instrumentation testing
     // ───────────────────────────────────────────────────────
-    testImplementation("junit:junit:4.13.2")                  // JUnit4 for unit tests
-    testImplementation("org.mockito:mockito-core:4.8.0")      // Mockito for mocks
-    testImplementation("androidx.arch.core:core-testing:2.2.0")// LiveData/testing helpers
-    testImplementation("org.hamcrest:hamcrest-library:2.2")   // Hamcrest matchers (optional)
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.mockito:mockito-core:4.8.0")
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
+    testImplementation("org.hamcrest:hamcrest-library:2.2")
 
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.2.0")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
-
 }
 
-// ───────────────────────────────────────────────────────
-// Task: Generate JaCoCo coverage report after unit tests
-// ───────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────
+// Task: Generate JaCoCo coverage report for unit tests
+// ────────────────────────────────────────────────────────────
 tasks.register<JacocoReport>("jacocoTestReport") {
     // Make sure unit tests run first
     dependsOn("testDebugUnitTest")
@@ -139,9 +141,7 @@ tasks.register<JacocoReport>("jacocoTestReport") {
     // Execution data from unit test run
     executionData.setFrom(
         fileTree(buildDir) {
-            include(
-                "jacoco/testDebugUnitTest.exec"
-            )
+            include("jacoco/testDebugUnitTest.exec")
         }
     )
 
@@ -156,5 +156,48 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 
         // CSV not needed
         csv.required.set(false)
+    }
+}
+
+// ────────────────────────────────────────────────────────────
+// Task: Generate JaCoCo coverage report for Espresso (instrumentation) tests
+// ────────────────────────────────────────────────────────────
+tasks.register<JacocoReport>("jacocoAndroidTestReport") {
+    // Optionally depend on instrumentation test execution
+    dependsOn("connectedDebugAndroidTest")
+
+    group = "verification"
+    description = "Generate JaCoCo coverage reports for Espresso (instrumentation) tests."
+
+    // Specify source directories
+    sourceDirectories.setFrom(files("src/main/java"))
+
+    // Specify class directories and exclude auto-generated classes
+    classDirectories.setFrom(
+        fileTree("$buildDir/intermediates/javac/debug") {
+            exclude(
+                "**/R.class",
+                "**/R$*.class",
+                "**/BuildConfig.*",
+                "**/Manifest*.*"
+            )
+        }
+    )
+
+    // Execution data from connectedDebugAndroidTest
+    executionData.setFrom(
+        fileTree("$buildDir/outputs/code_coverage/") {
+            include("**/*.ec")
+        }
+    )
+
+    reports {
+        // Generate HTML report
+        html.required.set(true)
+        html.outputLocation.set(layout.buildDirectory.dir("reports/jacoco/androidHtml"))
+
+        // Generate XML report (for CI integration)
+        xml.required.set(true)
+        xml.outputLocation.set(layout.buildDirectory.file("reports/jacoco/android.xml"))
     }
 }

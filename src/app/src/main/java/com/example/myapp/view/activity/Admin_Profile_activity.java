@@ -3,6 +3,7 @@ package com.example.myapp.view.activity;
 import static java.lang.Thread.sleep;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -27,6 +28,7 @@ public class Admin_Profile_activity extends AppCompatActivity {
     private TextView nameView, idView, emailView, phoneView, introView;
     private ImageView profilePicture;
     private int currentUserId;
+    private static final String TAG = "AdminProfile";
     private UserService userService;
 
     @Override
@@ -41,6 +43,7 @@ public class Admin_Profile_activity extends AppCompatActivity {
         boolean testMode = getIntent().getBooleanExtra("TEST_MODE", false);
         currentUserId = getIntent().getIntExtra("user_id", -1);
         if (currentUserId == -1) {
+            Log.d(TAG, "Invalid user ID");
             Toast.makeText(this, "Invalid user ID", Toast.LENGTH_SHORT).show();
             finish();
             return;
@@ -92,16 +95,25 @@ public class Admin_Profile_activity extends AppCompatActivity {
                 new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
+                        Log.d(TAG, "Failed to load profile: " + e.getMessage());
                         Toast.makeText(Admin_Profile_activity.this, "Failed to load profile: " + e.getMessage(), Toast.LENGTH_LONG).show();
                         finish();
                     }
                 }
         );
+
+
+        toolbar.setNavigationOnClickListener(v -> {
+            // Log the navigation click for Espresso to verify
+            Log.d(TAG, "Navigate up clicked, finishing Activity");
+            finish();
+        });
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
+            Log.d(TAG, "Navigate up clicked, finishing Activity");
             finish();
             return true;
         }

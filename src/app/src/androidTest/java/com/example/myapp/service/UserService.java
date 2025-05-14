@@ -12,19 +12,19 @@ import java.util.List;
  * Test‐only stub for UserService that completely overrides the real one.
  * All methods match the production signatures, including the callback style.
  */
-public class FakeUserService {
-    private static FakeUserService INSTANCE;
+public class UserService {
+    private static UserService INSTANCE;
     private final List<UserData> store = new ArrayList<>();
 
     /** Matches production's factory. */
-    public static FakeUserService getInstance(Context ctx) {
+    public static UserService getInstance(Context ctx) {
         if (INSTANCE == null) {
-            INSTANCE = new FakeUserService();
+            INSTANCE = new UserService();
         }
         return INSTANCE;
     }
 
-    private FakeUserService() { /* no‐op */ }
+    private UserService() { /* no‐op */ }
 
     /**
      * Production calls: find by ID via callbacks.

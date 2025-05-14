@@ -23,7 +23,7 @@ import androidx.test.espresso.intent.rule.IntentsTestRule;
 
 import com.example.myapp.R;
 import com.example.myapp.model.RegulationData;
-import com.example.myapp.service.FakeRegulationService;
+import com.example.myapp.service.RegulationService;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -55,8 +55,8 @@ public class SearchActivityTest {
         prefs.edit().putInt(KEY_USER_ID, 1).commit();
 
         // 2) Seed the in-memory RegulationService stub with test data.
-        FakeRegulationService.clearAll();
-        FakeRegulationService.setAll(List.of(
+        RegulationService.clearAll();
+        RegulationService.setAll(List.of(
                 new RegulationData(101, "Tax Law",      1, "Income tax rules"),
                 new RegulationData(202, "Health Code",  2, "Restaurant hygiene"),
                 new RegulationData(303, "Zoning Rules", 3, "Land use regulations")
