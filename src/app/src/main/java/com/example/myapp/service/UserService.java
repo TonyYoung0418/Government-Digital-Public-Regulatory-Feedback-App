@@ -103,23 +103,4 @@ public class UserService {
         // alias for findUserById
         userRepo.findUserById(userId, onSuccess, onFailure);
     }
-
-    // ——— Local-DB helper ———
-
-    /**
-     * Adds a user both locally (via DaoRepository) and remotely.
-     * Useful for onboarding flows.
-     */
-    public void addUserLocallyAndRemotely(UserData user) {
-        // first add to local SQLite/Room
-        DaoRepository<UserData> localRepo =
-                RepositoryFactory.getDaoRepository("accounts", UserData.class);
-        localRepo.add(user);
-
-        // then call Firestore asynchronously
-        userRepo.addUser(user,
-                unused -> Log.d(TAG, "addUser succeeded for ID=" + user.getId()),
-                e -> Log.e(TAG, "addUser failed for ID=" + user.getId(), e)
-        );
-    }
 }

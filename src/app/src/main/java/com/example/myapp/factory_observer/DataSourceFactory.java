@@ -32,6 +32,10 @@ public class DataSourceFactory {
             DataParser<T> parser,
             int initialCount
     ) {
+        if (type == null) {
+            throw new IllegalArgumentException("SourceType cannot be null");
+        }
+
         switch (type) {
             case FILE:
                 return new XmlDataSource<>(context, fileName, parser);
