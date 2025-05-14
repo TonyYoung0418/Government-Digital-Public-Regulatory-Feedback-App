@@ -20,12 +20,13 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 2. [Summary of Individual Contributions](#summary-of-individual-contributions)
 3. [Application Description](#application-description)
 4. [Application UML](#application-uml)
-5. [Application Design and Decisions](#application-design-and-decisions)
-6. [Summary of Known Errors and Bugs](#summary-of-known-errors-and-bugs)
-7. [Testing Summary](#testing-summary)
-8. [Implemented Features](#implemented-features)
-9. [Team Meetings](#team-meetings)
-10. [Conflict Resolution Protocol](#conflict-resolution-protocol)
+5. [Code Design and Decisions](#code-design-and-decisions)
+6. [Parser](#parser)
+7. [Implemented Features](#implemented-features)
+8. [Testing Summary](#testing-summary)
+9. [Summary of Known Errors and Bugs](#summary-of-known-errors-and-bugs)
+10. [Team Management](#team-management)
+11. [Conflict Resolution Protocol](#conflict-resolution-protocol)
 
 ## Administrative
 
@@ -40,13 +41,13 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
 
-| UID        |     Name      |        Role |
-|:-----------|:-------------:|------------:|
-| [u7896083] |  [Feiran Wu]  |    [Editor] |
-| [u7952272] | [Yijia Wang]  |    [Editor] |
-| [u8022117] | [Yixiao Zhao] |    [Editor] |
-| [u7954427] | [ChenXu Yang] |    [Editor] |
-| [u7985777] |  [Zhihao Li]  |    [Editor] |
+| UID        |     Name      |                                       Role |
+|:-----------|:-------------:|-------------------------------------------:|
+| [u7896083] |  [Feiran Wu]  |              [Data Uploader and UI tester] |
+| [u7952272] | [Yijia Wang]  |            [Parser and tokenizer designer] |
+| [u8022117] | [Yixiao Zhao] | [Data Designer, slides and video designer] |
+| [u7954427] | [ChenXu Yang] |            [UI designer and report writer] |
+| [u7985777] |  [Zhihao Li]  |          [LLM designer and backend tester] |
 
 
 ## Summary of Individual Contributions
@@ -66,7 +67,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 *Here is an example: (Note that you should remove the entire section (e.g. "others") if it is not applicable)*
 
-1. **UID1, Name1**  I have 30% contribution, as follows: <br>
+example. **UID1, Name1**  I have 30% contribution, as follows: <br>
   - **Code Contribution in the final App**
     - Feature A1, A2, A3 - class Dummy: [Dummy.java](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java)
     - XYZ Design Pattern -  class AnotherClass: [functionOne()](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43), [function2()](the-URL)
@@ -80,7 +81,185 @@ Note that the core criteria of contribution is based on `code contribution` (the
     - [Report Writing?] [Slides preparation?]*
     - [You are welcome to provide anything that you consider as a contribution to the project or team.] e.g., APK, setups, firebase* <br><br>
 
-2. **UID2, Name2**  I have xx% contribution, as follows: <br>
+1. **UID u7985777, Name Zhihao Li**  I have 20% contribution, as follows: <br>
+- **Code Contribution in the final App**
+    - Feature 
+    1. LLM surprised feature - [Class ChatSystemPrompt, GeminiClient, ILLMClient, Message](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/ai?ref_type=heads), [Class LLMClientFactory](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/factory_observer/LLMClientFactory.java?ref_type=heads), [Class ChatAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/ChatAdapter.java?ref_type=heads), and [Class ChatActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/ChatActivity.java?ref_type=heads)
+    2. Interact-Micro - [Class FeedbackDetailActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/FeedbackDetailActivity.java?ref_type=heads), [Class FeedbackAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackAdapter.java?ref_type=heads)
+
+    - UI Design
+    [Class CommentAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/CommentAdapter.java?ref_type=heads)
+
+- **Code and App Design** 
+    - **Design Patterns**
+      - **Factory & Strategy:** `LLMClientFactory` produces `ILLMClient` instances (e.g. `GeminiClient`), and the `ILLMClient` interface lets you swap LLM back-ends without changing call sites. :contentReference[oaicite:0]{index=0}
+      - **Adapter & Observer:** `ChatAdapter` renders `Message` objects in a `RecyclerView`, while `ChatActivity` observes a `LiveData<List<Message>>` to update the UI on new messages. :contentReference[oaicite:1]{index=1}:contentReference[oaicite:2]{index=2}
+      - **Command & Memento (Like):** The like-button’s click listener encapsulates the “toggle” action, and `SharedPreferences` stores each item’s liked state and count. :contentReference[oaicite:3]{index=3}:contentReference[oaicite:4]{index=4}
+
+    - **Data Structures**
+        - **`List<Message>` & `StringBuilder` **for assembling and storing chat history.
+        - **`JSONObject` / `JSONArray`** for LLM API payloads.
+        - **`List<FeedbackData1>` & primitives** for feedback items, with `boolean` isLiked and `int` likeCount in `SharedPreferences`. :contentReference[oaicite:5]{index=5}
+
+    - **UI Components**
+        - **Chat Screen:**
+            - `activity_chat.xml`: `RecyclerView`, `EditText`, `Send` button; newest messages “stackFromEnd.”
+            - `item_chat_message*.xml`: user vs. AI bubbles with gravity and themed backgrounds.
+        - **Feedback List:**
+            - `item_feedback.xml`: content, timestamp, user, like-count TextViews and a toggle ImageButton.
+            - Detail view (`activity_feedback_detail.xml`) shows full feedback in a `CardView`. :contentReference[oaicite:6]{index=6}
+
+    - **Tools & Frameworks**
+        - Android Studio Layout Editor, RecyclerView + LinearLayoutManager, Material-style drawables, SharedPreferences, LiveData/ViewModel, Toasts, and JSON parsing.
+
+ <br><br>
+
+2. **UID u8022117, Name Yixiao Zhao**  I have 20% contribution, as follows: <br>
+- **Code Contribution in the final App**
+    - Feature
+    1. Data-Profile - [Class Profile_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/Profile_activity.java?ref_type=heads), [Admin_Profile_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/Admin_Profile_activity.java?ref_type=heads), [EditProfileActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/EditProfileActivity.java?ref_type=heads), and [Class UserAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/UserAdapter.java?ref_type=heads)
+    2. Data-Deletion - [Class UserService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/UserService.java?ref_type=heads), [Class FeedbackService only addFeedback() and deleteFeedback()](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads), [Class RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads)
+    3. Privacy-Visibility - [Class PrivateProfileActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/PrivateProfileActivity.java?ref_type=heads)
+- **Code and App Design**
+    - **Services**
+    - `UserService.deleteUser(userId, onSuccess, onFailure)` handles account removal in Firestore.
+    - `FeedbackService.deleteFeedback(feedbackId)` removes an item.
+    - **UI & Flow**
+        - **ProfileActivity**
+            - Shows user info, “Edit”, “Delete”, privacy toggle
+            - Edit → `EditProfileActivity` → `updateUser()`
+            - Delete → confirmation dialog → `deleteUser()` → back to login
+            - Toggle → `setUserPrivacy()` → toast
+        - **AdminProfileActivity**
+            - Same as Profile but for any user
+        - **PrivateProfileActivity**
+            - Placeholder screen when profile is private
+        - **Delete Account**
+            - “Delete” button in `ProfileActivity` → confirmation `AlertDialog`.
+            - On confirm: call `deleteUser()`, then navigate to login/home.
+        - **Delete Feedback**
+            - Delete icon or swipe in feedback list → call `deleteFeedback()`.
+        - **Tools & Frameworks**
+            - RecyclerView + Adapter for feedback list with delete action
+  
+- **Others**: 
+    - Prepare the slides and videos of features. 
+    - Make the local dataset of user, admin, comments, feedbacks and comments for upload to firebase.
+<br><br>
+
+3. **UID u7896083, Name Feiran Wu**  I have 20% contribution, as follows: <br>
+- **Code Contribution in the final App**
+    - Feature 
+    1. DataStream - [Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads)
+    2. LoadShowData - [Package data](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/data?ref_type=heads)
+    3. UI-Test - 
+
+    - Design Pattern Encapsulation
+    1. [Class RepositoryFactory](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/factory_observer/RepositoryFactory.java?ref_type=heads): Creates and manages repository objects for Firestore interactions, supporting singleton (AdminRepository, UserRepository) and generic (DaoRepository) instances.
+    2. [Class DataSourceFactory](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/factory_observer/DataSourceFactory.java?ref_type=heads): Creates DataSource objects for loading and parsing XML data, supporting file-based (XmlDataSource) or streaming (StreamDataSource) modes.
+- **Code and App Design**
+    - Designed and implemented the DataStream module for streaming data loading, leveraging XmlDataSource and StreamDataSource to support on-demand pagination, reducing memory usage and startup time.
+    - Introduced the Factory Pattern (DataSourceFactory) to unify the creation of file-based and stream-based data sources, enhancing system flexibility for future formats (e.g., JSON, network).
+    - Developed the LoadShowData service layer to bind paginated data to the UI via LiveData and a RecyclerView adapter, enabling seamless pagination and automatic UI updates.
+    - Applied Single Responsibility and Observer design principles to separate parsing, loading, and display concerns, improving code maintainability and testability.
+
+4. **UID u7954427, Name Chengxu Yang**  I have 20% contribution, as follows: <br>
+- **Code Contribution in the final App**
+    - Feature 
+    1. LogIn - [Class LoginActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/LoginActivity.java?ref_type=heads)
+    2. Search-Filter - [Class Search_Activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/Search_Activity.java?ref_type=heads), [Class RegulationService only functions getRegulationsByCategories() and searchRegulations()](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads)
+
+    - UI Design
+    1. [Class UserDashboardActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/UserDashboardActivity.java?ref_type=heads)
+    2. [Class AdminDashboardActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AdminDashboardActivity.java?ref_type=heads)
+    3. [Class RegulationsActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/RegulationsActivity.java?ref_type=heads)
+    4. [Class RegulationDetailActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/RegulationDetailActivity.java?ref_type=heads)
+    5. [Class MyFeedback_Activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/MyFeedback_Activity.java?ref_type=heads)
+    6. [Class BrowseActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/BrowseActivity.java?ref_type=heads)
+    7. [Class AddRegulationActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AddRegulationActivity.java?ref_type=heads)
+    8. [Class AdminRegulationAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/AdminRegulationAdapter.java?ref_type=heads)
+    9. [Class RegulationAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/RegulationAdapter.java?ref_type=heads)
+    10. [Class FeedbackDataAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackDataAdapter.java?ref_type=heads)
+
+
+- **Code and App Design**
+  - Login
+    - **Activity:** `LoginActivity` handles email/password input, validates fields, invokes `AuthService.login()`, stores `user_id`, `is_admin`, `user_name` in `SharedPreferences`, and routes to `UserDashboardActivity` or `AdminDashboardActivity`. :contentReference[oaicite:0]{index=0}:contentReference[oaicite:1]{index=1}
+    - **UI:** `login_activity.xml` with two `EditText`, a `Button`, and error/toast feedback.
+
+  - Search & Filter
+    - **Activity:** `Search_Activity` uses an `EditText` for text search and `ChipGroup` for category filters; listens to text changes and chip toggles, calls `RegulationService.searchRegulations()`, and updates a `RecyclerView` via `RegulationAdapter`. :contentReference[oaicite:2]{index=2}:contentReference[oaicite:3]{index=3}
+    - **UI:** `activity_search.xml` with `Toolbar`, `RecyclerView`, `ChipGroup`, and clear buttons.
+
+  - Front-end Screens
+  - User Dashboard:
+      - Cards for Profile, My Feedback, Browse, Search and AI Chat button.
+      - Reads `user_id` from `SharedPreferences`; click listeners start respective activities.
+  - Admin Dashboard:
+      - Similar cards plus a `BarChart` summarizing feedback per regulation.
+      - Uses `FeedbackService` & `RegulationService` to fetch data and MPAndroidChart for visualization.
+  - Browse:
+      - Category icons navigate to `RegulationsActivity` with category ID.
+  - Regulations List:
+      - Fetches all regs via `RegulationService.getAllRegulations()`, filters by category, binds to `RecyclerView`.
+  - Regulation Detail:
+      - Displays reg info and feedback list; uses `FeedbackService` + LiveData; allows submitting new feedback.
+  - My Feedback:
+      - Lists current-user feedback via `FeedbackService.getAllFeedbackByOneUser()`.
+  - Add Regulation:
+      - Form to input ID/name/category/content; computes new ID, calls `RegulationService.addRegulation()`.
+  - RegulationAdapter
+      - Binds `RegulationData` to `item_regulation.xml` in a `RecyclerView`, handles taps to open details.
+  - AdminRegulationAdapter  
+      - Binds `RegulationData` to `item_admin_regulation.xml`, adds edit/delete buttons with confirmation dialogs via listener callbacks.
+  - FeedbackDataAdapter  
+      - Uses a `BaseAdapter` to bind `FeedbackData1` to `list_item.xml`, supports inline edit and delete through `AlertDialog`.
+
+- **Others**:
+    - Write the report of Application Description, Code Design and Decisions, Implemented Features, and Surprise Feature
+
+
+5. **UID u7952272, Name Yijia Wang**  I have 20% contribution, as follows: <br>
+- **Code Contribution in the final App**
+    - Feature
+    1. Search - [package parser](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/parser?ref_type=heads), [package search](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/search?ref_type=heads)
+    2. Data-Graphical - [Class ChartDetailActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/ChartDetailActivity.java?ref_type=heads)
+
+    - UI Design
+    1. [Class UserSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/UserSearchActivity.java?ref_type=heads)
+    2. [Class FeedbackSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/FeedbackSearchActivity.java?ref_type=heads)
+    3. [AdminRegulationSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AdminRegulationSearchActivity.java?ref_type=heads)
+
+- **Code and App Design**
+    - all parsing and tokenizing design are all located in [Parser](#parser)
+    - Data-Graphical
+      **`ChartDetailActivity.java`** loads feedback & regulation lists via `FeedbackService` and `RegulationService`, builds a map of feedback counts per regulation, then feeds `BarEntry` + labels into an MPAndroidChart `HorizontalBarChart`. 
+      **`loadChart()`**:
+      1. Fetch all `FeedbackData1` and `RegulationData`.
+      2. Tally counts in `Map<Integer,Integer> feedbackCount`.
+      3. Build `List<BarEntry>` & `List<String>` for chart data.
+      4. Configure `BarDataSet`, disable value labels, set bar width.
+      5. Customize X-axis (position, rotation, `IndexAxisValueFormatter`) and disable right axis.
+      6. Animate and invalidate chart.
+    - **UI**
+      - `activity_chart_detail.xml` hosts a full-screen `HorizontalBarChart` with toolbar back arrow.
+        - Single-tap → zoom in; double-tap → zoom out (via `OnChartGestureListener`).
+        - “I” / “O” keys also control zoom
+      - UserSearchActivity (`activity_user_search.xml`)
+        - EditText + Clear button for dynamic text search.
+        - RecyclerView with `UserAdapter`; `TextView` hint for no matches.
+        - TextWatcher filters via `UserDataSearcher`, adapter updates in real time.
+      - FeedbackSearchActivity (`activity_feedback_search.xml`)
+          - EditText + Clear for delayed search (500 ms).
+          - ListView with `FeedbackDataAdapter`; hides edit/delete for search mode.
+          - `Handler` + `Runnable` for debounce; `FeedbackSearcher` filters list.
+      - AdminRegulationSearchActivity (`activity_admin_regulation_search.xml`)
+          - Toolbar, EditText, Clear, Add button.
+          - RecyclerView with `AdminRegulationAdapter` supporting item click, edit, delete (confirmation dialog).
+          - TextWatcher filters via `RegulationDataSearcher`.
+- **Others**: (only if significant and significantly different from an "average contribution")
+    - [You are welcome to provide anything that you consider as a contribution to the project or team.] e.g., APK, setups, firebase* <br><br>
+
   - ...
 
 
@@ -189,13 +368,7 @@ This is an important section of your report and should include all technical dec
 <hr>
 
 ### Data Structures
-
-*[What data structures did your team utilise? Where and why?]*
-
-Here is a partial (short) example for the subsection `Data Structures`:*
-
-*I used the following data structures in my project:*
-
+*We used the following data structures in my project:*
 
 ### 1. AVL Tree
 
@@ -220,8 +393,6 @@ Used as a local, ordered cache for Firestore collections (such as regulations, f
     - B-trees are optimized for block-oriented secondary storage (disk pages). They reduce disk I/O by packing multiple keys per node.
     - In an in-memory context, B-tree node overhead and pointer management outweigh benefits. Pointer chasing in memory favors binary trees.
 
----
-
 ### 2. HashMap (Bi-Directional)
 
 **Objective:**  
@@ -240,7 +411,6 @@ Used for category ID ↔ category name mapping to support filtering, display, an
 - **List or ArrayList of pairs:** Requires O(n) search for ID or name lookups.
 - **Enum with switch statements:** Harder to maintain and extend, not data-driven.
 - **TreeMap:** O(log n) lookups, slightly slower for our small fixed set of categories.
----
 
 ### 3. CopyOnWriteArrayList
 
@@ -258,8 +428,6 @@ Stores feedback listeners and ensures thread-safe add/remove operations.
 - **SynchronizedList (Collections.synchronizedList):** Requires external synchronization during iteration, more error-prone.
 - **ConcurrentLinkedQueue:** Queue semantics not needed; ordering and random removal harder.
 
----
-
 ### 4. SharedPreferences
 
 **Objective:**  
@@ -275,7 +443,6 @@ Stores lightweight local data such as login session and per-feedback like status
 
 **Why not alternatives?**
 - **File storage (JSON/XML):** Manual parsing, no built-in change notifications.
----
 
 ### 5. ArrayList / List<T>
 
@@ -288,7 +455,6 @@ Used for ordered UI display data such as feedback and comment lists.
 
 **Why not alternatives?**
 - **LinkedList:** Higher memory overhead and poor cache locality; random access is O(n).
----
 
 <hr>
 
@@ -308,8 +474,6 @@ Ensures services like `AuthService`, `UserRepository`, and `AdminService` are gl
 - Centralizes configuration and state
 - Saves memory in Android's limited resource environment
 
----
-
 ### 2. Factory Pattern
 
 **Objective:**  
@@ -321,8 +485,6 @@ Abstracts the creation of different types of repositories and hides generic comp
 **Reasons:**
 - Promotes extensibility (adding new types requires minimal change)
 - Improves readability by simplifying client code
-
----
 
 ### 3. Observer Pattern
 
@@ -337,8 +499,6 @@ Automatically updates the UI when feedback or other data changes.
 - Seamlessly binds data to lifecycle-aware components
 - Eliminates the need for manual polling
 
----
-
 ### 4. MVC Architecture
 
 **Objective:**  
@@ -349,7 +509,6 @@ Separates the data (Model), UI (View), and logic (ViewModel/Service) layers.
 - Easier to test individual components
 - Aligns with Android Jetpack architecture guidelines
 
----
 <hr>
 
 ### Parser
@@ -599,7 +758,7 @@ Feature Category: Greater Data Usage, Handling and Sophistication <br>
 
    <br><br>
 3. [Data-Deletion] Deletion functionality is implemented for both admin and user roles. Admin users can delete regulations directly from the admin interface using AVL tree operations to maintain consistency. Regular users can delete their own feedback items from their profile or feedback list. (medium)
-    * Code: [Class RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads), [Class AdminService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/AdminService.java?ref_type=heads),[Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads), and [Class AVLTree](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/util/AVLTree.java?ref_type=heads)
+    * Code: [Class RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads), [Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads), and [Class AVLTree](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/util/AVLTree.java?ref_type=heads)
     * Description of your implementation:Deletion is implemented via service-layer methods that update both local AVL trees and Firestore. In the admin panel, RegulationService.deleteRegulation() is used to remove a regulation from both memory and persistent storage. In the user interface, feedback items can be deleted through FeedbackService.deleteFeedback(), which synchronizes deletions to Firestore and removes the entry from the local in-order list. This ensures that user and admin deletions are consistent and efficient across app sessions.
      <br><br>
 
@@ -723,4 +882,66 @@ This shall include an agreed procedure for situations including (but not limited
 - A member is unreachable (didn't respond messages in your agreed communication channels and emails in two days).
 - The team have different understandings toward the requirement of the assignment.
 
+
+1. Purpose & Scope
+This protocol defines a standardized process for our 6–8-week project team to identify, discuss, and resolve conflicts, ensuring:
+- Rapid consensus
+- Minimized project risk
+- Clear contingency plans for unforeseen events (illness, delays, communication breakdowns, etc.)
+
+2. Communication Channels & Frequency
+2.1 Primary Channels
+- **Instant Messaging:** WeChat
+- **Email:** Archive all key decisions and documents
+- **Weekly Sync:** 1× per week to review progress and assign tasks
+2.2 Response Expectations
+- **Instant Messages:** within 30 minutes
+- **Emails:** within 2 hours
+- **Emergencies:** phone or voice call immediately
+
+3. Conflict Identification & Reporting
+   Any member noticing one of the following must @everyone in the team chat immediately:
+    - Task overdue
+    - Critical dependency at risk
+    - Severe disagreement on requirements or implementation
+    - Member unresponsive for 1 hour
+
+4. Decision & Consensus Process<br>
+   4.1 **Gather Information**
+    - Who, when, what happened
+    - Impact on milestones, quality, risk
+
+   4.2 **Team Discussion** (≤ 30 minutes)
+    - Each stakeholder speaks (≤ 3 minutes each)
+    - PM or Scrum Master records key points
+
+   4.3 **Generate Options**
+    - List ≥ 2 feasible solutions
+    - Compare pros, cons, and schedule impact
+
+   4.4 **Vote & Decide**
+    - **Unanimous:** 100 % agree → implement
+    - **Otherwise:** simple majority (≥ 60 %)
+
+   4.5 **Execute & Track**
+    - Assign owner and deadline
+    - Report status at next weekly sync
+
+5. Typical Contingency Scenarios
+
+| Scenario                                         | Resolution                                                                                                      |
+|--------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| **1. Member sick in final week**                 | - Reassign tasks among team                                                                                     |
+| **2. Task incomplete 48 h before checkpoint**    | - Team reminds 48 h before check point<br>- If still pending, other members “take over” remaining work          |
+| **3. Member unresponsive for ≥ half day**        | - Attempt phone/text contact<br>- If no reply within 24 h, redistribute their tasks; announce in weekly meeting |
+| **4. Different interpretations of requirements** | - Hold Meeting for Requirements Clarification <br>- Update our app requirements                                 |
+
+6. Risk Mitigation & Contingency Plans
+- **Buffer Time:** 1–2 days before each milestone for unexpected delays
+- **Documentation:** Keep code, designs, tests up-to-date in shared repo
+
+7. Retrospective & Continuous Improvement<br>
+   After project completion, the team will:<br>
+   7.1 Review all conflict events and outcomes<br>
+   7.2 Document lessons learned
 
