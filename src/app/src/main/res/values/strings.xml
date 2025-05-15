@@ -4,5 +4,5 @@
     -->
 <resources>
     <!-- Application name shown on launcher or title bar -->
-    <string name="app_name">myapp</string>
+    <string name="app_name">myDigitalFeedback</string>
 </resources>

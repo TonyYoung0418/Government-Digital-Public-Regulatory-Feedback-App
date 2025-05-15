@@ -18,7 +18,7 @@ android {
     defaultConfig {
         // Application identifiers and versioning
         applicationId = "com.example.myapp"
-        minSdk = 35
+        minSdk = 31
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
