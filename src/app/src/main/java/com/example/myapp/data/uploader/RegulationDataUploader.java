@@ -24,7 +24,7 @@ import java.util.Map;
 /**
  * Uploads RegulationData from JSON (in raw resources) to FireStore using the "regulations" collection.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class RegulationDataUploader {
     private static final String TAG = "RegulationDataUploader";

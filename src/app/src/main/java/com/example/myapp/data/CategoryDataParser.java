@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Parses an XML element into a CategoryData object, used for displaying category info in the app.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class CategoryDataParser implements DataParser<CategoryData> {
 

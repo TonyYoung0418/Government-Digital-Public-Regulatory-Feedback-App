@@ -14,7 +14,7 @@ import java.util.List;
  *
  * @param <T> type of data extending DataItem
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class DaoRepository<T extends DataItem> {
     private final String collectionName;

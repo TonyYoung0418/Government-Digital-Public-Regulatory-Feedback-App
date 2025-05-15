@@ -13,7 +13,7 @@ import java.util.Date;
  * Parses an XML element into a FeedbackData1 instance,
  * including conversion of ISO 8601 timestamps to Firebase Timestamp.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class FeedbackData1Parser implements DataParser<FeedbackData1> {
 

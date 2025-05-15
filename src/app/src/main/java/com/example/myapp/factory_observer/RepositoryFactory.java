@@ -10,7 +10,7 @@ import com.example.myapp.repository.UserRepository;
 /**
  * Factory for returning singleton repository instances used across the app.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public final class RepositoryFactory {
 

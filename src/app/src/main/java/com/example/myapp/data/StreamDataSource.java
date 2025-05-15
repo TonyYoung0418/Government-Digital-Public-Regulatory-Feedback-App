@@ -11,7 +11,7 @@ import com.example.myapp.model.DataItem;
  *
  * @param <T> Type of data extending DataItem
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class StreamDataSource<T extends DataItem> implements DataSource<T> {
 

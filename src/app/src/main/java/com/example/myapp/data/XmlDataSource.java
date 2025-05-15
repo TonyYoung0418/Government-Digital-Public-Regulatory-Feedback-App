@@ -18,7 +18,7 @@ import com.example.myapp.model.DataItem;
  *
  * @param <T> Type extending DataItem
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class XmlDataSource<T extends DataItem> implements DataSource<T> {
 

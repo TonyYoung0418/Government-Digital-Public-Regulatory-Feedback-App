@@ -20,7 +20,7 @@ import java.util.Map;
  * Repository class for managing User documents in FireStore.
  * IDs must be in the range [10010, 19999].
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class UserRepository {
     private static final int MIN_ID = 10010;

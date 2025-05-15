@@ -21,7 +21,7 @@ import java.util.Map;
 /**
  * Uploads CommentData from XML to FireStore using the "comments" collection.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class CommentDataUploader {
     private static final String TAG = "CommentDataUploader";

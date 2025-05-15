@@ -9,7 +9,7 @@ import com.example.myapp.ai.ILLMClient;
  * Factory class for creating the singleton instance of a large language model (LLM) client.
  * The client uses the Gemini API and is configured with an API key.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class LLMClientFactory {
 

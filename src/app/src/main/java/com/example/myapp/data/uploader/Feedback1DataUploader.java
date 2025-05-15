@@ -21,7 +21,7 @@ import java.util.Map;
 /**
  * Uploads FeedbackData1 records from XML to FireStore under the "feedbackT" collection.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class Feedback1DataUploader {
     private static final String TAG = "FeedbackData1Uploader";

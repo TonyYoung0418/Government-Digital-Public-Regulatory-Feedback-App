@@ -6,7 +6,7 @@ import com.example.myapp.model.AccountData;
 /**
  * Parses an XML element into an AccountData object, extracting fields such as ID, name, email, and password.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class AccountDataParser implements DataParser<AccountData> {
 

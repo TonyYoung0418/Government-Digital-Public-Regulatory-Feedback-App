@@ -21,7 +21,7 @@ import java.util.Map;
 /**
  * Uploads UserData from XML to FireStore using the "accounts" collection.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class UserDataUploader {
     private static final String TAG = "UserDataUploader";

@@ -16,7 +16,7 @@ import com.example.myapp.data.uploader.UserDataUploader;
  * Handles the uploading of sample XML and JSON data into Firestore upon first launch.
  * Uses SharedPreferences to track upload status.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class UploadManager {
     private static final String PREFS_NAME   = "app_prefs";
