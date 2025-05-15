@@ -337,17 +337,27 @@ In feedback and comment sections, the author's username is shown. Tapping on it 
 
 Once logged in as an admin, the dashboard provides access to four primary modules, along with a regulation feedback chart:
 
+![img_10.png](img_10.png)
+
 1. **Feedback**  
    Allows admins to search and manage all user-submitted feedback. Feedback can be searched using keywords, usernames, or other suggested filters displayed in the search bar.
+
+![img_12.png](img_12.png)
 
 2. **Regulations**  
    Enables browsing and management of all regulations. Admins can search regulations by title, category (e.g., Health, Education, Work), or keywords, with helpful prompts provided for effective searching.
 
+![img_13.png](img_13.png)
+
 3. **Search (Find User)**  
    Lets admins search for users using criteria such as username, user ID, or email. Search suggestions and placeholders guide efficient user lookup.
 
+![img_14.png](img_14.png)
+
 4. **Feedback Chart**  
    A visual chart at the top of the dashboard displays the number of feedback entries for each regulation, helping admins monitor engagement across categories.
+
+![img_15.png](img_15.png)![img_16.png](img_16.png)
 
 **Interactive Features:**
 
