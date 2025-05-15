@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Data Access Object (DAO) for querying and inserting chat messages.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 @Dao
 public interface ChatMessageDao {

@@ -10,7 +10,7 @@
  *   <li>Binding the message text to the TextView in each ViewHolder</li>
  * </ul>
  *
- * @author
+ * @author Zhihao Li (u7985777)
  */
 package com.example.myapp.view.adapter;
 
