@@ -931,11 +931,15 @@ Types of tests and descriptions:
 *Here is an example:*
 
 1. *Bug 1:*
-    - *A space bar (' ') in the sign in email will crash the application.*
-    - ...
+    - *In our current Espresso UI tests, we’re using fake services by adding mock implementations in the 
+   androidTest source set that override the real ones. To make the override work, 
+   the fake classes must have exactly the same names, but this then breaks the integration tests also 
+   located in androidTest. In order to run the integration tests, we have to delete the[package service](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/service?ref_type=heads)
+   and the [package activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/view/activity?ref_type=heads) from the androidTest folder; conversely, to run the Espresso UI tests we must remove [package integrationTest](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/integrationTest?ref_type=heads). This bug was caused by team members not understanding the overlap in responsibilities when dividing up the work, which led to these dependency conflicts.
+
 
 2. *Bug 2:*
-3. ...
+
 
 <br> <hr>
 
