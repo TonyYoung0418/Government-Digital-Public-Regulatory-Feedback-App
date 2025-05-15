@@ -1,4 +1,4 @@
-# [G16 - Team Name] Report
+# [G16 - My Digital Feedback] Report
 
 ## Table of Contents
 
@@ -30,7 +30,7 @@ The key area(s) of responsibilities for each member
 | UID        |     Name      |                                       Role |
 |:-----------|:-------------:|-------------------------------------------:|
 | [u7896083] |  [Feiran Wu]  |              [Data Uploader and UI tester] |
-| [u7952272] | [Yijia Wang]  |            [Parser and tokenizer designer] |
+| [u7952272] | [Yijia Wang]  |        [UI, Parser and tokenizer designer] |
 | [u8022117] | [Yixiao Zhao] | [Data Designer, slides and video designer] |
 | [u7954427] | [ChenXu Yang] |            [UI designer and report writer] |
 | [u7985777] |  [Zhihao Li]  |          [LLM designer and backend tester] |
@@ -139,7 +139,7 @@ Specific details of individual contribution of each member to the project.
   
 - **Others**: 
     - Prepare the slides and videos of features. 
-    - Make the local dataset of user, admin, comments, feedbacks and comments for upload to firebase.
+    - Create the local datasets of general user, admin, comments, feedbacks and comments for upload to firebase.
 <br><br>
 
 3. **UID u7896083, Name Feiran Wu**  I have 20% contribution, as follows: <br>
@@ -231,7 +231,7 @@ Specific details of individual contribution of each member to the project.
       - Uses a `BaseAdapter` to bind `FeedbackData1` to `list_item.xml`, supports inline edit and delete through `AlertDialog`.
 
 - **Others**:
-    - Write the report of Application Description, Code Design and Decisions, Implemented Features, and Surprise Feature
+    - Write the parts of Application Description, Code Design and Decisions, Implemented Features, and Surprise Feature in the report.
 
 
 5. **UID u7952272, Name Yijia Wang**  I have 20% contribution, as follows: <br>
@@ -288,6 +288,8 @@ Specific details of individual contribution of each member to the project.
           - Toolbar, EditText, Clear, Add button.
           - RecyclerView with `AdminRegulationAdapter` supporting item click, edit, delete (confirmation dialog).
           - TextWatcher filters via `RegulationDataSearcher`.
+- **Others**:
+    - Design the grammar and write the Parser part in the report.
 
 
 ## Application Description
@@ -355,7 +357,7 @@ Once logged in as an admin, the dashboard provides access to four primary module
 ![img_14.png](img_14.png)
 
 4. **Feedback Chart**  
-   A visual chart at the top of the dashboard displays the number of feedback entries for each regulation, helping admins monitor engagement across categories.
+   A visual chart at the bottom of the admin dashboard displays the number of feedback entries for each regulation, helping admins monitor engagement across each regulations.
 
 ![img_15.png](img_15.png)![img_16.png](img_16.png)
 
@@ -382,7 +384,7 @@ Current methods for collecting public feedback on regulations often suffer from 
 
 ###  Target Users
 
-- **General Public**: Citizens interested in browsing and responding to social, legal, and community regulations.
+- **The General Public**: Citizens interested in browsing and responding to social, legal, and community regulations.
 - **Administrators**: Government staff responsible for reviewing feedback, managing regulations, and communicating with users.
 
 ---
@@ -390,29 +392,30 @@ Current methods for collecting public feedback on regulations often suffer from 
 ###  General User Examples
 
 **Example 1: Ms. Chen wants to provide feedback on a recent health policy.**
-- She logs in with her email;
-- Browses the “Health” category and opens a regulation;
+- She logs in the user dashboard using her email and password;
+- She finds the “Health” category under **Regulations**, enter and opens a recent regulation;
 - Submits her feedback using the provided form;
 - She can later edit or delete it in **My Feedback**;
 - Other users can like or comment on her feedback.
 
 **Example 2: Mr. Wang sees an interesting comment and wants to view the user’s profile.**
-- If the profile is public, he is redirected to the profile page;
-- If the profile is private, access is denied with a message.
+- If the profile is public, he is redirected to the profile page after clicking;
+- If the profile is private, access is denied with a prompt message.
 
 ---
 
 ###  Admin Examples
 
 **Example 3: Admin Mr. Liu wants to moderate feedback on a regulation.**
-- Logs into the admin dashboard;
-- Searches for the regulation by title or ID;
-- Views feedback and responds to relevant comments;
+- He logs into the admin dashboard using his email and password;
+- Searches for the regulation by title or ID under **Regulations**;
+- Views feedback and responds under that regulation to relevant comments;
 - Can delete inappropriate feedback if necessary.
 
 **Example 4: Admin Ms. Zhang wants to review a user's full profile.**
-- Uses the ID search function to locate the user;
-- Regardless of privacy setting, the profile is shown;
+- She logs into the admin dashboard using her email and password;
+- Enters the **Search** module and use the ID or name search to locate the user;
+- Regardless of privacy setting, the profile will always be shown since Ms. Zhang is an Admin;
 - She can review all submitted feedback and comments.
 
 
@@ -599,7 +602,7 @@ Grammar:
 
 *[Where do you use tokenisers and parsers? How are they built? What are the advantages of the designs?]*
 
-We implement a Tokenizer and Parser under parser package to convert raw user queries into normalized command strings,
+The team implement a Tokenizer and Parser under parser package to convert raw user queries into normalized command strings,
 which are then used by data searchers classes under search package to filter records.
 This modular approach supports robust and user-friendly searching for both admins and users port across regulations,
 user profiles, and feedback entries to search results.
@@ -610,7 +613,7 @@ Code: [Class Token](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/
 Code: [Class TokenType](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/TokenType.java?ref_type=heads)
 Code: [Class Tokenizer](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/Tokenizer.java?ref_type=heads)
 
-Our 'Tokenizer' Design:
+The 'Tokenizer' Design:
 The Tokenizer breaks input into categorized tokens such as SEARCH, FIELD, COLLECTION, VALUE, QUOTED_VALUE, etc.
 It handles:
 - Plural normalization for terms like "users", "user", or "regulations" and "regulation".
@@ -619,7 +622,7 @@ It handles:
 - All to lower case search with no ambiguity
 - Greetings for AI
 
-Our 'Parser' Design:
+The 'Parser' Design:
 The Parser consumes these tokens and outputs a command string in a consistent format allowing user to search:
 e.g.
 - search users by name james or id 10003
@@ -703,7 +706,7 @@ Consistency: Unified output ensures all searchers interpret commands uniformly.
       Use double or single quotes around multi-word values (e.g., "James Smith" or 'James Smith') <br>
       You can use 'and' or 'or' to combine multiple conditions. <br>
       <br>
-    - Valid Collections: <br>
+    - Valid Collections ('s' is important): <br>
       users <br>
       regulation / regulations <br>
       feedback / feedbacks <br>
@@ -713,7 +716,7 @@ Consistency: Unified output ensures all searchers interpret commands uniformly.
         - regulation: id, name, content, category <br>
         - feedback: id, content, userid, regulationid <br>
           <br>
-    - Examples Single Search ('AND' or 'OR'): 
+    - Examples Single Search ('AND' or 'OR')(Can be copied and pasted directly into the corresponding search for testing):
       1. search users by name James 
       2. search users by name "James Smith" and email user@example.com 
       3. search users by id 10002 or name James Williams 
@@ -724,7 +727,7 @@ Consistency: Unified output ensures all searchers interpret commands uniformly.
       8. search feedbacks by userid 10095 and regulationid 20039 
       9. search feedbacks by content "public schools" or id 100002 <br>
          <br>
-    - Examples Multi Search ('AND' and 'OR'): 
+    - Examples Multi Search ('AND' and 'OR')(Can be copied and pasted directly into the corresponding search for testing): 
       1. search users by name james smith or name joshua davis and id 10000 <br>
       2. search users by email comp or email ad and id 10009 <br>
       3. search regulations by category health or id 20001 and name parental <br>
@@ -853,10 +856,12 @@ Consistency: Unified output ensures all searchers interpret commands uniformly.
    <br>
 
 ### Custom Features
-Feature Category: Search-related features <br>
-1. [Search-Filter]. The search interface allows users to filter regulations by typing keywords and selecting from six category chips (e.g., Health, Education, Work). Each chip corresponds to a regulation category, and multiple chips can be selected at once. When filters are applied, the app queries local data and dynamically updates the result list to match the search text and selected categories.(easy)
-   * Code: [Class RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads)
-   * Description of your implementation: The regulation filtering feature is implemented in RegulationService using a local AVL tree synchronized with Firestore. When a user enters a keyword and selects one or more categories, the app calls RegulationService.searchRegulations(Set<Integer> categoryIds, String searchQuery). This method filters in-memory regulation data by matching both the selected category IDs and text input (applied to regulation name or ID). Filtered results are then displayed using RegulationAdapter, supporting fast, real-time updates without network calls.
+Feature Category: Greater Data Usage, Handling and Sophistication <br>
+1. [Data-Graphical]. The data visualization interface provides a graphical summary of user feedback activity categorized by regulation in admins' dashboard and an individual page. Using a horizontal bar charts layout, connected to the firebase, users (admins) can view aggregated counts of feedback submissions per regulation or category in real time. Each bar represents one regulation or topic, with its length proportional to the number of feedback items associated with it. Press 'I' or 'O' key on keyboard allows users to zoom in and zoom out for information, offering an interactive exploration of feedback trends. This visualization helps identify which regulations are generating the most public response and also checking the changes of counts intuitively when feedback are sent. (hard).
+   * Code: [Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads) and [Class RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads) and [Class ChartDetailActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/ChartDetailActivity.java?ref_type=heads) and [AdminDashboardActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AdminDashboardActivity.java?ref_type=heads) and [XML activity_chart_detail](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_chart_detail.xml?ref_type=heads)
+   and [XML activity_admin_dashboard](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_admin_dashboard.xml?ref_type=heads)
+   * Description of your implementation: The data graphical report feature is implemented using MPAndroidChart in the ChartDetailActivity, populated with data via FeedbackService and RegulationService. After collecting feedback records, the app groups them by regulation ID or category and counts the number of occurrences from database. These counts are then passed to a BarDataSet and rendered inside a HorizontalBarChart. User interaction is handled through chart listeners with keys to provide zooming behaviour on bar tap. This feature enhances user insight by transforming useful raw data in the app into visual analytics, enabling better administrative decision-making and engagement tracking with high interactivity.
+
    <br><br>
 
 Feature Category: Greater Data Usage, Handling and Sophistication <br>
@@ -865,32 +870,36 @@ Feature Category: Greater Data Usage, Handling and Sophistication <br>
     * Description of your implementation: User profile data is managed through UserService, which provides getUserProfile(), findUserById(), and updateUser() to interact with Firestore. The Profile_activity loads profile data from Firestore and displays fields such as name, email, phone, and introduction. Editable fields can be changed through a dedicated edit interface and saved using updateUser(). Profile privacy is handled using setUserPrivacy(), which updates the profile_is_private field in Firestore. A system-generated avatar is mapped from user ID and shown in a fixed layout, ensuring it cannot be edited by users.
 
    <br><br>
+
+Feature Category: Greater Data Usage, Handling and Sophistication <br>
 3. [Data-Deletion] Deletion functionality is implemented for both admin and user roles. Admin users can delete regulations directly from the admin interface using AVL tree operations to maintain consistency. Regular users can delete their own feedback items from their profile or feedback list. (medium)
     * Code: [Class RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads), [Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads), and [Class AVLTree](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/util/AVLTree.java?ref_type=heads)
     * Description of your implementation:Deletion is implemented via service-layer methods that update both local AVL trees and Firestore. In the admin panel, RegulationService.deleteRegulation() is used to remove a regulation from both memory and persistent storage. In the user interface, feedback items can be deleted through FeedbackService.deleteFeedback(), which synchronizes deletions to Firestore and removes the entry from the local in-order list. This ensures that user and admin deletions are consistent and efficient across app sessions.
-     <br><br>
+   
+   <br><br>
 
 Feature Category: User Interactivity <br>
 4. [Interact-Micro] Users can like feedback and comments. The liked state and like count are stored in SharedPreferences, enabling real-time UI updates. However, since the data is only stored locally, likes are not preserved across sessions or different devices. (easy)
    * Code: [Class FeedbackAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackAdapter.java?ref_type=heads)
    * Description of your implementation: The like system is implemented entirely client-side for both feedback and comment objects. In FeedbackAdapter, each item’s like state is stored using SharedPreferences with a key prefix system (liked_{id} and count_{id}). When a like button is tapped, the new state and count are saved locally and reflected immediately in the UI. The data is not uploaded to Firestore, so likes are reset on logout or reinstall. This design provides immediate responsiveness but intentionally limits persistence for simplicity.
-    <br><br>
+   
+   <br><br>
 
 Feature Category: Privacy <br>
-5. [Privacy-Visibility] Users can toggle their profile visibility using a switch on their profile page. If set to private, the user's feedback and comments become invisible to other users but remain accessible to admin users. Attempts to view private profiles redirect to a separate "Private Profile" screen.
+5. [Privacy-Visibility] Users can toggle their profile visibility using a switch on their profile page. If set to private, the user's feedback and comments become invisible to other users but remain accessible to admin users. Attempts to view private profiles redirect to a separate "Private Profile" screen. (easy)
    * Code: [Class PrivateProfileActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/PrivateProfileActivity.java?ref_type=heads), and [Class UserService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/UserService.java?ref_type=heads)
    * Description of your implementation: User privacy is toggled via a switch in Profile_activity, calling UserService.setUserPrivacy() to update a boolean field in Firestore. When another user attempts to view a profile, the app checks the isProfileIsPrivate flag via getUserProfile(). If the profile is private, the user is redirected to PrivateProfileActivity which displays a restricted access notice. Admins, however, can bypass this restriction via UserService.getUserProfile() to ensure full moderation access. This logic maintains a balance between user control and administrative oversight.
 
-     <br><br>
+   <br><br>
 <hr>
 
 ### Surprise Feature
 
 1. Modularity and Replaceability <br>
-We implemented modularity and replaceability for the LLM module using the factory pattern. The `ILLMClient` interface abstracts LLM interaction behavior, while `LLMClientFactory` creates instances, currently returning `GeminiClient`. This design conceals implementation details, enabling seamless switching to other LLM services (e.g., `HuggingFaceClient`) by adding new client classes without altering core logic. This approach enhances code flexibility and maintainability, meeting the client’s replaceability needs.
+The team implemented modularity and replaceability for the LLM module using the factory pattern. The `ILLMClient` interface abstracts LLM interaction behavior, while `LLMClientFactory` creates instances, currently returning `GeminiClient`. This design conceals implementation details, enabling seamless switching to other LLM services (e.g., `HuggingFaceClient`) by adding new client classes without altering core logic. This approach enhances code flexibility and maintainability, meeting the client’s replaceability needs.
 
 2. Software License Selection <br>
-We selected the MIT License for its simplicity and permissiveness, ideal for integrating third-party LLM services (e.g., Gemini API) and handling public data. MIT permits free use, modification, and distribution with only a copyright notice, aligning with the openness of free Hugging Face models.  
+The team selected the MIT License for its simplicity and permissiveness, ideal for integrating third-party LLM services (e.g., Gemini API) and handling public data. MIT permits free use, modification, and distribution with only a copyright notice, aligning with the openness of free Hugging Face models.  
 In our Gov App, public data (e.g., regulations) is processed via LLM outputs, and MIT supports public service use without mandating open-sourcing modifications, fitting government transparency goals. Third-party terms (e.g., API key confidentiality) are respected, as MIT’s flexibility accommodates compliance while allowing distribution. Unlike GPL, MIT avoids forcing open-source dependencies; compared to Apache, it’s simpler, reducing legal complexity. Thus, MIT balances openness, compliance, and project needs effectively.
 
 3. Ethical Considerations <br>
@@ -1026,15 +1035,18 @@ Types of tests and descriptions:
 1. *Bug 1:*
     - In our current Espresso UI tests, we’re using fake services by adding mock implementations in the 
    androidTest source set that override the real ones. 
-    - To make the override work, the fake classes must have exactly the same names, but this then breaks the integration tests also 
+    - To make the override work, the fake classes must have exactly the same names, but this would then break the integration tests also 
    located in androidTest. 
     - In order to run the integration tests, we have to delete the[package service](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/service?ref_type=heads)
    and the [package activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/view/activity?ref_type=heads) from the androidTest folder. To run the Espresso UI tests we must remove [package integrationTest](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/integrationTest?ref_type=heads). This bug was caused by team members not understanding the overlap in responsibilities when dividing up the work, which led to these dependency conflicts.
 
-
 2. *Bug 2:*
     - When searching for regulations, we can only enter your search text first and then apply filters — or use one or the other on its own. we cannot apply a filter first and then enter your search text.
+    - If an extremely complex search occur, for example, a search sequence contains 2 'AND' and 2 'OR' logic or even more would lead to no search outcome. This means there are still improvements space available for our parser and tokenizer design apart from basic search.
 
+3. *Bug 3:*
+    - When user is being searched, sometimes the profile image might be changing, happens only with a single outcome search (e.g. Search only James Smith, James Smith's profile image might be changing to another one). 
+   It will not lead to any serious consequences (All the profile images presented well), only impacting on aesthetics.
 <br> <hr>
 
 
@@ -1123,8 +1135,8 @@ This protocol defines a standardized process for our 6–8-week project team to 
 
 | Scenario                                         | Resolution                                                                                                      |
 |--------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| **1. Member sick in final week**                 | - Reassign tasks among team                                                                                     |
-| **2. Task incomplete 48 h before checkpoint**    | - Team reminds 48 h before check point<br>- If still pending, other members “take over” remaining work          |
+| **1. Member sick in final week**                 | - Conduct team discussion immediately and reassign tasks among team reasonably                                  |
+| **2. Task incomplete 48 h before checkpoint**    | - Team reminds 48 h before check point<br>- If still pending, other members “take over” the remaining work      |
 | **3. Member unresponsive for ≥ half day**        | - Attempt phone/text contact<br>- If no reply within 24 h, redistribute their tasks; announce in weekly meeting |
 | **4. Different interpretations of requirements** | - Hold Meeting for Requirements Clarification <br>- Update our app requirements                                 |
 
