@@ -79,6 +79,7 @@ dependencies {
 
     // Room persistence library
     implementation("androidx.room:room-runtime:2.5.2")
+    implementation(libs.androidx.espresso.intents)
     annotationProcessor("androidx.room:room-compiler:2.5.2")
 
     // Firebase BoM and individual libraries
