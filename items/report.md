@@ -299,6 +299,7 @@ Upon launch, users are presented with a **login screen** where they authenticate
 
 - If the user ID falls within the normal user range (10010–19999), the app directs them to the **User Interface**.
 - If the account is within the admin range (10000–10009), they are taken to the **Admin Interface**.
+
 ![img_2.png](img_2.png)
 
 ###  User Interface Features
@@ -309,20 +310,24 @@ Once logged in as a user, the interface contains four primary modules:
 
 1. **My Profile**  
    Displays user information including an auto-generated avatar, username, phone number, email, password, introduction, and a privacy toggle. Users can edit all fields except the avatar. Changes are synced to Firebase in real-time.
+    
     ![img_4.png](img_4.png)
     ![img_8.png](img_8.png)
 
 2. **My Feedback**  
    Shows all feedback previously submitted by the user. Users can edit or delete any of their feedback entries.
+
     ![img_5.png](img_5.png)
 
 3. **Browse All Regulations**  
    Regulations are categorized into six predefined groups (e.g., Health, Education, Work). Users can view details, post feedback, and comment under each regulation.
+    
     ![img_6.png](img_6.png)
     ![img_7.png](img_7.png)
 
 4. **Search Regulations**  
    Users can search regulations using keywords and filter results by category. They can also post feedback and comments from the search results.
+
     ![img_9.png](img_9.png)
 
 In feedback and comment sections, the author's username is shown. Tapping on it leads to their profile page unless the profile is set to private, in which case the access is denied.
