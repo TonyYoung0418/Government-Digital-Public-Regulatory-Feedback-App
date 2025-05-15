@@ -1,3 +1,16 @@
+/**
+ * Activity for browsing regulation categories and navigating to the regulations list.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Edge-to-edge layout configuration</li>
+ *   <li>Toolbar setup with back/up navigation</li>
+ *   <li>Applying window inset padding to the main view</li>
+ *   <li>Mapping category view clicks to category IDs and starting RegulationsActivity</li>
+ * </ul>
+ *
+ * @author
+ */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -19,32 +32,47 @@ public class BrowseActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
+        // Enable edge-to-edge layout so content can extend under system bars
         EdgeToEdge.enable(this);
+        // Inflate the browse_activity layout
         setContentView(R.layout.browse_activity);
 
-        // Hook up the toolbar
+        // Set up the toolbar as the app bar
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        // Enable back/up button
+        // Enable the back/up button in the toolbar if available
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
-        // Handle window insets
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        // Apply window insets to the main container so content is not obscured
+        ViewCompat.setOnApplyWindowInsetsListener(
+                findViewById(R.id.main),
+                (v, insets) -> {
+                    Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                    v.setPadding(
+                            systemBars.left,
+                            systemBars.top,
+                            systemBars.right,
+                            systemBars.bottom
+                    );
+                    return insets;
+                }
+        );
     }
 
+    /**
+     * Handle category button clicks by reading the view tag, mapping to a category ID,
+     * and launching RegulationsActivity with the selected category.
+     */
     public void onCategoryClicked(View view) {
+        // Retrieve the tag to determine which category was clicked
         String tag = (String) view.getTag();
         int categoryID = -1;
 
+        // Map tag values to corresponding category IDs
         switch (tag) {
             case "raising_kid":
                 categoryID = 1;
@@ -66,6 +94,7 @@ public class BrowseActivity extends AppCompatActivity {
                 break;
         }
 
+        // Create intent to start RegulationsActivity with the selected category ID
         Intent intent = new Intent(this, RegulationsActivity.class);
         intent.putExtra("categoryID", categoryID);
         startActivity(intent);
@@ -73,7 +102,8 @@ public class BrowseActivity extends AppCompatActivity {
 
     @Override
     public boolean onSupportNavigateUp() {
-        finish(); // go back to the previous activity
+        // Finish this activity when the up button is pressed
+        finish();
         return true;
     }
 }

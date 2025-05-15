@@ -1,3 +1,18 @@
+/**
+ * Activity for searching and displaying feedback entries using the Parser framework.
+ * Implements auto-search with typing delay.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Toolbar setup with back navigation</li>
+ *   <li>Loading and sorting all feedback entries</li>
+ *   <li>Delayed auto-search based on user input</li>
+ *   <li>Displaying filtered results and handling no-results state</li>
+ *   <li>Navigation to feedback detail screen</li>
+ * </ul>
+ *
+ * @author
+ */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -29,23 +44,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/**
- * Activity for searching and displaying feedback entries using the Parser framework.
- * Implements auto-search with typing delay.
- *
- * Searching Rule:
- *
- * search feedback by userid 10017
- * search feedback by regulationid 20016
- * search feedback by content public
- * search feedback by userid 10015 or id 100045
- * search feedback by userid 10443 and content low
- * 100298
- * show all
- *
- */
 public class FeedbackSearchActivity extends AppCompatActivity {
 
+    // Tag for logging
     private static final String TAG = "FeedbackSearchActivity";
     // Delay in milliseconds before performing search after typing stops
     private static final long SEARCH_DELAY = 500;
@@ -58,13 +59,13 @@ public class FeedbackSearchActivity extends AppCompatActivity {
     private TextView noResultsText;
     private CardView feedbackListCard;
 
-    // Data
+    // Data lists and adapter
     private List<FeedbackData1> allFeedbackList;
     private List<FeedbackData1> filteredFeedbackList;
     private FeedbackDataAdapter adapter;
     private FeedbackService feedbackService;
 
-    // Handler for delayed search
+    // Handler and runnable for delayed search execution
     private final Handler searchHandler = new Handler(Looper.getMainLooper());
     private Runnable searchRunnable;
 
@@ -73,10 +74,10 @@ public class FeedbackSearchActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_feedback_search);
 
-        // Initialize service
+        // Initialize the feedback service
         feedbackService = new FeedbackService(this);
 
-        // Initialize toolbar with back button
+        // Set up toolbar with back-navigation enabled
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
@@ -84,95 +85,86 @@ public class FeedbackSearchActivity extends AppCompatActivity {
             getSupportActionBar().setTitle("Feedback Search");
         }
 
-        // Bind views
-        editTextSearch = findViewById(R.id.editTextSearch);
-        buttonClear = findViewById(R.id.buttonClear);
-        listViewFeedback = findViewById(R.id.listViewFeedback);
-        descriptionText = findViewById(R.id.descriptionText);
-        noResultsText = findViewById(R.id.textNoResults);
-        feedbackListCard = findViewById(R.id.feedbackListCard);
+        // Bind UI components by their IDs
+        editTextSearch    = findViewById(R.id.editTextSearch);
+        buttonClear       = findViewById(R.id.buttonClear);
+        listViewFeedback  = findViewById(R.id.listViewFeedback);
+        descriptionText   = findViewById(R.id.descriptionText);
+        noResultsText     = findViewById(R.id.textNoResults);
+        feedbackListCard  = findViewById(R.id.feedbackListCard);
 
-        // Initialize feedback lists
-        allFeedbackList = new ArrayList<>();
+        // Prepare data lists
+        allFeedbackList      = new ArrayList<>();
         filteredFeedbackList = new ArrayList<>();
 
-        // Load all feedback
+        // Load and sort all feedback entries from the service
         loadAllFeedback();
 
-        // Set up adapter with edit and delete buttons hidden
+        // Initialize adapter and hide edit/delete buttons on each row
         adapter = new FeedbackDataAdapter(this, filteredFeedbackList) {
             @Override
             public View getView(int position, View convertView, android.view.ViewGroup parent) {
                 View view = super.getView(position, convertView, parent);
                 // Hide edit and delete buttons as admin cannot edit/delete
-                View btnEdit = view.findViewById(R.id.btnEdit);
+                View btnEdit   = view.findViewById(R.id.btnEdit);
                 View btnDelete = view.findViewById(R.id.btnDelete);
-                if (btnEdit != null) btnEdit.setVisibility(View.GONE);
+                if (btnEdit != null)   btnEdit.setVisibility(View.GONE);
                 if (btnDelete != null) btnDelete.setVisibility(View.GONE);
                 return view;
             }
         };
         listViewFeedback.setAdapter(adapter);
 
-        // Set up clear button
+        // Clear search input and reset list when clear button is clicked
         buttonClear.setOnClickListener(v -> {
             editTextSearch.setText("");
-            // Show all feedback when search is cleared
             filteredFeedbackList.clear();
             filteredFeedbackList.addAll(allFeedbackList);
             updateUI();
         });
 
-        // Set up search functionality with delay
+        // Set up delayed auto-search on text input
         editTextSearch.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                // Not used
-            }
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void afterTextChanged(Editable s) { }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // Cancel any pending searches
+                // Cancel any pending search tasks
                 if (searchRunnable != null) {
                     searchHandler.removeCallbacks(searchRunnable);
                 }
-
-                // Create a new search with delay
+                // Schedule a new search after the defined delay
                 searchRunnable = () -> performSearch();
-
-                // Execute after delay
                 searchHandler.postDelayed(searchRunnable, SEARCH_DELAY);
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                // Not used
             }
         });
 
-        // Set up item click listener
-        listViewFeedback.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                FeedbackData1 selectedFeedback = filteredFeedbackList.get(position);
-                openFeedbackDetail(selectedFeedback);
-            }
+        // Open detail view when a feedback item is clicked
+        listViewFeedback.setOnItemClickListener((parent, view, position, id) -> {
+            FeedbackData1 selectedFeedback = filteredFeedbackList.get(position);
+            openFeedbackDetail(selectedFeedback);
         });
     }
 
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        // Handle toolbar back button press
+        if (item.getItemId() == android.R.id.home) {
+            getOnBackPressedDispatcher().onBackPressed();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
     /**
-     * Load all feedback from the service
+     * Load all feedback entries, sort by ID ascending, and initialize filtered list.
      */
     private void loadAllFeedback() {
         try {
             allFeedbackList = feedbackService.getAllFeedback();
-
-            // Sort by ID in ascending order
             allFeedbackList.sort(Comparator.comparingInt(FeedbackData1::getId));
-
-            // Initialize filtered list with all feedback
             filteredFeedbackList.addAll(allFeedbackList);
-
             updateUI();
         } catch (Exception e) {
             Toast.makeText(this, "Error loading feedback", Toast.LENGTH_SHORT).show();
@@ -180,28 +172,21 @@ public class FeedbackSearchActivity extends AppCompatActivity {
     }
 
     /**
-     * Perform search using the FeedbackSearcher
+     * Perform search using the FeedbackSearcher and update the list.
      */
     private void performSearch() {
         String query = editTextSearch.getText().toString().trim();
-
-        // Use the FeedbackSearcher to search for feedback
         List<FeedbackData1> results = FeedbackSearcher.searchFeedback(allFeedbackList, query);
-
-        // Update the filtered list
         filteredFeedbackList.clear();
         filteredFeedbackList.addAll(results);
         updateUI();
     }
 
     /**
-     * Update UI based on current data state
+     * Refresh the UI: update adapter and show/hide the no-results message.
      */
     private void updateUI() {
-        // Update adapter
         adapter.updateData(filteredFeedbackList);
-
-        // Show/hide no results message
         if (filteredFeedbackList.isEmpty()) {
             noResultsText.setVisibility(View.VISIBLE);
             feedbackListCard.setVisibility(View.GONE);
@@ -212,24 +197,16 @@ public class FeedbackSearchActivity extends AppCompatActivity {
     }
 
     /**
-     * Open feedback detail activity for the selected feedback
+     * Launch FeedbackDetailActivity for the selected feedback entry.
      */
     private void openFeedbackDetail(FeedbackData1 feedback) {
         Intent intent = new Intent(this, FeedbackDetailActivity.class);
         intent.putExtra(FeedbackDetailActivity.EXTRA_FEEDBACK_ID, feedback.getId());
         intent.putExtra(FeedbackDetailActivity.EXTRA_FEEDBACK_CONTENT, feedback.getContent());
         intent.putExtra(FeedbackDetailActivity.EXTRA_FEEDBACK_USER_ID, feedback.getUserID());
-        intent.putExtra(FeedbackDetailActivity.EXTRA_FEEDBACK_TIMESTAMP, feedback.getTimestamp().toDate().getTime());
+        intent.putExtra(FeedbackDetailActivity.EXTRA_FEEDBACK_TIMESTAMP,
+                feedback.getTimestamp().toDate().getTime());
         intent.putExtra(FeedbackDetailActivity.EXTRA_REGULATION_NAME, feedback.getRegulation());
         startActivity(intent);
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            getOnBackPressedDispatcher().onBackPressed();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 }

@@ -1,3 +1,18 @@
+/**
+ * Activity for displaying feedback details and enabling comment submission.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Toolbar setup with back navigation</li>
+ *   <li>Retrieving feedback details from Intent extras</li>
+ *   <li>Displaying feedback content, user info, and timestamp</li>
+ *   <li>Loading existing comments and showing them in a RecyclerView</li>
+ *   <li>Submitting new comments via CommentService with validation and feedback</li>
+ *   <li>Generating unique IDs for new comments</li>
+ * </ul>
+ *
+ * @author
+ */
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
@@ -31,14 +46,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
-/**
- * Activity for displaying feedback details and comment submission.
- */
 public class FeedbackDetailActivity extends AppCompatActivity {
 
     private static final String TAG = "FeedbackDetailActivity";
 
-    // Intent extra keys
+    // Intent extra keys for feedback details
     public static final String EXTRA_FEEDBACK_ID = "extra_feedback_id";
     public static final String EXTRA_FEEDBACK_CONTENT = "extra_feedback_content";
     public static final String EXTRA_FEEDBACK_USER_ID = "extra_feedback_user_id";
@@ -57,7 +69,7 @@ public class FeedbackDetailActivity extends AppCompatActivity {
     private ProgressBar submitProgress;
     private TextView textNoComments;
 
-    // Data
+    // Data and services
     private int feedbackId;
     private List<CommentData> commentList;
     private CommentService commentService;
@@ -68,94 +80,92 @@ public class FeedbackDetailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_feedback_detail);
 
-        // Initialize service
+        // Initialize the comment service and date formatter
         commentService = new CommentService(this);
         dateFormat = new SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault());
 
-        // Initialize toolbar with back button
+        // Set up toolbar with up-navigation
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
+            // Enable the back button in the toolbar
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
-        // Bind views
+        // Bind all UI views by their IDs
         textFeedbackContent = findViewById(R.id.textFeedbackContent);
-        textUserInfo = findViewById(R.id.textUserInfo);
-        textTimestamp = findViewById(R.id.textTimestamp);
-        editTextComment = findViewById(R.id.editTextComment);
+        textUserInfo        = findViewById(R.id.textUserInfo);
+        textTimestamp       = findViewById(R.id.textTimestamp);
+        editTextComment     = findViewById(R.id.editTextComment);
         buttonSubmitComment = findViewById(R.id.buttonSubmitComment);
-        recyclerViewComments = findViewById(R.id.recyclerViewComments);
-        progressBar = findViewById(R.id.progressBar);
-        submitProgress = findViewById(R.id.submitProgress);
-        textNoComments = findViewById(R.id.textNoComments);
+        recyclerViewComments= findViewById(R.id.recyclerViewComments);
+        progressBar         = findViewById(R.id.progressBar);
+        submitProgress      = findViewById(R.id.submitProgress);
+        textNoComments      = findViewById(R.id.textNoComments);
 
-        // Initialize comment list
+        // Prepare the comment list and its adapter
         commentList = new ArrayList<>();
-
-        // Setup RecyclerView for comments
         LinearLayoutManager layoutManager = new LinearLayoutManager(this);
         recyclerViewComments.setLayoutManager(layoutManager);
         commentAdapter = new CommentAdapter(this, commentList);
         recyclerViewComments.setAdapter(commentAdapter);
-
-        // Add divider decoration
         recyclerViewComments.addItemDecoration(
-                new DividerItemDecoration(this, LinearLayoutManager.VERTICAL));
+                new DividerItemDecoration(this, LinearLayoutManager.VERTICAL)
+        );
 
-        // Get feedback data from intent
+        // Retrieve feedback details from the launching Intent
         if (getIntent() != null) {
-            feedbackId = getIntent().getIntExtra(EXTRA_FEEDBACK_ID, -1);
-            String content = getIntent().getStringExtra(EXTRA_FEEDBACK_CONTENT);
-            int userId = getIntent().getIntExtra(EXTRA_FEEDBACK_USER_ID, 0);
-            long timestampMillis = getIntent().getLongExtra(EXTRA_FEEDBACK_TIMESTAMP, 0);
-            String regulationName = getIntent().getStringExtra(EXTRA_REGULATION_NAME);
+            feedbackId      = getIntent().getIntExtra(EXTRA_FEEDBACK_ID, -1);
+            String content  = getIntent().getStringExtra(EXTRA_FEEDBACK_CONTENT);
+            int userId      = getIntent().getIntExtra(EXTRA_FEEDBACK_USER_ID, 0);
+            long timestamp  = getIntent().getLongExtra(EXTRA_FEEDBACK_TIMESTAMP, 0);
+            String regName  = getIntent().getStringExtra(EXTRA_REGULATION_NAME);
 
             if (feedbackId != -1) {
-                displayFeedbackDetails(feedbackId, content, userId, timestampMillis);
-
-                // Set toolbar title
-                if (getSupportActionBar() != null && regulationName != null) {
-                    getSupportActionBar().setTitle("Feedback on " + regulationName);
+                // Display feedback details and set toolbar title
+                displayFeedbackDetails(feedbackId, content, userId, timestamp);
+                if (getSupportActionBar() != null && regName != null) {
+                    getSupportActionBar().setTitle("Feedback on " + regName);
                 }
-
+                // Load existing comments for this feedback
                 loadCommentsForFeedback(feedbackId);
             } else {
+                // Handle invalid feedback ID case
                 Log.d(TAG, "Error: Invalid feedback ID");
                 Toast.makeText(this, "Error: Invalid feedback ID", Toast.LENGTH_SHORT).show();
                 finish();
             }
         } else {
+            // Handle missing Intent case
             Log.d(TAG, "Error: Feedback details not found");
             Toast.makeText(this, "Error: Feedback details not found", Toast.LENGTH_SHORT).show();
             finish();
         }
 
-        // Set up submit button click listener
+        // Set up listener for the submit comment button
         buttonSubmitComment.setOnClickListener(v -> {
             String comment = editTextComment.getText().toString().trim();
             if (!TextUtils.isEmpty(comment)) {
                 submitComment(comment);
-
-                // Clear the comment input field
+                // Clear the input field after submission
                 editTextComment.setText("");
             } else {
+                // Prompt user to enter text if empty
                 Log.d(TAG, "Prompt: Please enter your comment");
-                Toast.makeText(FeedbackDetailActivity.this,
-                        "Please enter your comment", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Please enter your comment", Toast.LENGTH_SHORT).show();
             }
         });
     }
 
     /**
-     * Display the feedback details in the UI
+     * Display the feedback content, user info, and formatted timestamp.
      */
     private void displayFeedbackDetails(int id, String content, int userId, long timestampMillis) {
         textFeedbackContent.setText(content);
         textUserInfo.setText("User #" + userId);
-
         if (timestampMillis > 0) {
+            // Format and display the timestamp
             Date date = new Date(timestampMillis);
             textTimestamp.setText(dateFormat.format(date));
         } else {
@@ -164,40 +174,39 @@ public class FeedbackDetailActivity extends AppCompatActivity {
     }
 
     /**
-     * Load all comments for the current feedback from the service
+     * Load, filter, sort, and display comments related to the given feedback ID.
      */
     private void loadCommentsForFeedback(int feedbackId) {
-        // Show loading state
+        // Show loading indicator
         progressBar.setVisibility(View.VISIBLE);
         textNoComments.setVisibility(View.GONE);
 
-        // Clear existing list
+        // Clear and refresh the comment list
         commentList.clear();
         commentAdapter.notifyDataSetChanged();
 
         try {
-            // Get all comments from the service
+            // Fetch all comments and filter by feedback ID
             List<CommentData> allComments = commentService.getAllComments();
-
-            // Filter comments for this feedback and sort by timestamp
-            List<CommentData> filteredComments = allComments.stream()
-                    .filter(comment -> comment.getFeedbackID() == feedbackId)
+            List<CommentData> filtered = allComments.stream()
+                    .filter(c -> c.getFeedbackID() == feedbackId)
                     .sorted(Comparator.comparing(CommentData::getTimestamp))
                     .collect(Collectors.toList());
 
-            // Hide loading indicator
+            // Hide loading state
             progressBar.setVisibility(View.GONE);
 
-            if (!filteredComments.isEmpty()) {
-                commentList.addAll(filteredComments);
+            if (!filtered.isEmpty()) {
+                // Display filtered comments
+                commentList.addAll(filtered);
                 commentAdapter.notifyDataSetChanged();
                 textNoComments.setVisibility(View.GONE);
             } else {
-                // Show "no comments" message
+                // Show message when no comments are available
                 textNoComments.setVisibility(View.VISIBLE);
             }
         } catch (Exception e) {
-            // Hide loading indicator
+            // Handle and report errors during loading
             progressBar.setVisibility(View.GONE);
             Log.e(TAG, "Error loading comments", e);
             Toast.makeText(this, "Error loading comments", Toast.LENGTH_SHORT).show();
@@ -206,19 +215,18 @@ public class FeedbackDetailActivity extends AppCompatActivity {
     }
 
     /**
-     * Submit a new comment for the current feedback using the service
+     * Create and submit a new comment, updating the UI and handling errors.
      */
     private void submitComment(String content) {
-        // Show loading state
+        // Show submission progress and disable button
         submitProgress.setVisibility(View.VISIBLE);
         buttonSubmitComment.setEnabled(false);
 
         try {
-            // Generate new comment ID
-            int userId = 1; // Example user ID (should be current user)
+            int userId    = 1;  // Placeholder for current user ID
             int commentId = generateCommentId();
 
-            // Create new comment
+            // Build a new CommentData object
             CommentData newComment = new CommentData(
                     commentId,
                     feedbackId,
@@ -227,52 +235,45 @@ public class FeedbackDetailActivity extends AppCompatActivity {
                     userId
             );
 
-            // Add comment using the service
+            // Add the comment via service
             commentService.addComment(newComment);
 
-            // Add to the local list and update UI
+            // Update the list and scroll to the new item
             commentList.add(newComment);
             commentAdapter.notifyItemInserted(commentList.size() - 1);
-
-            // Scroll to the new comment
             recyclerViewComments.scrollToPosition(commentList.size() - 1);
 
-            // Hide the "no comments" message if it was showing
-            textNoComments.setVisibility(View.GONE);
-
-            // Show success message
+            // Provide user feedback on success
             Log.d(TAG, "Success: Comment submitted successfully");
             Toast.makeText(this, "Comment submitted successfully", Toast.LENGTH_SHORT).show();
+            textNoComments.setVisibility(View.GONE);
 
         } catch (Exception e) {
+            // Handle errors during submission
             Log.e(TAG, "Error submitting comment", e);
             Toast.makeText(this, "Error submitting comment", Toast.LENGTH_SHORT).show();
         } finally {
-            // Hide loading state
+            // Restore UI state
             submitProgress.setVisibility(View.GONE);
             buttonSubmitComment.setEnabled(true);
         }
     }
 
     /**
-     * Generate a unique ID for a new comment
+     * Generate a unique ID for a new comment to avoid conflicts.
      */
     private int generateCommentId() {
         try {
-            List<CommentData> allComments = commentService.getAllComments();
-
-            if (allComments.isEmpty()) {
-                return 300000; // Start from a high number to avoid conflicts
+            List<CommentData> all = commentService.getAllComments();
+            if (all.isEmpty()) {
+                return 300000; // Starting base ID
             } else {
-                // Find the max ID and add 1
-                int maxId = allComments.stream()
-                        .mapToInt(CommentData::getId)
-                        .max()
-                        .orElse(300000);
-                return maxId + 1;
+                // Increment the highest existing ID
+                int max = all.stream().mapToInt(CommentData::getId).max().orElse(300000);
+                return max + 1;
             }
         } catch (Exception e) {
-            // Fallback to a timestamp-based ID in case of errors
+            // Fallback to a time-based ID if needed
             Log.e(TAG, "Error generating comment ID", e);
             return (int) (System.currentTimeMillis() % 1000000000);
         }
@@ -280,6 +281,7 @@ public class FeedbackDetailActivity extends AppCompatActivity {
 
     @Override
     public boolean onSupportNavigateUp() {
+        // Handle toolbar up-navigation by invoking back press
         getOnBackPressedDispatcher().onBackPressed();
         return true;
     }

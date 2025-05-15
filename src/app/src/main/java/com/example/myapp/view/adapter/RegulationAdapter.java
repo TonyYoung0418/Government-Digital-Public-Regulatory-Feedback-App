@@ -1,6 +1,16 @@
+/**
+ * Adapter for displaying a list of regulations in a RecyclerView.
+ *
+ * <p>This adapter handles:
+ * <ul>
+ *   <li>Binding RegulationData fields (ID, name, category, truncated content) to item views</li>
+ *   <li>Handling item click events through an OnItemClickListener callback</li>
+ * </ul>
+ *
+ * @author
+ */
 package com.example.myapp.view.adapter;
 
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,7 +21,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapp.R;
 import com.example.myapp.model.RegulationData;
-import com.example.myapp.view.activity.RegulationDetailActivity;
 
 import java.util.List;
 
@@ -61,18 +70,18 @@ public class RegulationAdapter extends RecyclerView.Adapter<RegulationAdapter.Re
 
         public RegulationViewHolder(@NonNull View itemView) {
             super(itemView);
-            textRegulationId = itemView.findViewById(R.id.textRegulationId);
+            textRegulationId   = itemView.findViewById(R.id.textRegulationId);
             textRegulationName = itemView.findViewById(R.id.textRegulationName);
-            textCategory = itemView.findViewById(R.id.textCategory);
-            textContent = itemView.findViewById(R.id.textContent);
+            textCategory       = itemView.findViewById(R.id.textCategory);
+            textContent        = itemView.findViewById(R.id.textContent);
         }
 
         public void bind(final RegulationData regulation, final OnItemClickListener listener) {
             textRegulationId.setText(String.valueOf(regulation.getId()));
             textRegulationName.setText(regulation.getRegulationName());
-            textCategory.setText(getCategoryNameById(regulation.getCategoryID())); //show name
+            textCategory.setText(getCategoryNameById(regulation.getCategoryID()));
 
-            // Set content (truncated if needed)
+            // Truncate content for preview if necessary
             String content = regulation.getContent();
             if (content != null && content.length() > 100) {
                 content = content.substring(0, 97) + "...";
@@ -80,46 +89,21 @@ public class RegulationAdapter extends RecyclerView.Adapter<RegulationAdapter.Re
             textContent.setText(content);
 
             itemView.setOnClickListener(v -> {
-                // Notify via listener (for backward compatibility)
                 if (listener != null) {
                     listener.onItemClick(regulation);
                 }
-
-                // Direct navigation implementation (not needed if using listener)
-                /*
-                // Create intent to navigate to detail
-                Intent intent = new Intent(v.getContext(), RegulationDetailActivity.class);
-
-                // Pass regulation data to the detail activity
-                intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_ID, regulation.getId());
-                intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_NAME, regulation.getRegulationName());
-                intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_CATEGORY,
-                        getCategoryNameById(regulation.getCategoryID()));
-                intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_CONTENT, regulation.getContent());
-                intent.putExtra(RegulationDetailActivity.EXTRA_CATEGORY_ID, regulation.getCategoryID());
-
-                // Start the activity
-                v.getContext().startActivity(intent);
-                */
             });
         }
 
         private String getCategoryNameById(int categoryId) {
             switch (categoryId) {
-                case 1:
-                    return "Raising Kids";
-                case 2:
-                    return "Living Arrangement";
-                case 3:
-                    return "Ageing";
-                case 4:
-                    return "Work";
-                case 5:
-                    return "Education";
-                case 6:
-                    return "Health";
-                default:
-                    return "Unknown";
+                case 1: return "Raising Kids";
+                case 2: return "Living Arrangement";
+                case 3: return "Ageing";
+                case 4: return "Work";
+                case 5: return "Education";
+                case 6: return "Health";
+                default: return "Unknown";
             }
         }
     }

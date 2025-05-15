@@ -1,3 +1,22 @@
+/**
+ * Activity for searching and filtering regulations with text input and category chips.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Initializing RegulationService for data access</li>
+ *   <li>Toolbar setup with back navigation</li>
+ *   <li>Binding UI components (search field, clear buttons, chip group, RecyclerView)</li>
+ *   <li>Configuring RecyclerView and its adapter</li>
+ *   <li>Creating category filter chips dynamically</li>
+ *   <li>Loading all regulations and handling empty or error states</li>
+ *   <li>Monitoring text changes to perform live search</li>
+ *   <li>Clearing search input and category filters</li>
+ *   <li>Applying combined text and category filters via RegulationService</li>
+ *   <li>Navigating to RegulationDetailActivity on item click</li>
+ * </ul>
+ *
+ * @author
+ */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -36,28 +55,33 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
 
     private static final String TAG = "Search_Activity";
 
+    // UI components
     private EditText editTextSearch;
     private Button buttonClear;
     private Button buttonClearFilters;
     private LinearLayout layoutInitialState;
     private RecyclerView recyclerViewRegulations;
     private ChipGroup chipGroupCategories;
+
+    // Data and adapters
     private RegulationAdapter regulationAdapter;
     private List<RegulationData> regulationList;
-    private RegulationService regulationService;
-    private Set<Integer> selectedCategories = new HashSet<>();
+    private final Set<Integer> selectedCategories = new HashSet<>();
     private String currentSearchQuery = "";
+
+    // Service for fetching and searching regulations
+    private RegulationService regulationService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search);
 
-        // Initialize RegulationService with context
+        // Initialize RegulationService for data operations
         regulationService = new RegulationService(this);
         Log.d(TAG, "RegulationService initialized");
 
-        // Set up toolbar with back button
+        // Set up the toolbar with back button
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
@@ -65,114 +89,112 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
-        // Initialize views
-        editTextSearch = findViewById(R.id.editTextSearch);
-        buttonClear = findViewById(R.id.buttonClear);
-        buttonClearFilters = findViewById(R.id.buttonClearFilters);
-        layoutInitialState = findViewById(R.id.layoutInitialState);
-        recyclerViewRegulations = findViewById(R.id.recyclerViewRegulations);
-        chipGroupCategories = findViewById(R.id.chipGroupCategories);
+        // Bind UI views by their IDs
+        editTextSearch         = findViewById(R.id.editTextSearch);
+        buttonClear            = findViewById(R.id.buttonClear);
+        buttonClearFilters     = findViewById(R.id.buttonClearFilters);
+        layoutInitialState     = findViewById(R.id.layoutInitialState);
+        recyclerViewRegulations= findViewById(R.id.recyclerViewRegulations);
+        chipGroupCategories    = findViewById(R.id.chipGroupCategories);
 
-        // Configure RecyclerView and load data
+        // Configure RecyclerView and its adapter
         setupRecyclerView();
+        // Dynamically create category filter chips
         setupCategoryChips();
+        // Load all regulations and display
         loadRegulations();
 
-        // Monitor search input changes
+        // Monitor search field text changes for live filtering
         editTextSearch.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void afterTextChanged(Editable s) {}
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
+                currentSearchQuery = s.toString();
+                // Show or hide clear button based on input presence
                 buttonClear.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
+                // Perform search on text input
                 if (regulationList != null && !regulationList.isEmpty()) {
-                    List<RegulationData> filteredList = RegulationDataSearcher.searchRegulations(regulationList, s.toString());
-                    Log.d("RegulationSearchActivity", s.toString());
+                    List<RegulationData> filteredList =
+                            RegulationDataSearcher.searchRegulations(regulationList, currentSearchQuery);
                     regulationAdapter.updateData(filteredList);
-
                 }
             }
-
-            @Override
-            public void afterTextChanged(Editable s) { }
         });
 
-        // Clear search input on button click
+        // Clear the search input when clear button is clicked
         buttonClear.setOnClickListener(v -> {
             editTextSearch.setText("");
             currentSearchQuery = "";
         });
 
-        // Clear all category filters
+        // Clear all category filters when clear-filters button is clicked
         buttonClearFilters.setOnClickListener(v -> {
             clearCategoryFilters();
         });
     }
 
+    /**
+     * Unchecks all category chips, clears selection set, and reapplies filters.
+     */
     private void clearCategoryFilters() {
         selectedCategories.clear();
-
-        // Uncheck all Chips
+        // Uncheck every chip in the group
         for (int i = 0; i < chipGroupCategories.getChildCount(); i++) {
             View view = chipGroupCategories.getChildAt(i);
             if (view instanceof Chip) {
                 ((Chip) view).setChecked(false);
             }
         }
-
-        // Apply filters
+        // Reapply filtering logic
         applyFilters();
         Log.d(TAG, "All filters cleared");
         Toast.makeText(this, "All filters cleared", Toast.LENGTH_SHORT).show();
     }
 
+    /**
+     * Dynamically creates and configures category chips for filtering.
+     */
     private void setupCategoryChips() {
         for (int i = 1; i <= 6; i++) {
             String categoryName = CategoryMapper.getCategoryName(i);
-
             Chip chip = new Chip(this);
             chip.setText(categoryName);
             chip.setCheckable(true);
-            chip.setClickable(true);
-
-            // Set background color using ColorStateList
-            ColorStateList colorStateList = new ColorStateList(
-                    new int[][] {
-                            new int[] { android.R.attr.state_checked },  // Checked state
-                            new int[] { -android.R.attr.state_checked }  // Unchecked state
+            // Configure chip background color for checked/unchecked states
+            ColorStateList bgColors = new ColorStateList(
+                    new int[][]{
+                            new int[]{android.R.attr.state_checked},
+                            new int[]{-android.R.attr.state_checked}
                     },
-                    new int[] {
-                            getResources().getColor(R.color.colorPrimary),  // Checked state color
-                            Color.parseColor("#EEEEEE")                     // Unchecked state color
+                    new int[]{
+                            getResources().getColor(R.color.colorPrimary),
+                            Color.parseColor("#EEEEEE")
                     }
             );
-
-            chip.setChipBackgroundColor(colorStateList);
-
-            // Set text color using ColorStateList
-            ColorStateList textColorStateList = new ColorStateList(
-                    new int[][] {
-                            new int[] { android.R.attr.state_checked },  // Checked state
-                            new int[] { -android.R.attr.state_checked }  // Unchecked state
+            chip.setChipBackgroundColor(bgColors);
+            // Configure chip text color for checked/unchecked states
+            ColorStateList textColors = new ColorStateList(
+                    new int[][]{
+                            new int[]{android.R.attr.state_checked},
+                            new int[]{-android.R.attr.state_checked}
                     },
-                    new int[] {
-                            getResources().getColor(R.color.colorOnPrimary),    // Checked state text color
-                            getResources().getColor(R.color.colorTextPrimary)   // Unchecked state text color
+                    new int[]{
+                            getResources().getColor(R.color.colorOnPrimary),
+                            getResources().getColor(R.color.colorTextPrimary)
                     }
             );
-
-            chip.setTextColor(textColorStateList);
+            chip.setTextColor(textColors);
 
             final int categoryId = i;
+            // Handle chip selection changes by updating the selectedCategories set
             chip.setOnCheckedChangeListener((buttonView, isChecked) -> {
                 if (isChecked) {
                     selectedCategories.add(categoryId);
                 } else {
                     selectedCategories.remove(categoryId);
                 }
-
-                // Apply filters
                 applyFilters();
             });
 
@@ -180,6 +202,9 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
         }
     }
 
+    /**
+     * Configures the RecyclerView and initializes its adapter with an empty list.
+     */
     private void setupRecyclerView() {
         Log.d(TAG, "Configuring RecyclerView");
         recyclerViewRegulations.setLayoutManager(new LinearLayoutManager(this));
@@ -188,66 +213,58 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
         recyclerViewRegulations.setAdapter(regulationAdapter);
     }
 
+    /**
+     * Loads all regulations from memory, displays list or initial state accordingly.
+     */
     private void loadRegulations() {
         Log.d(TAG, "Loading data from memory");
-
         try {
-            // Synchronously fetch data
             List<RegulationData> regulations = regulationService.getAllRegulations();
-
             if (regulations != null && !regulations.isEmpty()) {
-                // Data loaded successfully
                 regulationList = regulations;
                 Log.d(TAG, "Load successful: " + regulations.size() + " records");
-
-                // Show list
+                // Show list view
                 layoutInitialState.setVisibility(View.GONE);
                 recyclerViewRegulations.setVisibility(View.VISIBLE);
-
-                // Update adapter data
                 applyFilters();
             } else {
-                // No data available
+                // Handle empty data case
                 Log.e(TAG, "No regulation data available");
-                Toast.makeText(Search_Activity.this,
-                        "No regulation data available", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "No regulation data available", Toast.LENGTH_SHORT).show();
                 layoutInitialState.setVisibility(View.VISIBLE);
                 recyclerViewRegulations.setVisibility(View.GONE);
             }
         } catch (Exception e) {
             Log.e(TAG, "Error loading data: " + e.getMessage(), e);
-            Toast.makeText(Search_Activity.this,
-                    "Error loading regulations: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Error loading regulations: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             layoutInitialState.setVisibility(View.VISIBLE);
             recyclerViewRegulations.setVisibility(View.GONE);
         }
     }
 
-    // Apply search query and category filters
+    /**
+     * Applies both text and category filters by delegating to the service layer.
+     */
     private void applyFilters() {
         if (regulationList == null || regulationList.isEmpty()) {
             Log.d(TAG, "Filtering failed: Regulation list is empty");
             return;
         }
-
         Log.d(TAG, "Filtering regulations with query: " + currentSearchQuery
                 + " and categories: " + selectedCategories);
 
-        // Use Service layer method to apply filters
         List<RegulationData> filteredList = regulationService.searchRegulations(
                 selectedCategories, currentSearchQuery);
-
         Log.d(TAG, "Filter result: Found " + filteredList.size() + " matches");
         regulationAdapter.updateData(filteredList);
     }
 
     @Override
     public void onItemClick(RegulationData regulation) {
+        // Handle item click to navigate to detail view
         Log.d(TAG, "Selected: " + regulation.getRegulationName());
-        // Show toast for backward compatibility
         Toast.makeText(this, "Selected: " + regulation.getRegulationName(), Toast.LENGTH_SHORT).show();
 
-        // Navigate to regulation detail page
         Intent intent = new Intent(this, RegulationDetailActivity.class);
         intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_ID, regulation.getId());
         intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_NAME, regulation.getRegulationName());
@@ -260,6 +277,7 @@ public class Search_Activity extends AppCompatActivity implements RegulationAdap
 
     @Override
     public boolean onSupportNavigateUp() {
+        // Handle toolbar up navigation by finishing this activity
         onBackPressed();
         return true;
     }
