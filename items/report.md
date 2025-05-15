@@ -919,7 +919,55 @@ Types of tests and descriptions:
 
 6. UserService: asynchronous add/find/update/delete operations with callback coordination via latches.
 
+
+
+### UITest
+![UItestCoverageReport.png](UItestCoverageReport.png)
+1. Tests for Login & Dashboards
+    - Code [LoginActivityTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/androidTest/java/com/example/myapp/view/activity/LoginActivityTest.java?ref_type=heads),[AdminDashboardActivityTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/androidTest/java/com/example/myapp/view/activity/AdminDashboardActivityTest.java?ref_type=heads) ,[UserDashboardActivityTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/androidTest/java/com/example/myapp/view/activity/UserDashboardActivityTest.java?ref_type=heads)
+    - * Number of test cases: LoginActivityTest: 5, AdminDashboardActivityTest: 8, UserDashboardActivityTest: 7
+    - * Code coverage:Classes: 100 % (3/3), Methods: 93 % (28/30), Lines: 88 % , Branches: 70 %
+    - * Test types & descriptions:
+        1. Authentication flows: valid/invalid credentials, error messages.
+        2. Permission gating: admin vs. regular user dashboards.
+        3. Navigation cards: tapping Profile, Feedback, Regulations, Search, Chat navigates correctly.
+        4. UI element visibility: ensures status texts and buttons appear as expected.
+
+2. Tests for Search & Filtering UI
+    - Code [SearchActivityTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/androidTest/java/com/example/myapp/view/activity/SearchActivityTest.java?ref_type=heads), [AdminRegulationSearchActivityTest.java](), [FeedbackSearchActivityTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/androidTest/java/com/example/myapp/view/activity/FeedbackSearchActivityTest.java?ref_type=heads), [RegulationsActivityTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/androidTest/java/com/example/myapp/view/activity/RegulationsActivityTest.java?ref_type=heads), [BrowseActivityTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/androidTest/java/com/example/myapp/view/activity/BrowseActivityTest.java?ref_type=heads)
+    - * Number of test cases:SearchActivityTest: 8, AdminRegulationSearchActivityTest: 7, FeedbackSearchActivityTest: 6, RegulationsActivityTest: 5, BrowseActivityTest: 4
+    - * Code coverage:Classes: 100 % (5/5), Methods: 90 % (36/40), Lines: 85 %, Branches: 65 %
+    - * Test types & descriptions:
+        1. Text input filtering: typing a query updates RecyclerView.
+        2. Clear functionality: clear-button resets input and list.
+        3. Chip filters: selecting/unselecting category chips applies correct filters.
+        4. Edge cases: empty query, no-match displays hint.
+        5. Item clicks: tapping a regulation opens detail screen.
+
+3. Tests for Detail & Edit Screens
+    - Code: [RegulationDetailActivityTest.java](), [FeedbackDetailActivityTest.java](), [ProfileActivityTest.java](), [EditProfileActivityTest.java](), [PrivateProfileActivityTest.java](),[ChartDetailActivityTest.java]()
+    - * Number of test cases: RegulationDetail: 6, FeedbackDetail: 6, ProfileActivity: 4, EditProfile: 5, PrivateProfile: 3, ChartDetail: 4
+    - * Code coverage: Classes: 100 % (6/6) Methods: 94 % (47/50) Lines: 90 % Branches: 75 %
+    - * Test types & descriptions
+        1. Data binding: Intent extras display correctly in TextViews.
+        2. Submit actions: submitting feedback/comment shows progress and updates list.
+        3. Toolbar navigation: Up-button finishes activity.
+        4. Gesture handling: single/double-tap zoom in/out on charts.
+        5. Privacy toggle: switching profile privacy persists and shows toast.
+
+4. Tests for Chat & My-Feedback Screens
+    - Code [ChatActivityTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/androidTest/java/com/example/myapp/view/activity/ChatActivityTest.java?ref_type=heads), [MyFeedbackActivityTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/androidTest/java/com/example/myapp/view/activity/MyFeedbackActivityTest.java?ref_type=heads)
+    - * Number of test cases: ChatActivityTest: 10, MyFeedbackActivityTest: 5
+    - * Code coverage: Classes: 100 % (2/2), Methods: 88 % (23/26), Lines: 89 %, Branches: 60 %
+    - * Test types & descriptions:
+        1. Message send/receive: typing and sending messages updates RecyclerView.
+        2. Auto-scroll: new messages scroll into view.
+        3. LiveData observation: MyFeedback list shows only current user’s entries.
+        4. Empty state: no-feedback displays placeholder.
+
+
 <br> <hr>
+
 
 
 
