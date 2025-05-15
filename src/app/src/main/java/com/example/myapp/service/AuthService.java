@@ -10,7 +10,7 @@ import androidx.annotation.NonNull;
  * Authentication service that interacts with Firestore to validate user credentials.
  * Supports admin detection and returns results via callback.
  *
- * Author:
+ * Author: Chengxu Yang u7954427
  */
 public class AuthService {
     private static AuthService instance;

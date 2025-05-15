@@ -1,19 +1,3 @@
-/**
- * Activity for displaying and managing the current user's profile.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Edge-to-edge layout and window inset padding</li>
- *   <li>Toolbar setup with back/up navigation</li>
- *   <li>Asynchronous loading of user profile data via UserService</li>
- *   <li>Populating UI fields (name, ID, email, phone, introduction, avatar)</li>
- *   <li>Privacy toggle to switch between public and private profile settings</li>
- *   <li>Navigation to EditProfileActivity for editing profile details</li>
- *   <li>Refreshing the profile view when returning to this activity</li>
- * </ul>
- *
- * @author Yixiao Zhao u8022117
- */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -41,6 +25,22 @@ import com.example.myapp.service.UserService;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 
+/**
+ * Activity for displaying and managing the current user's profile.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Edge-to-edge layout and window inset padding</li>
+ *   <li>Toolbar setup with back/up navigation</li>
+ *   <li>Asynchronous loading of user profile data via UserService</li>
+ *   <li>Populating UI fields (name, ID, email, phone, introduction, avatar)</li>
+ *   <li>Privacy toggle to switch between public and private profile settings</li>
+ *   <li>Navigation to EditProfileActivity for editing profile details</li>
+ *   <li>Refreshing the profile view when returning to this activity</li>
+ * </ul>
+ *
+ * @author Yixiao Zhao u8022117
+ */
 public class Profile_activity extends AppCompatActivity {
     private TextView nameView;
     private TextView idView;

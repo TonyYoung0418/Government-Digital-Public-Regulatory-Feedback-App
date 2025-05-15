@@ -26,6 +26,8 @@ import java.util.Collections;
 /**
  * Espresso tests for RegulationsActivity,
  * verifying Toasts by checking Logcat output under the "Regulations" tag.
+ *
+ * Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class RegulationsActivityTest {

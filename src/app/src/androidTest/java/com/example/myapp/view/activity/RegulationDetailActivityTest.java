@@ -55,6 +55,8 @@ import java.util.Collections;
  * - delete feedback flow
  * - simulator add/delete/add cycle
  * - toolbar NavigateUp behavior
+ *
+ * Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class RegulationDetailActivityTest {

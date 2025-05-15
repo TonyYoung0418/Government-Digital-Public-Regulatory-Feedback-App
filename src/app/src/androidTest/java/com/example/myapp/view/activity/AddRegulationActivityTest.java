@@ -44,6 +44,8 @@ import java.util.Collections;
  * - Invalid category and ID parsing errors
  * - Successful add (log and finish)
  * - Navigate-up finishes activity
+ *
+ * Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class AddRegulationActivityTest {

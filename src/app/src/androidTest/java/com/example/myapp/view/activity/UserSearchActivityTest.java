@@ -35,6 +35,8 @@ import java.util.List;
 /**
  * Espresso tests for UserSearchActivity navigation and filtering,
  * using FakeUserService stub so no Firebase/network is invoked.
+ *
+ * Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class UserSearchActivityTest {

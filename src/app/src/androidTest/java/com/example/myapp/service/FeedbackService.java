@@ -16,6 +16,8 @@ import java.util.List;
  * Test-only stub that overrides the production FeedbackService in
  * instrumentation tests. Uses a shared static in-memory store so that
  * any FeedbackService instance sees the same data, and it never touches Firestore.
+ *
+ * Author: Zhihao Li (u7985777)
  */
 public class FeedbackService {
 

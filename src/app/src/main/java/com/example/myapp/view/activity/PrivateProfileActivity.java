@@ -1,3 +1,10 @@
+package com.example.myapp.view.activity;
+
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import com.example.myapp.R;
+
 /**
  * Activity that displays a private profile screen when the user's profile is set to private.
  *
@@ -9,14 +16,6 @@
  *
  * @author Yixiao Zhao u8022117
  */
-package com.example.myapp.view.activity;
-
-import android.os.Bundle;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-import com.example.myapp.R;
-
-
 public class PrivateProfileActivity extends AppCompatActivity {
 
     @Override

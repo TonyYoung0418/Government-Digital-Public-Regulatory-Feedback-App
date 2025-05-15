@@ -20,7 +20,7 @@ import static org.junit.Assert.*;
  * - In-order traversal correctness
  * - Deletion and structural integrity of the tree after removal
  *
- * Author:
+ * Author: Yijia Wang (u7952272)
  */
 public class AVLTreeTest {
 

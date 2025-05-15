@@ -14,7 +14,7 @@ import java.util.List;
  * Test-only stub for UserService that simulates remote user repository.
  * Stores all data in memory. Compatible with success/failure listeners.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 public class UserService {
     private static UserService INSTANCE;

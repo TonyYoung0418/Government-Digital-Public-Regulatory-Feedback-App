@@ -41,6 +41,8 @@ import static org.hamcrest.core.IsNot.not;
  *   - Typing non-matching query → hint shows "No matches found"
  *   - Clearing the search field → hint hidden again
  *   - Clicking Add → logs and finishes Activity
+ *
+ *   Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class AdminRegulationSearchActivityTest {

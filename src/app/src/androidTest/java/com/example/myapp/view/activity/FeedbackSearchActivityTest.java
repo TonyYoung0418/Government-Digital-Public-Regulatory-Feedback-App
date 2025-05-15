@@ -64,6 +64,8 @@ import static org.junit.Assert.assertTrue;
  *   <li>Clicking Clear → restores list card visibility and hides noResultsText</li>
  *   <li>Clicking a list item → launches FeedbackDetailActivity</li>
  * </ul>
+ *
+ * Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class FeedbackSearchActivityTest {

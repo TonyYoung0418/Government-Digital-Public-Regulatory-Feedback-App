@@ -27,7 +27,7 @@ import static org.junit.Assert.*;
  * - Interacts with FireStore and verifies in-memory and remote sync.
  * - Ensures test repeatability with backup/restore of 'feedbacks' collection.
  *
- * Author:
+ * Author: Chengxu Yang u7954427
  */
 @RunWith(AndroidJUnit4.class)
 public class FeedbackServiceIntegrationTest {

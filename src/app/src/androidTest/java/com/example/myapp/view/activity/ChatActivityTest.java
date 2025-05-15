@@ -33,6 +33,8 @@ import static org.junit.Assert.assertTrue;
  *   <li>Programmatically sending a message via ViewModel → shows in RecyclerView</li>
  *   <li>User types a message and taps Send → input clears and message appears</li>
  * </ul>
+ *
+ * Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class ChatActivityTest {

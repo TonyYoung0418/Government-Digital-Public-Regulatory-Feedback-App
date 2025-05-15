@@ -1,19 +1,3 @@
-/**
- * Activity for searching users by name, email, or ID with dynamic filtering.
- *
- * <p>Searching Rule examples:
- * <ul>
- *   <li>James</li>
- *   <li>search users by name James Smith</li>
- *   <li>search users by name "James Williams"</li>
- *   <li>search users by name James and email user006</li>
- *   <li>search users by name Joshua and id 10391</li>
- *   <li>search users by id 10012</li>
- *   <li>search users by email comp6442</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -44,6 +28,22 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Activity for searching users by name, email, or ID with dynamic filtering.
+ *
+ * <p>Searching Rule examples:
+ * <ul>
+ *   <li>James</li>
+ *   <li>search users by name James Smith</li>
+ *   <li>search users by name "James Williams"</li>
+ *   <li>search users by name James and email user006</li>
+ *   <li>search users by name Joshua and id 10391</li>
+ *   <li>search users by id 10012</li>
+ *   <li>search users by email comp6442</li>
+ * </ul>
+ *
+ * @author Yijia Wang (u7952272)
+ */
 public class UserSearchActivity extends AppCompatActivity implements UserAdapter.OnUserClickListener {
 
     // UI references

@@ -33,6 +33,8 @@ import org.junit.runner.RunWith;
  * Instrumentation tests for FeedbackDetailActivity,
  * verifying all Toast-based interactions by asserting on Logcat output
  * and using the in-memory CommentService stub (no Firebase network calls).
+ *
+ * Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class FeedbackDetailActivityTest {

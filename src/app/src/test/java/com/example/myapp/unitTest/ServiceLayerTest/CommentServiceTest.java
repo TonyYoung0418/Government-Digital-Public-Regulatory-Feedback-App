@@ -23,7 +23,7 @@ import java.util.List;
  * Unit tests for CommentService, verifying its ability to perform
  * basic CRUD operations and delegation to the underlying DaoRepository.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 @RunWith(MockitoJUnitRunner.class)
 public class CommentServiceTest {

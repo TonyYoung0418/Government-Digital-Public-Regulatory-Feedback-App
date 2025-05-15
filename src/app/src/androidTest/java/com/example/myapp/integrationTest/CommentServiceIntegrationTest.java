@@ -29,7 +29,7 @@ import static org.junit.Assert.*;
  * - Tests addComment(), getAllComments(), and getCommentById().
  * - Ensures test isolation using backup/restore of the 'comments' FireStore collection.
  *
- * Author:
+ * Author: Chengxu Yang u7954427
  */
 @RunWith(AndroidJUnit4.class)
 public class CommentServiceIntegrationTest {

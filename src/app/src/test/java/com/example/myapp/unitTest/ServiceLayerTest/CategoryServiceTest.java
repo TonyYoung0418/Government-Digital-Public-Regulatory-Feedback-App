@@ -24,7 +24,7 @@ import java.util.List;
  * Verifies that the service correctly interacts with the DaoRepository
  * to return all categories in sorted order.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 @RunWith(MockitoJUnitRunner.class)
 public class CategoryServiceTest {

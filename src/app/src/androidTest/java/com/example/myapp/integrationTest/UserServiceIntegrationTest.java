@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit;
  * - Validates results against FireStore 'users' collection.
  * - Preserves test independence by restoring pre-test data.
  *
- * Author:
+ * Author: Chengxu Yang u7954427
  */
 @RunWith(AndroidJUnit4.class)
 public class UserServiceIntegrationTest {

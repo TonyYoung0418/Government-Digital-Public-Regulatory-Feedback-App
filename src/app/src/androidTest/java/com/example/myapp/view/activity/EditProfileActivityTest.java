@@ -28,6 +28,8 @@ import java.util.List;
 
 /**
  * Tests EditProfileActivity’s log-and-finish behavior instead of Toasts.
+ *
+ * Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class EditProfileActivityTest {

@@ -1,11 +1,3 @@
-/**
- * Adapter for admin view of regulations, supporting click, edit, and delete actions.
- *
- * <p>This adapter binds a list of RegulationData items to RecyclerView item views,
- * and delegates user actions (click, edit, delete) to the provided listener callback.
- *
- * @author Chengxu Yang u7954427
- */
 package com.example.myapp.view.adapter;
 
 import android.app.AlertDialog;
@@ -27,7 +19,14 @@ import com.example.myapp.service.RegulationService;
 
 import java.util.List;
 
-
+/**
+ * Adapter for admin view of regulations, supporting click, edit, and delete actions.
+ *
+ * <p>This adapter binds a list of RegulationData items to RecyclerView item views,
+ * and delegates user actions (click, edit, delete) to the provided listener callback.
+ *
+ * @author Chengxu Yang u7954427
+ */
 public class AdminRegulationAdapter
         extends RecyclerView.Adapter<AdminRegulationAdapter.ViewHolder> {
 

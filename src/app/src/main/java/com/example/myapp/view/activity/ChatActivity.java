@@ -1,16 +1,3 @@
-/**
- * Activity for displaying and sending chat messages in a conversation UI.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Initializing the RecyclerView with a ChatAdapter</li>
- *   <li>Configuring the RecyclerView to stack messages from the end</li>
- *   <li>Setting up ChatViewModel to observe messages LiveData</li>
- *   <li>Handling user input and Send button to dispatch new messages</li>
- * </ul>
- *
- * @author Zhihao Li (u7985777)
- */
 package com.example.myapp.view.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,6 +13,19 @@ import com.example.myapp.R;
 import com.example.myapp.viewmodel.ChatViewModel;
 import com.example.myapp.view.adapter.ChatAdapter;
 
+/**
+ * Activity for displaying and sending chat messages in a conversation UI.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Initializing the RecyclerView with a ChatAdapter</li>
+ *   <li>Configuring the RecyclerView to stack messages from the end</li>
+ *   <li>Setting up ChatViewModel to observe messages LiveData</li>
+ *   <li>Handling user input and Send button to dispatch new messages</li>
+ * </ul>
+ *
+ * @author Zhihao Li (u7985777)
+ */
 public class ChatActivity extends AppCompatActivity {
     // ViewModel managing chat message data
     private ChatViewModel vm;
