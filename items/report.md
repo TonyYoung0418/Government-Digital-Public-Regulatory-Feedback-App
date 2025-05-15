@@ -704,59 +704,61 @@ Consistency: Unified output ensures all searchers interpret commands uniformly.
         - regulation: id, name, content, category <br>
         - feedback: id, content, userid, regulationid <br>
 
-    - Examples Single Search ('AND' or 'OR'): <br>
-      search users by name James <br>
-      search users by name "James Smith" and email user@example.com <br>
-      search users by id 10002 or name James Williams <br>
-      search regulations by category health <br>
-      search regulations by name "rental" and content safety <br>
-      search regulations by id 20008 or category "Ageing" <br>
-      search feedbacks by content teachers <br>
-      search feedbacks by userid 10095 and regulationid 20039 <br>
-      search feedbacks by content "public schools" or id 100002 <br>
+    - Examples Single Search ('AND' or 'OR'): 
+      1. search users by name James 
+      2. search users by name "James Smith" and email user@example.com 
+      3. search users by id 10002 or name James Williams 
+      4. search regulations by category health 
+      5. search regulations by name "rental" and content safety 
+      6. search regulations by id 20008 or category "Ageing" 
+      7. search feedbacks by content teachers 
+      8. search feedbacks by userid 10095 and regulationid 20039 
+      9. search feedbacks by content "public schools" or id 100002 <br>
 
-    - Examples Multi Search ('AND' and 'OR'): <br>
-      search users by name james smith or name joshua davis and id 10000 <br>
-      search users by email comp or email ad and id 10009 <br>
-      search regulations by category health or id 20001 and name parental <br>
-      search regulations by name remote and id 20005 or id 20025 <br>
-      search feedbacks by id 10240 and id 102186 or id 100002 <br>
-      search feedbacks by content accessible and id 100132 or id 100006 or userid 10279 <br>
+    - Examples Multi Search ('AND' and 'OR'): 
+      1. search users by name james smith or name joshua davis and id 10000 <br>
+      2. search users by email comp or email ad and id 10009 <br>
+      3. search regulations by category health or id 20001 and name parental <br>
+      4. search regulations by name remote and id 20005 or id 20025 <br>
+      5. search feedbacks by id 10240 and id 102186 or id 100002 <br>
+      6. search feedbacks by content accessible and id 100132 or id 100006 or userid 10279 <br>
 
     - FIND COMMAND (Free-Text) <br>
-      Format: <br>
-      find <terms> <br>
+      Format: 
+      - find <terms> <br>
 
       Description: <br>
-      Performs a free-text search across all fields. <br>
+      - Performs a free-text search across all fields. <br>
 
       Examples: <br>
-      find Jennifer <br>
-      find James Smith <br>
-      find health <br>
-      find 100001 <br>
-      find 20009 <br>
-
+      - find Jennifer <br>
+      - find James Smith <br>
+      - find health <br>
+      - find 100001 <br>
+      - find 20009 <br>
+        <br>
     - FALLBACK SHORTCUTS <br>
-      Input: <br>
-      20008 <br>
+      Input: 
+      - 20008 
+      
       Interpreted as: <br>
-      search in user by id = '20008' <br>
+      - search in user by id = '20008' <br>
 
       Input: <br>
-      James <br>
+      - James <br>
+      
       Interpreted as: <br>
-      find entries containing 'James' in all fields <br>
+      - find entries containing 'James' in all fields <br>
 
       Input: <br>
-      James Williams <br>
-      Interpreted as: <br>
-      find entries containing 'james williams' in all fields <br>
-
+      - James Williams <br>
+      - Interpreted as: <br>
+      - find entries containing 'james williams' in all fields <br>
+      <br>
     - OTHER COMMANDS <br>
-      show all           => Show all records <br>
-      hi user            => Greeting detected <br>
-      hello admin        => Greeting detected <br>
+      - show all           => Show all records <br>
+      - hi user            => Greeting detected <br>
+      - hello admin        => Greeting detected <br>
 <br>
 <hr>
 
@@ -1015,11 +1017,12 @@ Types of tests and descriptions:
 *Here is an example:*
 
 1. *Bug 1:*
-    - *In our current Espresso UI tests, we’re using fake services by adding mock implementations in the 
-   androidTest source set that override the real ones. To make the override work, 
-   the fake classes must have exactly the same names, but this then breaks the integration tests also 
-   located in androidTest. In order to run the integration tests, we have to delete the[package service](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/service?ref_type=heads)
-   and the [package activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/view/activity?ref_type=heads) from the androidTest folder; conversely, to run the Espresso UI tests we must remove [package integrationTest](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/integrationTest?ref_type=heads). This bug was caused by team members not understanding the overlap in responsibilities when dividing up the work, which led to these dependency conflicts.
+    - In our current Espresso UI tests, we’re using fake services by adding mock implementations in the 
+   androidTest source set that override the real ones. 
+    - To make the override work, the fake classes must have exactly the same names, but this then breaks the integration tests also 
+   located in androidTest. 
+    - In order to run the integration tests, we have to delete the[package service](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/service?ref_type=heads)
+   and the [package activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/view/activity?ref_type=heads) from the androidTest folder. To run the Espresso UI tests we must remove [package integrationTest](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/integrationTest?ref_type=heads). This bug was caused by team members not understanding the overlap in responsibilities when dividing up the work, which led to these dependency conflicts.
 
 
 2. *Bug 2:*
