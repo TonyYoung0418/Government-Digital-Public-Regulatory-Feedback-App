@@ -698,22 +698,22 @@ Consistency: Unified output ensures all searchers interpret commands uniformly.
     - Format: <br>
 
       search <collection> by <field> <value> [and/or <field> <value>] ... <br>
-
+      <br>
     - Notes: <br>
 
       Use double or single quotes around multi-word values (e.g., "James Smith" or 'James Smith') <br>
       You can use 'and' or 'or' to combine multiple conditions. <br>
-
+      <br>
     - Valid Collections: <br>
       users <br>
       regulation / regulations <br>
       feedback / feedbacks <br>
-
+      <br>
     - Valid Fields: <br>
         - user: id, name, email <br>
         - regulation: id, name, content, category <br>
         - feedback: id, content, userid, regulationid <br>
-
+          <br>
     - Examples Single Search ('AND' or 'OR'): 
       1. search users by name James 
       2. search users by name "James Smith" and email user@example.com 
@@ -724,7 +724,7 @@ Consistency: Unified output ensures all searchers interpret commands uniformly.
       7. search feedbacks by content teachers 
       8. search feedbacks by userid 10095 and regulationid 20039 
       9. search feedbacks by content "public schools" or id 100002 <br>
-
+         <br>
     - Examples Multi Search ('AND' and 'OR'): 
       1. search users by name james smith or name joshua davis and id 10000 <br>
       2. search users by email comp or email ad and id 10009 <br>
@@ -732,11 +732,11 @@ Consistency: Unified output ensures all searchers interpret commands uniformly.
       4. search regulations by name remote and id 20005 or id 20025 <br>
       5. search feedbacks by id 10240 and id 102186 or id 100002 <br>
       6. search feedbacks by content accessible and id 100132 or id 100006 or userid 10279 <br>
-
+         <br>
     - FIND COMMAND (Free-Text) <br>
       Format: 
       - find <terms> <br>
-
+       
       Description: <br>
       - Performs a free-text search across all fields. <br>
 
@@ -1036,7 +1036,7 @@ Types of tests and descriptions:
 
 
 2. *Bug 2:*
-
+    - When searching for regulations, we can only enter your search text first and then apply filters — or use one or the other on its own. we cannot apply a filter first and then enter your search text.
 
 <br> <hr>
 
