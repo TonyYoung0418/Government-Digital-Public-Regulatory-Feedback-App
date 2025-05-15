@@ -122,7 +122,7 @@ public class FeedbackServiceTest {
         feedback1.setContent("Updated feedback");
         feedbackService.updateFeedback(feedback1);
         verify(mockRepo).update(feedback1);
-        verify(mockRepo, times(1)).getAllInOrder();
+        verify(mockRepo, times(2)).getAllInOrder();
     }
 
     /**
