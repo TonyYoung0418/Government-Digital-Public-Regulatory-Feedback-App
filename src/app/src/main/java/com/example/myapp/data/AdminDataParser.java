@@ -6,7 +6,7 @@ import com.example.myapp.model.AdminData;
 /**
  * Parses an XML element into an AdminData object, including admin-specific username, email, and credentials.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class AdminDataParser implements DataParser<AdminData> {
 

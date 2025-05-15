@@ -14,7 +14,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * Service for managing feedback entries.
  * Provides LiveData, filtering, and listener support.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class FeedbackService {
     private final DaoRepository<FeedbackData1> repo;

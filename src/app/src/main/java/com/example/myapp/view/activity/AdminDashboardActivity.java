@@ -1,17 +1,3 @@
-/**
- * Activity for displaying the administrator dashboard with quick access cards and a feedback summary chart.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Toolbar initialization with title</li>
- *   <li>Initialization of navigation cards for feedback, regulations, and user search</li>
- *   <li>Loading and styling of a BarChart to summarize feedback counts per regulation</li>
- *   <li>Custom gesture handling on the chart for detail navigation and zooming</li>
- *   <li>Click navigation to other admin activities</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -46,6 +32,20 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Activity for displaying the administrator dashboard with quick access cards and a feedback summary chart.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Toolbar initialization with title</li>
+ *   <li>Initialization of navigation cards for feedback, regulations, and user search</li>
+ *   <li>Loading and styling of a BarChart to summarize feedback counts per regulation</li>
+ *   <li>Custom gesture handling on the chart for detail navigation and zooming</li>
+ *   <li>Click navigation to other admin activities</li>
+ * </ul>
+ *
+ * @author Chengxu Yang u7954427
+ */
 public class AdminDashboardActivity extends AppCompatActivity implements View.OnClickListener {
 
     // Card views for navigation to other admin functions

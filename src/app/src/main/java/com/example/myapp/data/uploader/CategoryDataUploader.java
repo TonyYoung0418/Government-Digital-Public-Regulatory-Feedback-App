@@ -21,7 +21,7 @@ import java.util.Map;
 /**
  * Uploads CategoryData from XML to FireStore using the "categories" collection.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class CategoryDataUploader {
     private static final String TAG = "CategoryDataUploader";

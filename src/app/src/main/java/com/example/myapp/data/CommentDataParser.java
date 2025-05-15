@@ -13,7 +13,7 @@ import java.util.Date;
 /**
  * Parses an XML element into a CommentData object, including handling of timestamp parsing to Firebase format.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class CommentDataParser implements DataParser<CommentData> {
     // Formatter for parsing ISO 8601 timestamps from XML.

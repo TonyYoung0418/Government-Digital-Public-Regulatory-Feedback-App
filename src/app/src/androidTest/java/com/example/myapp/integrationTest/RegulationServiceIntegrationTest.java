@@ -30,7 +30,7 @@ import static org.junit.Assert.*;
  * - Uses FireStore collection 'regulations' for storage.
  * - Restores state after testing for isolation.
  *
- * Author:
+ * Author: Chengxu Yang u7954427
  */
 @RunWith(AndroidJUnit4.class)
 public class RegulationServiceIntegrationTest {

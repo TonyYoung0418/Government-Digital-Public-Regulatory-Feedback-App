@@ -1,16 +1,3 @@
-/**
- * Adapter for displaying feedback items in a RecyclerView.
- *
- * <p>This adapter handles:
- * <ul>
- *   <li>Binding feedback content, timestamps, and user labels</li>
- *   <li>Persisting like/unlike state and counts in SharedPreferences</li>
- *   <li>Handling navigation to feedback details and user profiles</li>
- *   <li>Asynchronously loading user profile data for display and click handling</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.adapter;
 
 import android.content.Context;
@@ -42,7 +29,19 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-
+/**
+ * Adapter for displaying feedback items in a RecyclerView.
+ *
+ * <p>This adapter handles:
+ * <ul>
+ *   <li>Binding feedback content, timestamps, and user labels</li>
+ *   <li>Persisting like/unlike state and counts in SharedPreferences</li>
+ *   <li>Handling navigation to feedback details and user profiles</li>
+ *   <li>Asynchronously loading user profile data for display and click handling</li>
+ * </ul>
+ *
+ * @author Chengxu Yang u7954427
+ */
 public class FeedbackAdapter extends RecyclerView.Adapter<FeedbackAdapter.FeedbackViewHolder> {
 
     // Prefixes and file name for storing like state and counts locally

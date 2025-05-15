@@ -34,7 +34,7 @@ import java.util.List;
  * - Reactive LiveData updates
  * - Listener registration and behavior
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 @RunWith(MockitoJUnitRunner.class)
 public class FeedbackServiceTest {

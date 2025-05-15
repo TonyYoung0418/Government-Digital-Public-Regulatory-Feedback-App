@@ -1,12 +1,3 @@
-/**
- * Activity for adding new regulations to the system.
- *
- * <p>This class initializes the UI components, automatically assigns
- * a new regulation ID, and handles the save action with input validation,
- * logging, and user feedback via toasts.
- *
- * @author
- */
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
@@ -24,6 +15,15 @@ import com.example.myapp.service.RegulationService;
 
 import java.util.List;
 
+/**
+ * Activity for adding new regulations to the system.
+ *
+ * <p>This class initializes the UI components, automatically assigns
+ * a new regulation ID, and handles the save action with input validation,
+ * logging, and user feedback via toasts.
+ *
+ * @author Chengxu Yang u7954427
+ */
 public class AddRegulationActivity extends AppCompatActivity {
     private RegulationService regulationService;
     private static final String TAG = "AddRegulationActivity";

@@ -23,6 +23,9 @@ import static androidx.test.espresso.matcher.ViewMatchers.withContentDescription
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+/**
+ * Author: Feiran Wu u7896083
+ */
 @RunWith(AndroidJUnit4.class)
 public class AdminProfileActivityTest {
 

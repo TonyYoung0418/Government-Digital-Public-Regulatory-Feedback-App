@@ -3,7 +3,7 @@ package com.example.myapp.model;
 /**
  * Base class for all data models with a common ID field.
  *
- * Author:
+ * Author: Yixiao Zhao u8022117
  */
 public class DataItem {
     private int id; //ID

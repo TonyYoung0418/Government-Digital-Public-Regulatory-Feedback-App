@@ -25,6 +25,9 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.Assert.assertTrue;
 
+/**
+ * Author: Feiran Wu u7896083
+ */
 @RunWith(AndroidJUnit4.class)
 public class ChartDetailActivityTest {
 

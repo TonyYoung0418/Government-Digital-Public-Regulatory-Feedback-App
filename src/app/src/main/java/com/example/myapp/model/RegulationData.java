@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * Represents a government regulation entry.
  *
- * Author:
+ * Author: Yixiao Zhao u8022117
  */
 public class RegulationData extends DataItem {
     private String regulationName;

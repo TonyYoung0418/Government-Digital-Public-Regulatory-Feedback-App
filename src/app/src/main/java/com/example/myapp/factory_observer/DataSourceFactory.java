@@ -11,7 +11,7 @@ import com.example.myapp.model.DataItem;
 /**
  * Factory for creating DataSource instances, supporting both file-based and streaming sources.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class DataSourceFactory {
 

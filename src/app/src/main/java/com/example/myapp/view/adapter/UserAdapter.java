@@ -1,16 +1,3 @@
-/**
- * RecyclerView Adapter for displaying a list of users with profile images.
- *
- * <p>This adapter handles:
- * <ul>
- *   <li>Binding UserData fields (ID, name, email) to item views</li>
- *   <li>Assigning a profile image resource consistently based on position</li>
- *   <li>Updating the UserData object with the selected profile image ID</li>
- *   <li>Handling item click events via an OnUserClickListener callback</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.adapter;
 
 import android.view.LayoutInflater;
@@ -27,6 +14,19 @@ import com.google.android.material.imageview.ShapeableImageView;
 
 import java.util.List;
 
+/**
+ * RecyclerView Adapter for displaying a list of users with profile images.
+ *
+ * <p>This adapter handles:
+ * <ul>
+ *   <li>Binding UserData fields (ID, name, email) to item views</li>
+ *   <li>Assigning a profile image resource consistently based on position</li>
+ *   <li>Updating the UserData object with the selected profile image ID</li>
+ *   <li>Handling item click events via an OnUserClickListener callback</li>
+ * </ul>
+ *
+ * @author  Yixiao Zhao u8022117
+ */
 public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder> {
 
     // Data source for the adapter

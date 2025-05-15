@@ -29,7 +29,7 @@ import java.util.Set;
  * - Searches by category and keyword
  * - Delegates CRUD operations to the underlying DaoRepository
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 @RunWith(MockitoJUnitRunner.class)
 public class RegulationServiceTest {

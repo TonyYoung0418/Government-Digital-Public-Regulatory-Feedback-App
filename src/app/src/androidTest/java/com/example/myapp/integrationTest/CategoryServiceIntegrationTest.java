@@ -26,7 +26,7 @@ import java.util.List;
  * - Validates retrieval of all predefined categories.
  * - Ensures test isolation by backing up and restoring FireStore 'categories' collection.
  *
- * Author:
+ * Author: Chengxu Yang u7954427
  */
 @RunWith(AndroidJUnit4.class)
 public class CategoryServiceIntegrationTest {

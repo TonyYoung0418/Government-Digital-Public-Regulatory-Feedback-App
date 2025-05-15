@@ -8,7 +8,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
  * Repository class for managing Admin accounts in FireStore.
  * Valid admin IDs must be within the range [10000, 10009].
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class AdminRepository {
     private static final int MIN_ID = 10000;

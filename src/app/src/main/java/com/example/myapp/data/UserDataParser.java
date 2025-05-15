@@ -6,7 +6,7 @@ import com.example.myapp.model.UserData;
 /**
  * Parses an XML element into a UserData object containing account and profile information.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class UserDataParser implements DataParser<UserData> {
 

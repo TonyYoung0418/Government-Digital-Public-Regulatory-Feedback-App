@@ -1,16 +1,3 @@
-/**
- * Activity for displaying a detailed feedback summary in a horizontal bar chart.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Toolbar setup with back navigation</li>
- *   <li>Loading feedback and regulation data to populate the chart</li>
- *   <li>Custom gesture handling on the chart for zoom in/out</li>
- *   <li>Keyboard shortcuts for zooming via 'I' and 'O'</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
@@ -40,6 +27,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Activity for displaying a detailed feedback summary in a horizontal bar chart.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Toolbar setup with back navigation</li>
+ *   <li>Loading feedback and regulation data to populate the chart</li>
+ *   <li>Custom gesture handling on the chart for zoom in/out</li>
+ *   <li>Keyboard shortcuts for zooming via 'I' and 'O'</li>
+ * </ul>
+ *
+ * @author Yijia Wang (u7952272)
+ */
 public class ChartDetailActivity extends AppCompatActivity {
     // Reference to the horizontal bar chart view
     private HorizontalBarChart chart;

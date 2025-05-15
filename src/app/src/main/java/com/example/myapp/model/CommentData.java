@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 /**
  * Represents a comment made by a user on a feedback.
  *
- * Author:
+ * Author: Yixiao Zhao u8022117
  */
 public class CommentData extends DataItem {
     private int feedbackID;

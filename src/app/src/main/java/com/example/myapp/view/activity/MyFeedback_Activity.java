@@ -1,18 +1,3 @@
-/**
- * Activity for displaying the current user's feedback entries.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Edge-to-edge layout configuration</li>
- *   <li>Retrieving user ID from SharedPreferences</li>
- *   <li>Applying window insets to accommodate system bars</li>
- *   <li>Toolbar setup with up-navigation</li>
- *   <li>Loading feedback entries for the logged-in user via FeedbackService</li>
- *   <li>Displaying feedback in a ListView using FeedbackDataAdapter</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.activity;
 
 import android.content.SharedPreferences;
@@ -38,6 +23,21 @@ import com.google.android.material.appbar.MaterialToolbar;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Activity for displaying the current user's feedback entries.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Edge-to-edge layout configuration</li>
+ *   <li>Retrieving user ID from SharedPreferences</li>
+ *   <li>Applying window insets to accommodate system bars</li>
+ *   <li>Toolbar setup with up-navigation</li>
+ *   <li>Loading feedback entries for the logged-in user via FeedbackService</li>
+ *   <li>Displaying feedback in a ListView using FeedbackDataAdapter</li>
+ * </ul>
+ *
+ * @author Chengxu Yang u7954427
+ */
 public class MyFeedback_Activity extends AppCompatActivity {
 
     // Tag for logging

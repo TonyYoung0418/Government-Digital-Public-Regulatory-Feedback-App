@@ -1,19 +1,3 @@
-/**
- * Activity for displaying an administrator's user profile.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Edge-to-edge layout to extend content under system bars</li>
- *   <li>Toolbar initialization with up-navigation</li>
- *   <li>Intent parsing for TEST_MODE flag, user ID, and optional profile image</li>
- *   <li>Asynchronous loading of user data via UserService with success/failure callbacks</li>
- *   <li>Binding of user fields (name, ID, email, phone, introduction) to UI views</li>
- *   <li>Error handling through logs and Toast messages</li>
- *   <li>Navigation actions logged for Espresso verification</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.activity;
 
 import static java.lang.Thread.sleep;
@@ -40,6 +24,22 @@ import com.example.myapp.service.UserService;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 
+/**
+ * Activity for displaying an administrator's user profile.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Edge-to-edge layout to extend content under system bars</li>
+ *   <li>Toolbar initialization with up-navigation</li>
+ *   <li>Intent parsing for TEST_MODE flag, user ID, and optional profile image</li>
+ *   <li>Asynchronous loading of user data via UserService with success/failure callbacks</li>
+ *   <li>Binding of user fields (name, ID, email, phone, introduction) to UI views</li>
+ *   <li>Error handling through logs and Toast messages</li>
+ *   <li>Navigation actions logged for Espresso verification</li>
+ * </ul>
+ *
+ * @author Yixiao Zhao u8022117
+ */
 public class Admin_Profile_activity extends AppCompatActivity {
     // UI references for profile fields
     private TextView nameView, idView, emailView, phoneView, introView;

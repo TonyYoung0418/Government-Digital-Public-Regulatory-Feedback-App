@@ -24,7 +24,7 @@ import java.util.List;
  * Verifies that UserService correctly delegates all calls
  * to its underlying UserRepository.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 public class UserServiceTest {
 

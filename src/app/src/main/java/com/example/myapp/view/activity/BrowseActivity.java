@@ -1,16 +1,3 @@
-/**
- * Activity for browsing regulation categories and navigating to the regulations list.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Edge-to-edge layout configuration</li>
- *   <li>Toolbar setup with back/up navigation</li>
- *   <li>Applying window inset padding to the main view</li>
- *   <li>Mapping category view clicks to category IDs and starting RegulationsActivity</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -27,6 +14,19 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.myapp.R;
 import com.example.myapp.view.activity.RegulationsActivity;
 
+/**
+ * Activity for browsing regulation categories and navigating to the regulations list.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Edge-to-edge layout configuration</li>
+ *   <li>Toolbar setup with back/up navigation</li>
+ *   <li>Applying window inset padding to the main view</li>
+ *   <li>Mapping category view clicks to category IDs and starting RegulationsActivity</li>
+ * </ul>
+ *
+ * @author Chengxu Yang u7954427
+ */
 public class BrowseActivity extends AppCompatActivity {
 
     @Override

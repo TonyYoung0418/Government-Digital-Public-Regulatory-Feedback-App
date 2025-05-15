@@ -20,7 +20,7 @@ import java.util.concurrent.Executors;
  * Application-level singleton for storing DAO repositories across the app lifecycle.
  * Initializes the repositories for regulations, feedbacks, and comments.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class LocalData extends Application {
 

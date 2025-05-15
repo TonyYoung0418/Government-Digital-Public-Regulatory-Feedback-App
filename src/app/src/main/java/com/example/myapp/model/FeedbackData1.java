@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Represents a feedback entry submitted by a user.
  *
- * Author:
+ * Author: Yixiao Zhao u8022117
  */
 public class FeedbackData1 extends DataItem {
     private int regulationID;

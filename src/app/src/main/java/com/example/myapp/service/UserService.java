@@ -13,7 +13,7 @@ import java.util.List;
  * Service layer for user account management.
  * Wraps FireStore-based UserRepository with production/test constructors.
  *
- * Author:
+ * Author: Yixiao Zhao u8022117
  */
 public class UserService {
     private static UserService instance;

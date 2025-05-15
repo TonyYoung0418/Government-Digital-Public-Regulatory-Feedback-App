@@ -8,7 +8,7 @@ import com.example.myapp.model.DataItem;
  *
  * @param <T> a type extending DataItem
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public interface DataSource<T extends DataItem> {
 

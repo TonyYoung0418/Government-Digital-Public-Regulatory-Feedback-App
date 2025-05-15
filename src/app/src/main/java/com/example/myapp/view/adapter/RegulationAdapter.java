@@ -1,14 +1,3 @@
-/**
- * Adapter for displaying a list of regulations in a RecyclerView.
- *
- * <p>This adapter handles:
- * <ul>
- *   <li>Binding RegulationData fields (ID, name, category, truncated content) to item views</li>
- *   <li>Handling item click events through an OnItemClickListener callback</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.adapter;
 
 import android.view.LayoutInflater;
@@ -24,6 +13,17 @@ import com.example.myapp.model.RegulationData;
 
 import java.util.List;
 
+/**
+ * Adapter for displaying a list of regulations in a RecyclerView.
+ *
+ * <p>This adapter handles:
+ * <ul>
+ *   <li>Binding RegulationData fields (ID, name, category, truncated content) to item views</li>
+ *   <li>Handling item click events through an OnItemClickListener callback</li>
+ * </ul>
+ *
+ * @author Chengxu Yang u7954427
+ */
 public class RegulationAdapter extends RecyclerView.Adapter<RegulationAdapter.RegulationViewHolder> {
 
     private List<RegulationData> regulationList;

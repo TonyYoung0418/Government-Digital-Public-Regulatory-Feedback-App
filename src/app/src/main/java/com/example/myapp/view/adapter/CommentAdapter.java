@@ -1,15 +1,3 @@
-/**
- * Adapter for displaying comment items in a RecyclerView.
- *
- * <p>This adapter handles:
- * <ul>
- *   <li>Inflating the comment item layout for each entry</li>
- *   <li>Binding CommentData fields (content, timestamp, user ID) to the UI</li>
- *   <li>Formatting timestamps using SimpleDateFormat</li>
- * </ul>
- *
- * @author Zhihao Li (u7985777)
- */
 package com.example.myapp.view.adapter;
 
 import android.content.Context;
@@ -29,7 +17,18 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-
+/**
+ * Adapter for displaying comment items in a RecyclerView.
+ *
+ * <p>This adapter handles:
+ * <ul>
+ *   <li>Inflating the comment item layout for each entry</li>
+ *   <li>Binding CommentData fields (content, timestamp, user ID) to the UI</li>
+ *   <li>Formatting timestamps using SimpleDateFormat</li>
+ * </ul>
+ *
+ * @author Zhihao Li (u7985777)
+ */
 public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentViewHolder> {
 
     private static final String TAG = "CommentAdapter";

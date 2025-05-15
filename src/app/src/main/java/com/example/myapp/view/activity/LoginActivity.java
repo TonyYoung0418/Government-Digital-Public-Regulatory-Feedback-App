@@ -1,17 +1,3 @@
-/**
- * Activity for handling user login via email and password.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Binding UI components for email, password, and login button</li>
- *   <li>Validating input fields for non-empty values</li>
- *   <li>Performing asynchronous authentication via AuthService</li>
- *   <li>Storing authenticated user info in SharedPreferences</li>
- *   <li>Navigating to the appropriate dashboard based on user role</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,6 +13,20 @@ import com.example.myapp.R;
 import com.example.myapp.service.AuthService;
 import com.example.myapp.service.AuthService.LoginCallback;
 
+/**
+ * Activity for handling user login via email and password.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Binding UI components for email, password, and login button</li>
+ *   <li>Validating input fields for non-empty values</li>
+ *   <li>Performing asynchronous authentication via AuthService</li>
+ *   <li>Storing authenticated user info in SharedPreferences</li>
+ *   <li>Navigating to the appropriate dashboard based on user role</li>
+ * </ul>
+ *
+ * @author Chengxu Yang u7954427
+ */
 public class LoginActivity extends AppCompatActivity {
     // Input field for user email
     private EditText editTextEmail;

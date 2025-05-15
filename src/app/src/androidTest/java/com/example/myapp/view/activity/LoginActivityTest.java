@@ -36,6 +36,8 @@ import org.junit.runner.RunWith;
  *   <li>Valid user credentials ("user"/"123") → launches UserDashboardActivity</li>
  *   <li>Valid admin credentials ("admin"/"123") → launches AdminDashboardActivity</li>
  * </ul>
+ *
+ * Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class LoginActivityTest {

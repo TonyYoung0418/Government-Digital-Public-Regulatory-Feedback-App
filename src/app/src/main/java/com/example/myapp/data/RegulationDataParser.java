@@ -14,7 +14,7 @@ import com.example.myapp.util.CategoryMapper;
  * Parses regulation data from JSON into RegulationData objects,
  * using a CategoryMapper to convert string categories into category IDs.
  *
- * Author:
+ * Author: Feiran Wu u7896083
  */
 public class RegulationDataParser implements JsonDataParser<RegulationData> {
 

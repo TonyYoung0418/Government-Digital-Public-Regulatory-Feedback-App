@@ -1,16 +1,3 @@
-/**
- * Activity for displaying the user dashboard with navigation cards and an AI chat button.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Retrieving the current user ID from SharedPreferences</li>
- *   <li>Initializing dashboard cards and status text views</li>
- *   <li>Handling click events to navigate to profile, feedback, regulations, search, and AI chat screens</li>
- *   <li>Updating the dashboard display information</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -27,6 +14,19 @@ import androidx.cardview.widget.CardView;
 
 import com.example.myapp.R;
 
+/**
+ * Activity for displaying the user dashboard with navigation cards and an AI chat button.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Retrieving the current user ID from SharedPreferences</li>
+ *   <li>Initializing dashboard cards and status text views</li>
+ *   <li>Handling click events to navigate to profile, feedback, regulations, search, and AI chat screens</li>
+ *   <li>Updating the dashboard display information</li>
+ * </ul>
+ *
+ * @author Chengxu Yang u7954427
+ */
 public class UserDashboardActivity extends AppCompatActivity implements View.OnClickListener {
 
     // SharedPreferences file and key for storing user ID

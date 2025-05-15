@@ -15,6 +15,8 @@ import java.util.List;
 /**
  * Test-only stub for CommentService.
  * All methods operate on in-memory store and never hit Firebase.
+ *
+ * Author: Zhihao Li (u7985777)
  */
 public class CommentService {
     private static final String TAG = "FeedbackDetailActivity";
