@@ -25,9 +25,11 @@ import java.util.List;
 import static org.junit.Assert.*;
 
 /**
- * Instrumentation integration tests for CommentService.
- * Tests addComment(), getAllComments(), and getCommentById().
- * Backs up and restores the 'comments' Firestore collection to ensure repeatability.
+ * Integration test for CommentService.
+ * - Tests addComment(), getAllComments(), and getCommentById().
+ * - Ensures test isolation using backup/restore of the 'comments' FireStore collection.
+ *
+ * Author:
  */
 @RunWith(AndroidJUnit4.class)
 public class CommentServiceIntegrationTest {

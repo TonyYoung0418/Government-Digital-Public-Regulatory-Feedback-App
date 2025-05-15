@@ -8,7 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a feedback entry, extending the base DataItem.
+ * Represents a feedback entry submitted by a user.
+ *
+ * Author:
  */
 public class FeedbackData1 extends DataItem {
     private int regulationID;
@@ -111,9 +113,6 @@ public class FeedbackData1 extends DataItem {
         this.userID = userID;
     }
 
-
-
-
     /**
      * @return the list of comments on this feedback
      */
@@ -121,6 +120,10 @@ public class FeedbackData1 extends DataItem {
         return comments;
     }
 
+    /**
+     * ToString method
+     * @return regulationID, content, isPublic, timeStamp and userID
+     */
     @Override
     public String toString() {
         return "FeedbackData{" +

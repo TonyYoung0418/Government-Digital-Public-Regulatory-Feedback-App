@@ -20,7 +20,10 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Unit tests for CommentService, verifying CRUD operations.
+ * Unit tests for CommentService, verifying its ability to perform
+ * basic CRUD operations and delegation to the underlying DaoRepository.
+ *
+ * Author:
  */
 @RunWith(MockitoJUnitRunner.class)
 public class CommentServiceTest {
@@ -32,12 +35,16 @@ public class CommentServiceTest {
     private CommentService service;
     private CommentData c1, c2;
 
+    /**
+     * Sets up the mocked context, repository, and test data before each test.
+     */
     @Before
     public void setUp() {
-        // Context→LocalData→DaoRepository
+        // Mock context chain: Context → LocalData → DaoRepository
         when(mockContext.getApplicationContext()).thenReturn(mockLocalData);
         doReturn(mockRepo).when(mockLocalData).getRepo("comments");
 
+        // Sample comments
         c1 = new CommentData();
         c1.setId(1);
         c1.setUserID(100);
@@ -48,38 +55,48 @@ public class CommentServiceTest {
         c2.setUserID(200);
         c2.setContent("Second comment");
 
-
         service = new CommentService(mockContext);
         when(mockRepo.getAllInOrder()).thenReturn(Arrays.asList(c1, c2));
     }
 
+    /**
+     * Tests that getAllComments() returns all comment objects from the repository.
+     */
     @Test
     public void testGetAllComments() {
         List<CommentData> list = service.getAllComments();
-        assertEquals(2, list.size());
-        assertSame(c1, list.get(0));
-        assertSame(c2, list.get(1));
+        assertEquals("Should return 2 comments", 2, list.size());
+        assertSame("First comment should match", c1, list.get(0));
+        assertSame("Second comment should match", c2, list.get(1));
         verify(mockRepo, times(1)).getAllInOrder();
     }
 
+    /**
+     * Tests that getCommentById() returns the correct comment when it exists.
+     */
     @Test
     public void testGetCommentById_found() {
         CommentData found = service.getCommentById(2);
-        assertNotNull(found);
+        assertNotNull("Comment with ID 2 should be found", found);
         assertEquals(2, found.getId());
         verify(mockRepo, times(1)).getAllInOrder();
     }
 
+    /**
+     * Tests that getCommentById() returns null when the comment ID is not found.
+     */
     @Test
     public void testGetCommentById_notFound() {
         CommentData not = service.getCommentById(999);
-        assertNull(not);
+        assertNull("Non-existent comment ID should return null", not);
     }
 
+    /**
+     * Tests that addComment() correctly delegates to the repository.
+     */
     @Test
     public void testAddComment() {
         service.addComment(c1);
         verify(mockRepo, times(1)).add(c1);
     }
-
 }

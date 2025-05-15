@@ -22,12 +22,13 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Uploads RegulationData parsed from an XML file to Firestore.
+ * Uploads RegulationData from JSON (in raw resources) to FireStore using the "regulations" collection.
+ *
+ * Author:
  */
 public class RegulationDataUploader {
     private static final String TAG = "RegulationDataUploader";
     private static final String COLLECTION = "regulations";
-
     private final FirebaseFirestore firestore;
     private final Context context;
 
@@ -39,7 +40,7 @@ public class RegulationDataUploader {
     }
 
     /**
-     * Loads RegulationData
+     * Loads RegulationData from raw JSON and uploads each entry to FireStore.
      */
     public void uploadFromJson() {
         // Use existing XmlDataSource and RegulationDataParser to parse the XML into a list of RegulationData objects
@@ -54,7 +55,6 @@ public class RegulationDataUploader {
             map.put("name",            regulation.getRegulationName());
             map.put("category_id",     regulation.getCategoryID());
             map.put("content",         regulation.getContent());
-            // Add additional fields here if RegulationData class is extended
 
             firestore.collection(COLLECTION)
                     .document(docId)                   // Use regulationID as the document ID

@@ -6,7 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a regulation, extending the base DataItem.
+ * Represents a government regulation entry.
+ *
+ * Author:
  */
 public class RegulationData extends DataItem {
     private String regulationName;
@@ -84,7 +86,10 @@ public class RegulationData extends DataItem {
         this.content = content;
     }
 
-
+    /**
+     * ToString method
+     * @return id, regulationName, categoryID and content
+     */
     @Override
     public String toString() {
         return "RegulationData{" +

@@ -6,7 +6,9 @@ import com.google.firebase.firestore.PropertyName;
 import java.time.LocalDateTime;
 
 /**
- * Represents a comment data item, extending the base DataItem.
+ * Represents a comment made by a user on a feedback.
+ *
+ * Author:
  */
 public class CommentData extends DataItem {
     private int feedbackID;
@@ -100,7 +102,10 @@ public class CommentData extends DataItem {
         this.userID = userID;
     }
 
-
+    /**
+     * ToString method
+     * @return id, feedbackID, content, timeStamp and userID
+     */
     @Override
     public String toString() {
         return "CommentData{" +

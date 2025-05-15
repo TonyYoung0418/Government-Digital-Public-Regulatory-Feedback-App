@@ -4,14 +4,19 @@ import org.w3c.dom.Element;
 import com.example.myapp.model.DataItem;
 
 /**
- * Parser interface to convert a DOM Element into a DataItem instance.
- * @param <T> Type of DataItem
+ * Interface for parsing an XML Element into a specific DataItem type.
+ *
+ * @param <T> a type extending DataItem
+ *
+ * Author:
  */
 public interface DataParser<T extends DataItem> {
+
     /**
-     * Parse a DOM Element into a T object.
-     * @param element XML Element representing the data
-     * @return Parsed T instance
+     * Parses an XML element into an instance of type T.
+     *
+     * @param element the DOM XML element to parse
+     * @return the parsed DataItem object of type T
      */
     T parse(Element element);
 }

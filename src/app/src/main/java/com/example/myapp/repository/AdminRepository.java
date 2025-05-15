@@ -1,21 +1,14 @@
 package com.example.myapp.repository;
 
-import androidx.annotation.NonNull;
-
 import com.example.myapp.model.AdminData;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.CollectionReference;
-import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.SetOptions;
-
-import java.util.HashMap;
-import java.util.Map;
 
 /**
- * Repository class for managing Admin documents in Firestore.
- * IDs must be in the range [10000, 10009].
+ * Repository class for managing Admin accounts in FireStore.
+ * Valid admin IDs must be within the range [10000, 10009].
+ *
+ * Author:
  */
 public class AdminRepository {
     private static final int MIN_ID = 10000;
@@ -30,6 +23,9 @@ public class AdminRepository {
         colRef = db.collection("accounts");
     }
 
+    /**
+     * Returns a singleton instance of AdminRepository.
+     */
     public static synchronized AdminRepository getInstance() {
         if (instance == null) {
             instance = new AdminRepository();
@@ -37,12 +33,14 @@ public class AdminRepository {
         return instance;
     }
 
-    // Validate that the admin ID is within the allowed range
+    /**
+     * Validates that the admin ID is within the allowed range.
+     *
+     * @param id the admin ID to check
+     */
     private void validateAdminId(int id) {
         if (id < MIN_ID || id > MAX_ID) {
-            throw new IllegalArgumentException(
-                    "Admin ID must be between " + MIN_ID + " and " + MAX_ID + ". Given: " + id
-            );
+            throw new IllegalArgumentException("Admin ID must be between " + MIN_ID + " and " + MAX_ID + ". Given: " + id);
         }
     }
 }

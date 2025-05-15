@@ -5,7 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- 1. 添加 Toolbar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar_private"
         android:layout_width="match_parent"
@@ -14,7 +13,6 @@
         app:title="Private Profile"
         app:titleTextColor="@android:color/widget_edittext_dark" />
 
-    <!-- 原有内容 -->
     <TextView
         android:id="@+id/text_private_msg"
         android:layout_width="wrap_content"

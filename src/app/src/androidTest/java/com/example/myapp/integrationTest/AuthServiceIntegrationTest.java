@@ -17,6 +17,13 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Integration tests for AuthService.
+ * Validates login success and failure against FireStore 'accounts' collection.
+ * Ensures clean environment by backing up and restoring the original data.
+ *
+ * Author:
+ */
 @RunWith(AndroidJUnit4.class)
 public class AuthServiceIntegrationTest {
     private static final String COLLECTION = "accounts";

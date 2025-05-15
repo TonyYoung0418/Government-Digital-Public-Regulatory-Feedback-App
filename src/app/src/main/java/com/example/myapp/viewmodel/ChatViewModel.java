@@ -18,10 +18,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * ViewModel for the chat screen.
- * - Exposes LiveData of all messages.
- * - Inserts user messages immediately.
- * - Calls the LLM client and inserts AI replies when ready.
+ * ViewModel for the chat UI.
+ * Maintains LiveData of all messages in the chat.
+ * Handles sending user messages and receiving LLM responses.
+ *
+ * Author:
  */
 public class ChatViewModel extends AndroidViewModel {
     private final ChatMessageDao dao;

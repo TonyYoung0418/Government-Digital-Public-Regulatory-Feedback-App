@@ -16,8 +16,15 @@ import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
+/**
+ * Application-level singleton for storing DAO repositories across the app lifecycle.
+ * Initializes the repositories for regulations, feedbacks, and comments.
+ *
+ * Author:
+ */
 public class LocalData extends Application {
-    // Map from Firestore collection name to its DaoRepository instance
+
+    // Map from FireStore collection name to its DaoRepository instance
     private final Map<String, DaoRepository<? extends DataItem>> repos = new HashMap<>();
 
     @Override
@@ -30,13 +37,12 @@ public class LocalData extends Application {
     }
 
     /**
-     * Retrieves the DaoRepository for the given Firestore collection.
+     * Retrieves the repository instance for a given FireStore collection.
      *
-     * @param collectionName the Firestore collection key (e.g. "accounts")
-     * @param <T>            the DataItem subtype managed by the repository
-     * @return the matching DaoRepository<T>, or null if not registered
+     * @param collectionName the name of the FireStore collection
+     * @param <T>            the type of the data item
+     * @return a typed DaoRepository
      */
-    @SuppressWarnings("unchecked")
     public <T extends DataItem> DaoRepository<T> getRepo(String collectionName) {
         return (DaoRepository<T>) repos.get(collectionName);
     }

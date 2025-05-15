@@ -13,6 +13,8 @@ import java.util.regex.Pattern;
  * Provides search capabilities over a list of UserData objects, supporting
  * free-text searches, structured queries with field-based filters, "show all",
  * and both AND/OR logic across fields.
+ *
+ * Author: Yijia Wang (u7952272)
  */
 public class UserDataSearcher {
 
