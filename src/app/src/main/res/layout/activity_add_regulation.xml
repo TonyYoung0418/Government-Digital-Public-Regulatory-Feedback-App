@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout File: activity_add_regulation.xml
+    Purpose: Defines the UI for the screen where admins can add a new regulation.
+    Includes a toolbar and a form with input fields for Regulation ID, Name, Category ID, and Content,
+    followed by a Save button.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"

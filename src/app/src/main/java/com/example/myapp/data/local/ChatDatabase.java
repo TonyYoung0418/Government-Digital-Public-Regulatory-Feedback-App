@@ -6,15 +6,29 @@ import androidx.room.RoomDatabase;
 import android.content.Context;
 
 /**
- * Room database that holds the chat messages.
+ * Singleton RoomDatabase instance that stores chat messages using the ChatMessage entity.
+ *
+ * Author:
  */
 @Database(entities = { ChatMessage.class }, version = 1, exportSchema = false)
 public abstract class ChatDatabase extends RoomDatabase {
+
+    /**
+     * Abstract method to get the ChatMessageDao for accessing chat messages.
+     *
+     * @return ChatMessageDao instance
+     */
     public abstract ChatMessageDao chatMessageDao();
 
-    // Singleton instance
+    // Singleton instance of ChatDatabase
     private static volatile ChatDatabase INSTANCE;
 
+    /**
+     * Returns a singleton instance of the ChatDatabase.
+     *
+     * @param context application context
+     * @return singleton ChatDatabase instance
+     */
     public static ChatDatabase getInstance(Context context) {
         if (INSTANCE == null) {
             synchronized (ChatDatabase.class) {

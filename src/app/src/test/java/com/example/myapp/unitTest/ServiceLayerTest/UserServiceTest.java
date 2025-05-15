@@ -19,8 +19,12 @@ import org.mockito.MockitoAnnotations;
 import java.util.List;
 
 /**
- * Unit tests for UserService.
- * Verifies that calls are correctly delegated to UserRepository.
+ * Unit tests for the UserService class.
+ *
+ * Verifies that UserService correctly delegates all calls
+ * to its underlying UserRepository.
+ *
+ * Author:
  */
 public class UserServiceTest {
 
@@ -29,11 +33,18 @@ public class UserServiceTest {
 
     private UserService userService;
 
-    @Before public void setUp() {
+    /**
+     * Initializes mocks and sets up the service before each test.
+     */
+    @Before
+    public void setUp() {
         MockitoAnnotations.openMocks(this);
         userService = new UserService(mockUserRepo);
     }
 
+    /**
+     * Verifies that findUserById() is delegated to the repository.
+     */
     @Test
     public void findUserById_delegatesToRepository() {
         OnSuccessListener<UserData> onSuccess = data -> {};
@@ -41,13 +52,14 @@ public class UserServiceTest {
 
         userService.findUserById(123, onSuccess, onFailure);
 
-        verify(mockUserRepo)
-                .findUserById(eq(123), eq(onSuccess), eq(onFailure));
+        verify(mockUserRepo).findUserById(eq(123), eq(onSuccess), eq(onFailure));
     }
 
+    /**
+     * Verifies that addUser() passes parameters to the repository.
+     */
     @Test
     public void addUser_delegatesToRepository() {
-        // Now use the full constructor for UserData
         UserData user = new UserData(
                 42,                     // accountID
                 "Alice",                // name
@@ -62,10 +74,12 @@ public class UserServiceTest {
 
         userService.addUser(user, ok, fail);
 
-        verify(mockUserRepo)
-                .addUser(eq(user), eq(ok), eq(fail));
+        verify(mockUserRepo).addUser(eq(user), eq(ok), eq(fail));
     }
 
+    /**
+     * Verifies that updateUser() is delegated correctly.
+     */
     @Test
     public void updateUser_delegatesToRepository() {
         UserData user = new UserData(
@@ -77,10 +91,12 @@ public class UserServiceTest {
 
         userService.updateUser(user, ok, fail);
 
-        verify(mockUserRepo)
-                .updateUser(eq(user), eq(ok), eq(fail));
+        verify(mockUserRepo).updateUser(eq(user), eq(ok), eq(fail));
     }
 
+    /**
+     * Verifies that deleteUser() is delegated to the repository.
+     */
     @Test
     public void deleteUser_delegatesToRepository() {
         OnSuccessListener<Void> ok = v -> {};
@@ -88,10 +104,12 @@ public class UserServiceTest {
 
         userService.deleteUser(321, ok, fail);
 
-        verify(mockUserRepo)
-                .deleteUser(eq(321), eq(ok), eq(fail));
+        verify(mockUserRepo).deleteUser(eq(321), eq(ok), eq(fail));
     }
 
+    /**
+     * Verifies that setUserPrivacy() is delegated to the repository.
+     */
     @Test
     public void setUserPrivacy_delegatesToRepository() {
         OnSuccessListener<Void> ok = v -> {};
@@ -99,10 +117,12 @@ public class UserServiceTest {
 
         userService.setUserPrivacy(555, true, ok, fail);
 
-        verify(mockUserRepo)
-                .setUserPrivacy(eq(555), eq(true), eq(ok), eq(fail));
+        verify(mockUserRepo).setUserPrivacy(eq(555), eq(true), eq(ok), eq(fail));
     }
 
+    /**
+     * Verifies that getUserProfile() reuses findUserById().
+     */
     @Test
     public void getUserProfile_reusesFindUserById() {
         OnSuccessListener<UserData> onSuccess = data -> {};
@@ -110,11 +130,12 @@ public class UserServiceTest {
 
         userService.getUserProfile(777, onSuccess, onFailure);
 
-        // Internally calls findUserById(...)
-        verify(mockUserRepo)
-                .findUserById(eq(777), eq(onSuccess), eq(onFailure));
+        verify(mockUserRepo).findUserById(eq(777), eq(onSuccess), eq(onFailure));
     }
 
+    /**
+     * Verifies that getAllUsers() is passed through to the repository.
+     */
     @Test
     public void getAllUsers_delegatesToRepository() {
         OnSuccessListener<List<UserData>> onSuccess = list -> {};
@@ -122,7 +143,6 @@ public class UserServiceTest {
 
         userService.getAllUsers(onSuccess, onFailure);
 
-        verify(mockUserRepo)
-                .getAllUsers(eq(onSuccess), eq(onFailure));
+        verify(mockUserRepo).getAllUsers(eq(onSuccess), eq(onFailure));
     }
 }

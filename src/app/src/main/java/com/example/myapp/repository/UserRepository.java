@@ -17,8 +17,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Repository class for managing User documents in Firestore.
+ * Repository class for managing User documents in FireStore.
  * IDs must be in the range [10010, 19999].
+ *
+ * Author:
  */
 public class UserRepository {
     private static final int MIN_ID = 10010;
@@ -188,7 +190,7 @@ public class UserRepository {
     }
 
     /**
-     * Fetch all users from Firestore, mapping each field manually instead of using toObject().
+     * Fetch all users from FireStore, mapping each field manually instead of using toObject().
      */
     public void getAllUsers(@NonNull OnSuccessListener<List<UserData>> onSuccess,
                             @NonNull OnFailureListener onFailure) {

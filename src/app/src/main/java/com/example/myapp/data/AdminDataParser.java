@@ -4,9 +4,18 @@ import org.w3c.dom.Element;
 import com.example.myapp.model.AdminData;
 
 /**
- * Parser implementation to convert an XML element into an AdminData instance.
+ * Parses an XML element into an AdminData object, including admin-specific username, email, and credentials.
+ *
+ * Author:
  */
 public class AdminDataParser implements DataParser<AdminData> {
+
+    /**
+     * Parses an XML element into an AdminData object.
+     *
+     * @param e the XML element containing admin data
+     * @return an AdminData instance
+     */
     @Override
     public AdminData parse(Element e) {
         int accountID = Integer.parseInt(e.getElementsByTagName("id").item(0).getTextContent());

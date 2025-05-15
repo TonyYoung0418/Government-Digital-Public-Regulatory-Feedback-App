@@ -19,7 +19,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Uploads CommentData parsed from an XML file to Firestore.
+ * Uploads CommentData from XML to FireStore using the "comments" collection.
+ *
+ * Author:
  */
 public class CommentDataUploader {
     private static final String TAG = "CommentDataUploader";
@@ -36,8 +38,9 @@ public class CommentDataUploader {
     }
 
     /**
-     * Loads CommentData from the specified XML file and uploads each record to Firestore.
-     * @param xmlFileName Name of the XML file in assets directory (e.g., "commentdata.xml").
+     * Loads CommentData from XML and uploads to FireStore.
+     *
+     * @param xmlFileName name of the XML file in assets
      */
     public void uploadFromXml(String xmlFileName) {
         // Use existing XmlDataSource and CommentDataParser to parse the XML into a list of CommentData objects
@@ -55,7 +58,6 @@ public class CommentDataUploader {
             // Convert timestamp to ISO string
             map.put("timestamp",    comment.getTimestamp());
             map.put("user_id",      comment.getUserID());
-            // Add additional fields here if CommentData class is extended
 
             firestore.collection(COLLECTION)
                     .document(docId)                   // Use commentID as the document ID

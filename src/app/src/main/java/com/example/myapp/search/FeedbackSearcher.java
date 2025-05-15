@@ -13,6 +13,8 @@ import java.util.regex.Pattern;
  * Provides search capabilities over a list of FeedbackData1 objects, supporting
  * structured queries (field-based filters with AND/OR), free-text searches,
  * "show all" commands, find-by-text, and numeric ID lookups.
+ *
+ * Author: Yijia Wang (u7952272)
  */
 public class FeedbackSearcher {
     private static final Tokenizer tokenizer = new Tokenizer();

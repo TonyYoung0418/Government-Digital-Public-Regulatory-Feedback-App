@@ -7,31 +7,42 @@ import com.example.myapp.repository.AdminRepository;
 import com.example.myapp.repository.DaoRepository;
 import com.example.myapp.repository.UserRepository;
 
+/**
+ * Factory for returning singleton repository instances used across the app.
+ *
+ * Author:
+ */
 public final class RepositoryFactory {
 
     // Private constructor to prevent instantiation
     private RepositoryFactory() { }
 
     /**
-     * Return the singleton AdminRepository.
+     * Returns the singleton instance of AdminRepository.
+     *
+     * @return AdminRepository singleton
      */
     public static AdminRepository getAdminRepository() {
         return AdminRepository.getInstance();
     }
 
     /**
-     * Return the singleton UserRepository.
+     * Returns the singleton instance of UserRepository.
+     *
+     * @param applicationContext the Android application context
+     * @return UserRepository singleton
      */
     public static UserRepository getUserRepository(Context applicationContext) {
         return UserRepository.getInstance();
     }
 
     /**
-     * Return a DaoRepository for any DataItem subtype.
+     * Creates a DaoRepository for the given FireStore collection and data type.
      *
-     * @param collectionName the Firestore collection
-     * @param clazz          the DataItem subclass (e.g. RegulationData.class)
-     * @param <T>            must extend DataItem
+     * @param collectionName the name of the FireStore collection
+     * @param clazz          the model class extending DataItem
+     * @param <T>            type extending DataItem
+     * @return a new DaoRepository instance
      */
     public static <T extends DataItem> DaoRepository<T> getDaoRepository(
             String collectionName,

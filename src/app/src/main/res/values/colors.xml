@@ -1,9 +1,19 @@
+<!--
+        File: colors.xml
+        Purpose: Centralized color palette used across the app UI for consistency.
+    -->
 <resources>
+    <!-- Primary brand color -->
     <color name="colorPrimary">#3F51B5</color>
+    <!-- A darker variant of the primary color -->
     <color name="colorPrimaryVariant">#2C3A8C</color>
+    <!-- Text/icon color to display on primary background -->
     <color name="colorOnPrimary">#FFFFFF</color>
 
+    <!-- App background color -->
     <color name="colorBackground">#FFFFFF</color>
+    <!-- Primary text color -->
     <color name="colorTextPrimary">#000000</color>
+    <!-- Secondary/placeholder text color -->
     <color name="colorTextSecondary">#666666</color>
 </resources>

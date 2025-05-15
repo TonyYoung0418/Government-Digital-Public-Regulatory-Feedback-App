@@ -1,4 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        File: themes.xml
+        Purpose: Defines the main application theme using Material 3 with dark/light mode support.
+    -->
     <!-- Base application theme. -->
     <style name="Base.Theme.Myapp" parent="Theme.Material3.DayNight.NoActionBar">
 

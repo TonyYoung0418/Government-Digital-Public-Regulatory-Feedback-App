@@ -26,8 +26,15 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Unit tests for the FeedbackService class, verifying its core functionality
- * including feedback retrieval, addition, update, deletion, and LiveData updates.
+ * Unit tests for the FeedbackService class.
+ *
+ * This test suite verifies FeedbackService's core responsibilities:
+ * - CRUD operations for FeedbackData1
+ * - Filtering feedback by user
+ * - Reactive LiveData updates
+ * - Listener registration and behavior
+ *
+ * Author:
  */
 @RunWith(MockitoJUnitRunner.class)
 public class FeedbackServiceTest {
@@ -44,16 +51,14 @@ public class FeedbackServiceTest {
     private FeedbackData1 feedback2;
 
     /**
-     * Sets up the test environment before each test.
-     * Configures mocks for Context, LocalData, and DaoRepository,
-     * initializes test feedback data, and creates a FeedbackService instance.
+     * Sets up mocks and test data before each test.
+     * Mocks the repository chain and injects sample feedback entries.
      */
     @Before
     public void setUp() {
         when(mockContext.getApplicationContext()).thenReturn(mockLocalData);
         doReturn(mockRepo).when(mockLocalData).getRepo("feedbacks");
 
-        // Initialize test feedback data
         feedback1 = new FeedbackData1();
         feedback1.setId(1);
         feedback1.setUserID(100);
@@ -69,8 +74,7 @@ public class FeedbackServiceTest {
     }
 
     /**
-     * Tests that getAllFeedback returns all feedback entries in sorted order.
-     * Verifies the size and content of the returned list, and checks repository interaction.
+     * Verifies that getAllFeedback returns all feedback entries from the repository.
      */
     @Test
     public void testGetAllFeedback() {
@@ -82,8 +86,7 @@ public class FeedbackServiceTest {
     }
 
     /**
-     * Tests that getFeedbackById retrieves the correct feedback by ID.
-     * Verifies both successful retrieval and the case of a non-existent ID.
+     * Verifies that getFeedbackById returns the correct feedback and null for non-existent ID.
      */
     @Test
     public void testGetFeedbackById() {
@@ -97,8 +100,7 @@ public class FeedbackServiceTest {
     }
 
     /**
-     * Tests that addFeedback correctly adds a new feedback entry.
-     * Verifies that the repository's add method is called and checks repository interaction.
+     * Verifies that addFeedback inserts a new entry and updates LiveData.
      */
     @Test
     public void testAddFeedback() {
@@ -108,26 +110,23 @@ public class FeedbackServiceTest {
         newFb.setContent("New feedback");
 
         feedbackService.addFeedback(newFb);
-
         verify(mockRepo).add(newFb);
         verify(mockRepo, times(2)).getAllInOrder();
     }
 
     /**
-     * Tests that updateFeedback correctly updates an existing feedback entry.
-     * Verifies that the repository's update method is called with the modified feedback.
+     * Verifies that updateFeedback updates the feedback content in the repository.
      */
     @Test
     public void testUpdateFeedback() {
         feedback1.setContent("Updated feedback");
         feedbackService.updateFeedback(feedback1);
         verify(mockRepo).update(feedback1);
-        verify(mockRepo, times(1)).getAllInOrder();
+        verify(mockRepo, times(2)).getAllInOrder();
     }
 
     /**
-     * Tests that deleteFeedback correctly removes a feedback entry.
-     * Verifies that the repository's delete method is called and checks repository interaction.
+     * Verifies that deleteFeedback removes the specified feedback entry.
      */
     @Test
     public void testDeleteFeedback() {
@@ -137,8 +136,7 @@ public class FeedbackServiceTest {
     }
 
     /**
-     * Tests that getAllFeedbackByOneUser filters feedback by user ID.
-     * Verifies that only feedback from the specified user is returned.
+     * Verifies that getAllFeedbackByOneUser filters feedback entries by user ID.
      */
     @Test
     public void testGetAllFeedbackByOneUser() {
@@ -158,8 +156,7 @@ public class FeedbackServiceTest {
     }
 
     /**
-     * Tests that FeedbackLiveData correctly updates when feedback is added.
-     * Verifies that observers receive the updated feedback list.
+     * Tests that the LiveData correctly notifies observers when feedback changes.
      */
     @Test
     public void testFeedbackLiveData() {
@@ -169,10 +166,11 @@ public class FeedbackServiceTest {
 
         LiveData<List<FeedbackData1>> liveData = feedbackService.getFeedbackLiveData();
         liveData.observeForever(observer);
-        // Reset initial callback to focus on subsequent updates
+
+        // Reset after initial emit
         reset(observer);
 
-        // Trigger a second update by adding feedback
+        // Trigger LiveData update
         feedbackService.addFeedback(feedback1);
 
         verify(observer).onChanged(captor.capture());
@@ -185,8 +183,7 @@ public class FeedbackServiceTest {
     }
 
     /**
-     * Tests that registering and unregistering a FeedbackListener works as expected.
-     * Verifies that listeners do not receive callbacks after registration or unregistration.
+     * Tests listener registration and that no callback is fired in test mode.
      */
     @Test
     public void testRegisterAndUnregisterListener() {

@@ -8,9 +8,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Parser implementation to convert an XML element into a CategoryData instance.
+ * Parses an XML element into a CategoryData object, used for displaying category info in the app.
+ *
+ * Author:
  */
 public class CategoryDataParser implements DataParser<CategoryData> {
+
+    /**
+     * Parses an XML element into a CategoryData object.
+     *
+     * @param e the XML element containing category information
+     * @return a CategoryData instance
+     */
     @Override
     public CategoryData parse(Element e) {
         int categoryID = Integer.parseInt(e.getElementsByTagName("id").item(0).getTextContent());

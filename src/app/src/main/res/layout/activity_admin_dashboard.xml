@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout File: activity_admin_dashboard.xml
+    Purpose: Admin dashboard interface that provides entry points to feedback, regulation management,
+    user search, and summary charts. Utilizes cards and a scroll view.
+-->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"

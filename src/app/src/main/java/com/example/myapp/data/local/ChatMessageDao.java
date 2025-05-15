@@ -8,15 +8,26 @@ import androidx.room.Query;
 import java.util.List;
 
 /**
- * DAO for inserting and querying chat messages.
+ * Data Access Object (DAO) for querying and inserting chat messages.
+ *
+ * Author:
  */
 @Dao
 public interface ChatMessageDao {
-    /** Select all messages in chronological order. */
+
+    /**
+     * Retrieves all chat messages ordered by timestamp (oldest first).
+     *
+     * @return LiveData list of all ChatMessage objects
+     */
     @Query("SELECT * FROM chat_messages ORDER BY timestamp ASC")
     LiveData<List<ChatMessage>> getAllMessages();
 
-    /** Insert a single new message into the database. */
+    /**
+     * Inserts a new ChatMessage into the database.
+     *
+     * @param message the message to insert
+     */
     @Insert
     void insert(ChatMessage message);
 }

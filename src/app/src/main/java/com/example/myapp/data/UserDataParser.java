@@ -4,9 +4,18 @@ import org.w3c.dom.Element;
 import com.example.myapp.model.UserData;
 
 /**
- * Parser implementation to convert an XML element into a UserData instance.
+ * Parses an XML element into a UserData object containing account and profile information.
+ *
+ * Author:
  */
 public class UserDataParser implements DataParser<UserData> {
+
+    /**
+     * Parses the given XML element into a UserData instance.
+     *
+     * @param e the XML element containing user data
+     * @return UserData object with parsed fields
+     */
     @Override
     public UserData parse(Element e) {
         int accountID = Integer.parseInt(e.getElementsByTagName("id").item(0).getTextContent());

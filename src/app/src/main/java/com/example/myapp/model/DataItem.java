@@ -1,5 +1,10 @@
 package com.example.myapp.model;
 
+/**
+ * Base class for all data models with a common ID field.
+ *
+ * Author:
+ */
 public class DataItem {
     private int id; //ID
 

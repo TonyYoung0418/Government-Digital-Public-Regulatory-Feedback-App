@@ -1,18 +1,4 @@
-# [G0 - Team Name] Report
-
-The following is a report template to help your team successfully provide all the details necessary for your report in a structured and organised manner. Please give a straightforward and concise report that best demonstrates your project. Note that a good report will give a better impression of your project to the reviewers.
-
-Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submission (like the current sentence), otherwise it hampers the professionality in your documentation.
-
-*Here are some tips to write a good report:*
-
-* `Bullet points` are allowed and strongly encouraged for this report. Try to summarise and list the highlights of your project (rather than give long paragraphs).*
-
-* *Try to create `diagrams` for parts that could greatly benefit from it.*
-
-* *Try to make your report `well structured`, which is easier for the reviewers to capture the necessary information.*
-
-*We give instructions enclosed in square brackets [...] and examples for each sections to demonstrate what are expected for your project report. Note that they only provide part of the skeleton and your description should be more content-rich. Quick references about markdown by [CommonMark](https://commonmark.org/help/)*
+# [G16 - Team Name] Report
 
 ## Table of Contents
 
@@ -54,41 +40,21 @@ The key area(s) of responsibilities for each member
 
 Specific details of individual contribution of each member to the project.
 
-Each team member is responsible for writing **their own subsection**.
-
-A generic summary will not be acceptable and may result in a significant lose of marks.
-
 *[Summarise the contributions made by each member to the project, e.g. code implementation, code design, UI design, report writing, etc.]*
 
 *[Code Implementation. Which features did you implement? Which classes or methods was each member involved in? Provide an approximate proportion in pecentage of the contribution of each member to the whole code implementation, e.g. 30%.]*
 
-*you should ALSO provide links to the specified classes and/or functions* 
-Note that the core criteria of contribution is based on `code contribution` (the technical developing of the App).
-
-*Here is an example: (Note that you should remove the entire section (e.g. "others") if it is not applicable)*
-
-example. **UID1, Name1**  I have 30% contribution, as follows: <br>
-  - **Code Contribution in the final App**
-    - Feature A1, A2, A3 - class Dummy: [Dummy.java](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java)
-    - XYZ Design Pattern -  class AnotherClass: [functionOne()](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43), [function2()](the-URL)
-    - ... (any other contribution in the code, including UI and data files) ... [Student class](../src/path/to/class/Student.java), ..., etc.*, [LanguageTranslator class](../src/path/to/class/LanguageTranslator.java): function1(), function2(), ... <br><br>
-
-  - **Code and App Design** 
-    - [What design patterns, data structures, did the involved member propose?]*
-    - [UI Design. Specify what design did the involved member propose? What tools were used for the design?]* <br><br>
-
-  - **Others**: (only if significant and significantly different from an "average contribution") 
-    - [Report Writing?] [Slides preparation?]*
-    - [You are welcome to provide anything that you consider as a contribution to the project or team.] e.g., APK, setups, firebase* <br><br>
-
 1. **UID u7985777, Name Zhihao Li**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
     - Feature 
-    1. LLM surprised feature - [Class ChatSystemPrompt, GeminiClient, ILLMClient, Message](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/ai?ref_type=heads), [Class LLMClientFactory](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/factory_observer/LLMClientFactory.java?ref_type=heads), [Class ChatAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/ChatAdapter.java?ref_type=heads), and [Class ChatActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/ChatActivity.java?ref_type=heads)
+    1. LLM surprised feature - [Package ai](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/ai?ref_type=heads), [Class LLMClientFactory](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/factory_observer/LLMClientFactory.java?ref_type=heads), [Class ChatAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/ChatAdapter.java?ref_type=heads), and [Class ChatActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/ChatActivity.java?ref_type=heads)
     2. Interact-Micro - [Class FeedbackDetailActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/FeedbackDetailActivity.java?ref_type=heads), [Class FeedbackAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackAdapter.java?ref_type=heads)
 
     - UI Design
     [Class CommentAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/CommentAdapter.java?ref_type=heads)
+
+    - Another class <br>
+    [RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads) provides methods to create (createRegulation), read (getRegulationById/getAllRegulations), update (updateRegulation), and delete (deleteRegulation) regulation records, leveraging an in-memory AVL tree via Firestore’s DaoRepository
 
 - **Code and App Design** 
     - **Design Patterns**
@@ -120,10 +86,39 @@ example. **UID1, Name1**  I have 30% contribution, as follows: <br>
     1. Data-Profile - [Class Profile_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/Profile_activity.java?ref_type=heads), [Admin_Profile_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/Admin_Profile_activity.java?ref_type=heads), [EditProfileActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/EditProfileActivity.java?ref_type=heads), and [Class UserAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/UserAdapter.java?ref_type=heads)
     2. Data-Deletion - [Class UserService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/UserService.java?ref_type=heads), [Class FeedbackService only addFeedback() and deleteFeedback()](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads), [Class RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads)
     3. Privacy-Visibility - [Class PrivateProfileActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/PrivateProfileActivity.java?ref_type=heads)
+
+    - Another class<br>
+    [Class CategoryService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/CategoryService.java?ref_type=heads) <br>
+    [Package model](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/model?ref_type=heads)
+    1. DataItem.java
+    Base class providing a numeric id field with its getter/setter, extended by all other data model classes.
+
+    2. AccountData.java
+    Extends DataItem to represent a user account with name, email, password, and a login method for credential checks.
+
+    3. AdminData.java
+    Subclass of AccountData for administrator accounts; inherits all fields and behaviors without adding new ones.
+
+    4. UserData.java
+    Extends AccountData, adding phoneNum, introduction, profileIsPrivate, and a local-only profileImageId (excluded from Firestore).
+    
+    5. CategoryData.java
+    Represents a regulation category, with categoryName, imgName, and description; stores only category IDs and metadata.
+
+    6. RegulationData.java
+    Models a regulation item, including regulationName, categoryID, and content (full text of the regulation).
+
+    7. FeedbackData1.java
+    Represents user feedback on a regulation, containing regulationID, content, isPublic, timestamp, userID, a list of CommentData, and likes.
+
+    8. CommentData.java
+    Models a comment on feedback, with feedbackID, content, timestamp, and userID.
+
 - **Code and App Design**
     - **Services**
     - `UserService.deleteUser(userId, onSuccess, onFailure)` handles account removal in Firestore.
     - `FeedbackService.deleteFeedback(feedbackId)` removes an item.
+    - `CategoryService.getAllCategories()` retrieves all regulation categories in sorted order by ID (in-order traversal of the in-memory AVL tree).
     - **UI & Flow**
         - **ProfileActivity**
             - Shows user info, “Edit”, “Delete”, privacy toggle
@@ -152,16 +147,32 @@ example. **UID1, Name1**  I have 30% contribution, as follows: <br>
     - Feature 
     1. DataStream - [Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads)
     2. LoadShowData - [Package data](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/data?ref_type=heads)
-    3. UI-Test - 
+    3. UI-Test - [Package activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/view/activity?ref_type=heads)
+
+    - Another class<br>
+    1. [Class LocalData](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/LocalData.java?ref_type=heads) initialize and hold a map of DaoRepository instances for each Firestore collection (regulations, feedbacks, comments), and exposes a generic getRepo(collectionName) method to retrieve the appropriate repository at runtime.
+    2. [Class Upload](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/Upload.java?ref_type=heads) invokes UploadManager.init(this) to kick off any necessary data‐upload setup when the app process starts.
+    3. [Class UploadManager](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/UploadManager.java?ref_type=heads) Provides a static init(Context) method that checks a shared‐preferences flag to determine if initial data upload to Firestore has already occurred; if not, it sequentially runs various *DataUploader classes (e.g. AdminDataUploader, RegulationDataUploader) to load XML/JSON data and then marks the upload as completed.
+    4. [Class AdminRepository](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/repository/AdminRepository.java?ref_type=heads) Concrete subclass of DaoRepository<AdminData> targeted at the admins (or accounts) collection; provides the same repository functionality tailored to AdminData entities.
+    5. [Class DaoRepository](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/repository/DaoRepository.java?ref_type=heads) manages CRUD operations for any DataItem subtype in Firestore, maintains an in-memory AVL tree mirror of the collection for fast lookups and ordered traversal, and synchronizes changes between local state and Firestore.
+    6. [Class UserRepository](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/repository/UserRepository.java?ref_type=heads) Concrete subclass of DaoRepository<UserData> configured for the users collection; inherits all generic CRUD, search, and traversal logic specialized to UserData objects.
 
     - Design Pattern Encapsulation
     1. [Class RepositoryFactory](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/factory_observer/RepositoryFactory.java?ref_type=heads): Creates and manages repository objects for Firestore interactions, supporting singleton (AdminRepository, UserRepository) and generic (DaoRepository) instances.
     2. [Class DataSourceFactory](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/factory_observer/DataSourceFactory.java?ref_type=heads): Creates DataSource objects for loading and parsing XML data, supporting file-based (XmlDataSource) or streaming (StreamDataSource) modes.
+
 - **Code and App Design**
     - Designed and implemented the DataStream module for streaming data loading, leveraging XmlDataSource and StreamDataSource to support on-demand pagination, reducing memory usage and startup time.
     - Introduced the Factory Pattern (DataSourceFactory) to unify the creation of file-based and stream-based data sources, enhancing system flexibility for future formats (e.g., JSON, network).
     - Developed the LoadShowData service layer to bind paginated data to the UI via LiveData and a RecyclerView adapter, enabling seamless pagination and automatic UI updates.
     - Applied Single Responsibility and Observer design principles to separate parsing, loading, and display concerns, improving code maintainability and testability.
+    - Leveraged ActivityScenarioRule to instantiate each Activity in isolation, then employed Espresso’s onView(withId(...)) and matches(isDisplayed()) checks to verify that all UI widgets—including input fields, buttons, and menus—render correctly.
+    - Simulated valid and invalid user inputs (e.g. profile edits with good vs. bad IDs), asserting both success and error toasts to confirm feedback mechanisms function as intended.
+    - Exercised navigation flows by tapping buttons, invoking deep-link intents, and triggering back-press events; for instance, validating that the “Add” action in the search screen produces the expected log entry and clean activity finish.
+    - Used RecyclerViewActions to scroll through lists, select items, and trigger click listeners on adapter views—asserting proper data binding, empty-state placeholders, and downstream UI transitions.
+    - Integrated UiAutomator’s Device.wait() alongside Espresso to reliably detect transient toasts and asynchronous UI states, ensuring test stability across various timing scenarios.
+    - Structured tests to focus solely on view-layer behavior—separating UI validation from service and repository logic—to guarantee that front-end interactions are robust before deeper integration.
+
 
 4. **UID u7954427, Name Chengxu Yang**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
@@ -180,7 +191,11 @@ example. **UID1, Name1**  I have 30% contribution, as follows: <br>
     8. [Class AdminRegulationAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/AdminRegulationAdapter.java?ref_type=heads)
     9. [Class RegulationAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/RegulationAdapter.java?ref_type=heads)
     10. [Class FeedbackDataAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackDataAdapter.java?ref_type=heads)
+    11. [Class FeedbackAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackAdapter.java?ref_type=heads)
 
+    - Another class<br>
+    1. [Class AuthService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/AuthService.java?ref_type=heads) handles user authentication by querying the Firestore accounts collection with provided email and password, invoking a callback with the login result (success flag, admin status based on ID range, user ID, and name).
+    2. [Class CommentService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/CommentService.java?ref_type=heads) manage CommentData, backed by an in-memory AVL tree synchronized with Firestore via DaoRepository; provides methods to retrieve all comments in sorted order (getAllComments), find a specific comment by ID (getCommentById), and add new comments (addComment).
 
 - **Code and App Design**
   - Login
@@ -230,6 +245,22 @@ example. **UID1, Name1**  I have 30% contribution, as follows: <br>
     2. [Class FeedbackSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/FeedbackSearchActivity.java?ref_type=heads)
     3. [AdminRegulationSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AdminRegulationSearchActivity.java?ref_type=heads)
 
+    - Another class<br>
+    [Class item_user](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/item_user.java?ref_type=heads) enables an edge-to-edge UI layout by applying system window insets as padding to the root view, ensuring content displays correctly under status/navigation bars.<br>
+    [Package util](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/util?ref_type=heads)
+    1. CategoryMapper.java
+    Utility for bidirectional mapping between category IDs and names; maintains static ID_TO_NAME_MAP and NAME_TO_ID_MAP and exposes getCategoryName(int)
+    and getCategoryId(String) lookup methods.
+
+    2. RegulationParser.java
+    Parses regulation data from JSON resources (R.raw.regulations) into a List<RegulationData> by reading the raw file, constructing a JSON object/array, and delegating to RegulationDataParser.
+    
+    3. FeedbackSimulator.java
+    Simulates toggling a single FeedbackData1 instance in Firestore every 3 seconds: on each tick it alternately calls addFeedback() and deleteFeedback() on a provided FeedbackService.
+
+    4. AVLTree.java
+    Self-balancing binary search tree for DataItem objects, tracking its size; supports insert, delete, search, and inOrder() traversal with automatic rotations to maintain AVL balance.
+
 - **Code and App Design**
     - all parsing and tokenizing design are all located in [Parser](#parser)
     - Data-Graphical
@@ -257,11 +288,6 @@ example. **UID1, Name1**  I have 30% contribution, as follows: <br>
           - Toolbar, EditText, Clear, Add button.
           - RecyclerView with `AdminRegulationAdapter` supporting item click, edit, delete (confirmation dialog).
           - TextWatcher filters via `RegulationDataSearcher`.
-- **Others**: (only if significant and significantly different from an "average contribution")
-    - [You are welcome to provide anything that you consider as a contribution to the project or team.] e.g., APK, setups, firebase* <br><br>
-
-  - ...
-
 
 
 ## Application Description
@@ -354,18 +380,6 @@ Current methods for collecting public feedback on regulations often suffer from 
 <hr>
 
 ## Code Design and Decisions
-
-This is an important section of your report and should include all technical decisions made. Well-written justifications will increase your marks for both the report as well as for the relevant parts (e.g., data structure). This includes, for example,
-
-- Details about the parser (describe the formal grammar and language used)
-
-- Decisions made (e.g., explain why you chose one or another data structure, why you used a specific data model, etc.)
-
-- Details about the design patterns used (where in the code, justification of the choice, etc)
-
-*Please give clear and concise descriptions for each subsections of this part. It would be better to list all the concrete items for each subsection and give no more than `5` concise, crucial reasons of your design.
-
-<hr>
 
 ### Data Structures
 *We used the following data structures in my project:*
@@ -711,8 +725,6 @@ Consistency: Unified output ensures all searchers interpret commands uniformly.
 <hr>
 
 ## Implemented Features
-*[What features have you implemented? where, how, and why?]* <br>
-*List all features you have completed in their separate categories with their featureId. THe features must be one of the basic/custom features, or an approved feature from Voice Four Feature.*
 
 ### Basic Features
 1. [LogIn]. Description of feature: Users can log in based on the user email and password already existing in the firebase database. The login will be verified and automatically redirected to the administrator end and the user end. (easy)
@@ -734,14 +746,63 @@ Consistency: Unified output ensures all searchers interpret commands uniformly.
     * Code: [Class Tokenizer](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/Tokenizer.java?ref_type=heads), [Class Parser](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/Parser.java?ref_type=heads), [Class Token](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/Token.java?ref_type=heads), [Class TokenType] (https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/parser/TokenType.java?ref_type=heads) ,and [Class AVLTree](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/util/AVLTree.java?ref_type=heads)
     * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
 
-6. [UXUI]. Description  ... ... (...)
-    * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-    * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
+6. [UXUI]. Description of feature: The app maintains a consistent design language across all screens, ensuring a smooth and visually cohesive user experience. It also gracefully handles orientation changes to preserve layout integrity in both portrait and landscape modes. The main colour schema we applied are: #3F51B5 (Deep blue for primary app elements), #2C3A8C (Darker variant for headers/buttons), #FFFFFF (White text/icons on primary background and screens), #000000 (Main text color), #666666 (Subdued color for secondary info). We applied bold text if anywhere is primary and needs to be highlighted for display. Also, we applied modular exhibition and list views to better regularised interface design, enables users to access and click on content more easily.
+    * Code: [XML activity_add_regulation](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_add_regulation.xml?ref_type=heads),
+      [XML activity_admin_dashboard](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_admin_dashboard.xml?ref_type=heads),
+      [XML activity_admin_regulation_search](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_admin_regulation_search.xml?ref_type=heads),
+      [XML activity_chart_detail](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_chart_detail.xml?ref_type=heads),
+      [XML activity_chat](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_chat.xml?ref_type=heads),
+      [XML activity_edit_profile](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_edit_profile.xml?ref_type=heads),
+      [XML activity_feedback_detail](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_feedback_detail.xml?ref_type=heads),
+      [XML activity_feedback_search](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_feedback_search.xml?ref_type=heads),
+      [XML activity_my_feedback](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_my_feedback.xml?ref_type=heads),
+      [XML activity_private_profile](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_private_profile.xml?ref_type=heads),
+      [XML activity_regulation_detail](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_regulation_detail.xml?ref_type=heads),
+      [XML activity_regulation_search](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_regulation_search.xml?ref_type=heads),
+      [XML activity_regulations](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_regulations.xml?ref_type=heads),
+      [XML activity_search](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_search.xml?ref_type=heads),
+      [XML activity_user_dashboard](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_user_dashboard.xml?ref_type=heads),
+      [XML activity_user_search](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/activity_user_search.xml?ref_type=heads),
+      [XML admin_profile_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/admin_profile_activity.xml?ref_type=heads),
+      [XML browse_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/browse_activity.xml?ref_type=heads),
+      [XML item_admin_regulation](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/item_admin_regulation.xml?ref_type=heads),
+      [XML item_chat_message](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/item_chat_message.xml?ref_type=heads),
+      [XML item_chat_message_ai](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/item_chat_message_ai.xml?ref_type=heads),
+      [XML item_comment](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/item_comment.xml?ref_type=heads),
+      [XML item_feedback](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/item_feedback.xml?ref_type=heads),
+      [XML item_regulation](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/item_regulation.xml?ref_type=heads),
+      [XML item_user](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/item_user.xml?ref_type=heads),
+      [XML list_item](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/list_item.xml?ref_type=heads),
+      [XML login_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/login_activity.xml?ref_type=heads),
+      [XML profile_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/res/layout/profile_activity.xml?ref_type=heads).
+    * Description of your implementation:  The design language is applied across all major activities such as LoginActivity, UserProfileActivity, AdminDashboardActivity, and ChartDetailActivity... using shared color resources, in-class colour embeddings and consistent layout patterns defined in res/values/colors.xml and styles.xml. For our typography and elements, Fonts, paddings, margins, and drawable styles are standardized using styles.xml and reused across layouts.
+      Icons like the back arrow and pen/paper logo follow the same design proportions and color themes. For our orientation support: All activities use ConstraintLayout or LinearLayout with layout_width="match_parent" and layout_height="wrap_content" or 0dp + constraints to allow responsive resizing. Where needed, separate layout folders like layout-land are defined for landscape orientation. Also, we applied grid and list view layout structure for dashboard (For modular design to categorised to different areas) and searching interface thoroughly for the app.
+      The reason we are having this design is a uniform design enhances usability and visual appeal, making our app more intuitive for users—including elderly users targeted by the app’s public service function and other general users. Color choices reflect a formal and trustworthy government aesthetic (#3F51B5 is commonly used in institutional apps based on our research), and the layout responsiveness ensures accessibility across different device orientations and screen sizes.
 
-7. [UIFeedback]. Description  ... ... (...)
-   * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * Description of your implementation: The login function is implemented in `LoginActivity` using two input fields for email and password, and a login button. When the button is clicked, `attemptLogin()` validates the inputs and calls `AuthService.login()` to perform authentication. If login is successful, user data (`userId`, `userName`, `isAdmin`) is saved in `SharedPreferences`, and the user is redirected to either the admin or user dashboard based on their role. Failed logins trigger an error message. The implementation ensures session persistence and separates UI, authentication, and navigation logic for clarity and maintainability.
-   
+7. [UIFeedback]. Description of feature: The UI provides clear and informative feedback to users after interactions such as form submissions, login attempts, or data searches. This includes both success confirmations and contextual error messages to guide users in resolving issues effectively.
+    * Code: [Class LoginActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/LoginActivity.java?ref_type=heads),
+      [Class UserSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/UserSearchActivity.java?ref_type=heads),
+      [Class FeedbackSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/FeedbackSearchActivity.java?ref_type=heads),
+      [Class AddRegulationActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AddRegulationActivity.java?ref_type=heads),
+      [Class AdminRegulationSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AdminRegulationSearchActivity.java?ref_type=heads),
+      [Class Admin_Profile_activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/Admin_Profile_activity.java?ref_type=heads),
+      [Class ChartDetailActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/ChartDetailActivity.java?ref_type=heads),
+      [Class ChatActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/ChatActivity.java?ref_type=heads),
+      [Class EditProfileActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/EditProfileActivity.java?ref_type=heads),
+      [Class MyFeedback_Activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/MyFeedback_Activity.java?ref_type=heads),
+      [Class PrivateProfileActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/PrivateProfileActivity.java?ref_type=heads),
+      [Class RegulationSearchActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/RegulationSearchActivity.java?ref_type=heads),
+      [Class Search](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/Search_Activity.java?ref_type=heads),
+      [Class UserDashboardActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/UserDashboardActivity.java?ref_type=heads),
+      [Class AuthService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/AuthService.java?ref_type=heads),
+      [Class CategoryService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/CategoryService.java?ref_type=heads),
+      [Class CommentService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/CommentService.java?ref_type=heads),
+      [Class FeedbackService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/FeedbackService.java?ref_type=heads),
+      [Class RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads),
+      [Class UserService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/UserService.java?ref_type=heads),
+    * Description of your implementation:The feedback function is implemented firstly through Toasts and Snackbars: providing immediate, unobtrusive feedback using Android’s Toast or Snackbar. For example, if a user enters invalid login credentials, they receive a toast: "Invalid email or password. Please try again." Also, input field errors prompt is implemented: Fields like email, password, and search inputs use setError() to display inline validation messages, such as "Email format is incorrect" or "Search input cannot be empty."
+      Failure Callbacks is implemented, in services like UserService and FeedbackService, error handling is implemented in OnFailureListener, which displays user-friendly error messages (e.g., "Loading data from Firebase". "Failed to load data.").
+      The reason we are having this design is by providing immediate and context-aware feedback, user frustration can be reduced, especially for less tech-savvy users. Also, error messages and guidance help users understand what went wrong and how to fix it, improving task completion rates and trust in the app. At last, UI feedback with error prompting are particularly critical in a government-facing application where clarity, reliability, and accessibility are expected, especially by older or first-time users.
    <br>
 
 ### Custom Features
@@ -766,7 +827,6 @@ Feature Category: User Interactivity <br>
 4. [Interact-Micro] Users can like feedback and comments. The liked state and like count are stored in SharedPreferences, enabling real-time UI updates. However, since the data is only stored locally, likes are not preserved across sessions or different devices. (easy)
    * Code: [Class FeedbackAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackAdapter.java?ref_type=heads)
    * Description of your implementation: The like system is implemented entirely client-side for both feedback and comment objects. In FeedbackAdapter, each item’s like state is stored using SharedPreferences with a key prefix system (liked_{id} and count_{id}). When a like button is tapped, the new state and count are saved locally and reflected immediately in the UI. The data is not uploaded to Firestore, so likes are reset on logout or reinstall. This design provides immediate responsiveness but intentionally limits persistence for simplicity.
-
     <br><br>
 
 Feature Category: Privacy <br>
@@ -778,9 +838,6 @@ Feature Category: Privacy <br>
 <hr>
 
 ### Surprise Feature
-
-*Instructions:*
-- If implemented, explain how your solution addresses the task (any detail requirements will be released with the surprise feature specifications).
 
 1. Modularity and Replaceability <br>
 We implemented modularity and replaceability for the LLM module using the factory pattern. The `ILLMClient` interface abstracts LLM interaction behavior, while `LLMClientFactory` creates instances, currently returning `GeminiClient`. This design conceals implementation details, enabling seamless switching to other LLM services (e.g., `HuggingFaceClient`) by adding new client classes without altering core logic. This approach enhances code flexibility and maintainability, meeting the client’s replaceability needs.
@@ -797,21 +854,70 @@ A key ethical concern with LLM use is generating inaccurate or biased responses,
 
 
 ## Testing Summary
-
-*[What features have you tested? What is your testing coverage?]*
-*Please provide details (see rubrics) including some screenshots of your testing summary, showing the achieved testing coverage. Feel free to provide further details on your tests.*
-
-*Here is an example:*
+### UnitTest
+![img.png](img.png)
 
 1. Tests for Search
-   - Code: [TokenizerTest Class, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java) for the [Tokenizer Class, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43)
-   - *Number of test cases: ...*
-   - *Code coverage: ...*
-   - *Types of tests created and descriptions: ...*
+   - Code: [FeedbackSearcherTest.java, RegulationSearcherTest.java, UserSearcherTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/test/java/com/example/myapp/unitTest/FeedbackSearcherTest) for the [FeedbackSearcher Class, RegulationSearcher, UserSearcher](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/search/FeedbackSearcher.java)
+   - * Number of test cases: FeedbackSearcherTest: 17, RegulationSearcherTest: 13, UserSearcherTest: 14 *
+   - * Code coverage: Classes: 100 % (3/3), Methods: 100 % (18/18), Lines: 93 %, Branches: 80 % *
+   - * Types of tests created and descriptions:
+     1. Field-based queries: search by ID, by userID, by regulationID, etc.
+     2. Full-text fallback:when field lookup fails, fall back to text search. 
+     3. Logical operators:AND/OR combinations across fields. 
+     4. Edge cases:empty queries, null inputs, no-match behavior.*
 
-2. xxx
+2. Tests for AVLTree
+    - Code: [AVLTreeTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/test/java/com/example/myapp/unitTest/AVLTreeTest.java) for the [AVLTree class](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/util/AVLTree.java)
+    - * Number of test cases: 4, testEmptyTree, testInsertAndSearchAllTypes, testInOrderTraversalAllTypes ,testDeleteVariousTypes*
+    - * Code coverage: Classes: 100 % (2/2), Methods: 100 % (17/17), Lines: 87 %(88/101), Branches: 64 %(45/70)*
+    - * Types of tests created and descriptions:
+      1. Insertion & Search: inserting various DataItem subclasses and searching by ID.
+      2. In-order Traversal: inOrder() returns items sorted by ID.
+      3. Deletion: removing nodes updates tree size and traversal.
+      4. Duplicate Handling: reinserting the same ID does not increase size.*
 
-...
+3. Tests for Parser
+    - Code: [ParserTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/test/java/com/example/myapp/unitTest/ParserTest.java) for the [Parser, Token, Tokenizer class](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/parser)
+    - * Number of test cases: 18, Covers Tokenizer scenarios (greetings, quoted values, case‐insensitive splitting) and Parser scenarios (GREET, SHOW ALL, single‐field/multi‐field searches, AND/OR logic, fallback behavior, invalid inputs).*
+    - * Code coverage: Classes: 100 % (4/4), Methods: 87 % (7/8), Lines: 97 % (147/151), Branches: 87 % (115/132)*
+    - * Types of tests created and descriptions:
+      1. Tokenizer Tests: tokenization of keywords, singular/plural normalization, quoted strings.
+      2. Parser Tests: parsing GREET, SHOW ALL, field-based clauses, logical combinations, and fallback modes.*
+
+4. Tests for Service Layer
+    - Code: [AuthServiceTest.java, CategoryServiceTest.java, CommentServiceTest.java, FeedbackServiceTest.java, RegulationServiceTest.java, UserServiceTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/test/java/com/example/myapp/unitTest/ServiceLayerTest) for the [ALl the Service Class](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/service)
+    - * Number of test cases: 34*
+    - * Code coverage: Classes: Classes: 100 % (8/8), Methods: 84 % (38/45), Lines: 85 % (123/144), Branches: 87 % (43/50)*
+    - * Types of tests created and descriptions:
+      1. Login success (admin vs. non-admin), no matches, failure callback
+      2. getAllCategories() returns all categories in sorted order
+      3. getAllComments(), getCommentById(), addComment()
+      4. Local CRUD, user-filtered queries, LiveData notifications, listener management
+      5. CRUD, category filtering, combined field/text searches
+      6. Delegation of add/find/update/delete, privacy flag, bulk fetch*
+
+### Integration Test
+Our integration tests focus exclusively on the Service layer—because in our MVC design the UI calls Service, Service calls Repository, and Repository synchronously updates both the in-memory AVL tree and the Firestore backend. By driving each Service method end-to-end (e.g. FeedbackService.add/update/deleteFeedback), we automatically verify local cache behavior, remote persistence, and asynchronous callbacks in one shot. For example, our FeedbackServiceIntegrationTest snapshots the feedbacks collection, calls addFeedback(), awaits the Firestore write, asserts the new document, then exercises update and delete in the same fashion—proving that the full stack (Service → Repository → Tree + Firestore) works correctly.
+![img_1.png](img_1.png)
+
+Code: [AuthServiceIntegrationTest.java, CategoryServiceIntegrationTest.java, CommentServiceIntegrationTest.java, FeedbackServiceIntegrationTest.java, RegulationServiceIntegrationTest.java, UserServiceIntegrationTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/integrationTest?ref_type=heads)
+
+Classes Under Test: [AuthService, CommentService, CategoryService, FeedbackService, RegulationService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/main/java/com/example/myapp/service)
+
+Types of tests and descriptions:
+
+1. AuthService: full login flow against a real Firestore collection, including admin flag and callback verification.
+
+2. CategoryService: end-to-end retrieval of all categories with Firestore backup/restore for repeatability.
+
+3. CommentService: integration of addComment(), getAllComments(), and getCommentById() against Firestore and local tree.
+
+4. FeedbackService: complete CRUD cycle—add, retrieve, update, delete—syncing Firestore writes with in-memory tree.
+
+5. RegulationService: end-to-end add/update/delete on Firestore-backed data and in-memory tree, plus query verification.
+
+6. UserService: asynchronous add/find/update/delete operations with callback coordination via latches.
 
 <br> <hr>
 
@@ -870,20 +976,8 @@ A key ethical concern with LLM use is generating inaccurate or biased responses,
 <hr>
 
 ### Conflict Resolution Protocol
-*[Write a well defined protocol your team can use to handle conflicts. That is, if your group has problems, what is the procedure for reaching consensus or solving a problem?
-(If you choose to make this an external document, link to it here)]*
 
-*If your group has issues, how will your group reach consensus or solve the problem?*
-*- e.g., if a member gets sick, what is the solution? Alternatively, what is your plan to mitigate the impact of unforeseen incidents for this 6-to-8-week project?*
-
-This shall include an agreed procedure for situations including (but not limited to):
-- A member is sick in the final week of the project.
-- A member didn't complete the assigned task which should've been completed before the checkpoint, and the checkpoint is approaching.
-- A member is unreachable (didn't respond messages in your agreed communication channels and emails in two days).
-- The team have different understandings toward the requirement of the assignment.
-
-
-1. Purpose & Scope
+1. Purpose & Scope<br>
 This protocol defines a standardized process for our 6–8-week project team to identify, discuss, and resolve conflicts, ensuring:
 - Rapid consensus
 - Minimized project risk
@@ -913,7 +1007,7 @@ This protocol defines a standardized process for our 6–8-week project team to 
 
    4.2 **Team Discussion** (≤ 30 minutes)
     - Each stakeholder speaks (≤ 3 minutes each)
-    - PM or Scrum Master records key points
+    - Meetings scriber records key points
 
    4.3 **Generate Options**
     - List ≥ 2 feasible solutions

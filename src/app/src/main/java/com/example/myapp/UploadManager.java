@@ -12,11 +12,21 @@ import com.example.myapp.data.uploader.Feedback1DataUploader;
 import com.example.myapp.data.uploader.RegulationDataUploader;
 import com.example.myapp.data.uploader.UserDataUploader;
 
+/**
+ * Handles the uploading of sample XML and JSON data into Firestore upon first launch.
+ * Uses SharedPreferences to track upload status.
+ *
+ * Author:
+ */
 public class UploadManager {
     private static final String PREFS_NAME   = "app_prefs";
     private static final String KEY_UPLOADED = "feedback_uploaded";
 
-
+    /**
+     * Initializes the upload logic by uploading data only if not already uploaded.
+     *
+     * @param context application context
+     */
     public static void init(Context context) {
         SharedPreferences prefs =
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
@@ -37,9 +47,6 @@ public class UploadManager {
                     .uploadFromXml("feedback2.xml");
             new CategoryDataUploader(context)
                     .uploadFromXml("categories.xml");
-
-
-
 
             prefs.edit()
                     .putBoolean(KEY_UPLOADED, true)

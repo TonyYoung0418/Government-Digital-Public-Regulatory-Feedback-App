@@ -19,7 +19,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Uploads CategoryData parsed from an XML file to Firestore.
+ * Uploads CategoryData from XML to FireStore using the "categories" collection.
+ *
+ * Author:
  */
 public class CategoryDataUploader {
     private static final String TAG = "CategoryDataUploader";
@@ -36,8 +38,9 @@ public class CategoryDataUploader {
     }
 
     /**
-     * Loads CategoryData from the specified XML file and uploads each record to Firestore.
-     * @param xmlFileName Name of the XML file in assets directory (e.g., "categorydata.xml").
+     * Loads CategoryData from XML file and uploads each entry to FireStore.
+     *
+     * @param xmlFileName name of the XML file in assets
      */
     public void uploadFromXml(String xmlFileName) {
         // Use existing XmlDataSource and CategoryDataParser to parse the XML into a list of CategoryData objects
@@ -53,7 +56,6 @@ public class CategoryDataUploader {
             map.put("category_name", category.getCategoryName());
             map.put("img_name",      category.getImgName());
             map.put("description",   category.getDescription());
-            // Add additional fields here if CategoryData class is extended
 
             firestore.collection(COLLECTION)
                     .document(docId)                   // Use categoryID as the document ID

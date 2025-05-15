@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout File: activity_private_profile.xml
+    Purpose: Shows a message stating the user profile is private.
+    Contains a simple layout with toolbar and centered message.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- 1. 添加 Toolbar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar_private"
         android:layout_width="match_parent"
@@ -14,7 +18,6 @@
         app:title="Private Profile"
         app:titleTextColor="@android:color/widget_edittext_dark" />
 
-    <!-- 原有内容 -->
     <TextView
         android:id="@+id/text_private_msg"
         android:layout_width="wrap_content"

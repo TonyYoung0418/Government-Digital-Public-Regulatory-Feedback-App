@@ -2,6 +2,11 @@ package com.example.myapp.parser;
 
 import java.util.*;
 
+/**
+ * Converts raw input text into a list of Token objects based on known keywords and patterns.
+ *
+ * Author: Yijia Wang (u7952272)
+ */
 public class Tokenizer {
     private static final Set<String> GREETINGS = Set.of("hello", "hi", "hey");
     private static final Set<String> NOUNS = Set.of("there", "user", "admin");
@@ -18,6 +23,16 @@ public class Tokenizer {
             "regulation id", "regusearlationid"
     );
 
+    /**
+     * Tokenizes the input string into logical units (tokens) for parsing.
+     * Handles:
+     * - quoted strings (multi-word values)
+     * - compound fields (e.g., "regulation id")
+     * - standard keywords and identifiers
+     *
+     * @param input the raw user query string (e.g., "search regulation by id = '20001'")
+     * @return a list of Token objects representing parsed elements of the input
+     */
     public List<Token> tokenize(String input) {
         List<Token> tokens = new ArrayList<>();
 

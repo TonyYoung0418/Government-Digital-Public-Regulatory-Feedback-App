@@ -3,7 +3,10 @@ package com.example.myapp.model;
 import com.google.firebase.firestore.PropertyName;
 
 /**
- * Represents a user account, extending the base DataItem.
+ * Represents a generic user account with login credentials.
+ * Inherits from DataItem.
+ *
+ * Author:
  */
 public class AccountData extends DataItem {
     private String name;
@@ -79,6 +82,10 @@ public class AccountData extends DataItem {
         return this.email.equals(email) && this.password.equals(password);
     }
 
+    /**
+     * ToString method
+     * @return id, name and email
+     */
     @Override
     public String toString() {
         return "AccountData{" +

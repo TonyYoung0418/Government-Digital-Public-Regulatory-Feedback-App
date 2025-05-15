@@ -11,8 +11,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Test‐only stub for UserService that completely overrides the real one.
- * All methods match the production signatures, including the callback style.
+ * Test-only stub for UserService that simulates remote user repository.
+ * Stores all data in memory. Compatible with success/failure listeners.
+ *
+ * Author:
  */
 public class UserService {
     private static UserService INSTANCE;
@@ -66,12 +68,18 @@ public class UserService {
 
     // --- Test helpers ---
 
-    /** Clear all in-memory data. */
+    /**
+     * Clears all stored test users.
+     */
     public static void clearAll() {
         getInstance(null).store.clear();
     }
 
-    /** Seed your test data; call in @Before. */
+    /**
+     * Replaces all users with test data.
+     *
+     * @param list list of test users
+     */
     public static void setAll(List<UserData> list) {
         clearAll();
         if (list != null) getInstance(null).store.addAll(list);

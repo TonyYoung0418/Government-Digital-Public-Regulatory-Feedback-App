@@ -9,21 +9,27 @@ import com.example.myapp.data.XmlDataSource;
 import com.example.myapp.model.DataItem;
 
 /**
- * Factory for creating DataSource instances for different types.
+ * Factory for creating DataSource instances, supporting both file-based and streaming sources.
+ *
+ * Author:
  */
 public class DataSourceFactory {
+
+    /**
+     * Enum representing the source type: full XML load (FILE) or simulated streaming (STREAM).
+     */
     public enum SourceType { FILE, STREAM }
 
     /**
-     * Create a DataSource of the given type.
+     * Creates a DataSource of the specified type using the provided parser and file.
      *
-     * @param type SourceType enum indicating FILE or STREAM mode.
-     * @param context Android Context for asset/file access.
-     * @param fileName Name of the XML file in assets.
-     * @param parser Parser to convert XML elements into T instances.
-     * @param initialCount For STREAM mode, initial number of items to load; ignored in FILE mode.
-     * @param <T> Type extending DataItem.
-     * @return DataSource<T> instance.
+     * @param type         the data source type (FILE or STREAM)
+     * @param context      the application context for accessing assets
+     * @param fileName     the XML file name in assets
+     * @param parser       a parser to convert XML nodes to model instances
+     * @param initialCount used only for STREAM sources (ignored for FILE)
+     * @param <T>          a class extending DataItem
+     * @return a configured DataSource instance
      */
     public static <T extends DataItem> DataSource<T> create(
             SourceType type,

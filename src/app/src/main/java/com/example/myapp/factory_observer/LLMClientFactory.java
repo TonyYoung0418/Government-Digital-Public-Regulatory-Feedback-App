@@ -4,12 +4,19 @@ import com.example.myapp.BuildConfig;
 import com.example.myapp.ai.GeminiClient;
 import com.example.myapp.ai.ILLMClient;
 
+
 /**
- * Factory for producing the single GeminiClient instance.
+ * Factory class for creating the singleton instance of a large language model (LLM) client.
+ * The client uses the Gemini API and is configured with an API key.
+ *
+ * Author:
  */
 public class LLMClientFactory {
+
     /**
-     * Always returns a GeminiClient whose URL already contains the API key and RPC.
+     * Creates and returns a GeminiClient using the API URL from BuildConfig.
+     *
+     * @return ILLMClient instance (currently GeminiClient)
      */
     public static ILLMClient create() {
         return new GeminiClient(BuildConfig.GEMINI_API_URL);

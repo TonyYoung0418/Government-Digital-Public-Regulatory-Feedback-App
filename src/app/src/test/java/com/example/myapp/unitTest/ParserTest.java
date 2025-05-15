@@ -22,6 +22,8 @@ import java.util.List;
  *  - AND/OR logic handling
  *  - Find and fallback behaviors (numeric and textual)
  *  - Case insensitivity
+ *
+ *  Author: Yijia Wang (u7952272)
  */
 public class ParserTest {
 

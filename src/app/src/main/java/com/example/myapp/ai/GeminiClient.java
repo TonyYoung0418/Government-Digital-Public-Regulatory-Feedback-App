@@ -5,16 +5,39 @@ import org.json.*;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * GeminiClient is an implementation of the ILLMClient interface that interacts with a
+ * large language model endpoint (Gemini API). It sends user and system messages,
+ * builds a JSON request, and asynchronously processes the API response.
+ *
+ * Author:
+ */
 public class GeminiClient implements ILLMClient {
+
+    // MediaType used for JSON requests
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
+
+    // HTTP client used for making requests
     private final OkHttpClient http = new OkHttpClient();
+
+    // The URL endpoint for the Gemini API
     private final String apiUrl;
 
+    /**
+     * Constructs a GeminiClient with the given API URL.
+     *
+     * @param apiUrl the endpoint of the Gemini API
+     */
     public GeminiClient(String apiUrl) {
         this.apiUrl = apiUrl;
     }
 
-    /** Build a single prompt string by concatenating all system/user messages. */
+    /**
+     * Builds a single string prompt by concatenating all system and user messages.
+     *
+     * @param messages a list of messages to include in the prompt
+     * @return a formatted string to be sent to the language model
+     */
     private String buildPrompt(List<Message> messages) {
         StringBuilder sb = new StringBuilder();
         for (Message m : messages) {
@@ -27,7 +50,12 @@ public class GeminiClient implements ILLMClient {
         return sb.toString();
     }
 
-    /** New overload: takes a list of messages. */
+    /**
+     * Sends a prompt constructed from a list of messages to the Gemini API and handles the asynchronous response.
+     *
+     * @param messages list of system/user messages
+     * @param cb callback to handle success or failure
+     */
     @Override
     public void ask(List<Message> messages, Callback cb) {
         String prompt = buildPrompt(messages);

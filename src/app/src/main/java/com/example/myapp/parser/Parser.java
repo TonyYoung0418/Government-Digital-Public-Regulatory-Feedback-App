@@ -3,6 +3,12 @@ package com.example.myapp.parser;
 import java.util.List;
 
 /**
+ * Parses a stream of tokens into a structured command string according to the defined grammar.
+ *
+ * Author: Yijia Wang (u7952272)
+ */
+
+/**
  * Parses a stream of tokens into a structured command string according to the defined grammar:
  *
  * <query>          := <search_command> | <greeting> | <fallback>
@@ -38,21 +44,21 @@ public class Parser {
             return "Empty input.";
         }
 
-        // 1) Greeting: "hi user", "hello admin"
+        // Greeting: "hi user", "hello admin"
         if (tokens.get(0).type == TokenType.GREET
                 && tokens.size() > 1
                 && tokens.get(1).type == TokenType.NOUN) {
             return "Greeting detected.";
         }
 
-        // 2) Show-all: "show all"
+        // Show-all: "show all"
         if (tokens.get(0).type == TokenType.SHOW
                 && tokens.size() > 1
                 && "all".equals(tokens.get(1).value)) {
             return "Show all records.";
         }
 
-        // 3) Search command: "search <collection> ..."
+        // Search command: "search <collection> ..."
         if (tokens.get(0).type == TokenType.SEARCH && tokens.size() >= 3) {
             // Expect a collection token next
             if (tokens.get(1).type == TokenType.COLLECTION) {
@@ -112,7 +118,7 @@ public class Parser {
             }
         }
 
-        // 4) Find command: "find <value>..."
+        // Find command: "find <value>..."
         if (tokens.get(0).type == TokenType.FIND && tokens.size() > 1) {
             StringBuilder values = new StringBuilder();
             for (int k = 1; k < tokens.size(); k++) {
@@ -124,20 +130,20 @@ public class Parser {
             return "Find entries containing '" + values + "' in all fields";
         }
 
-        // 5) Fallback #1: single numeric VALUE → ID search in default collection
+        // Fallback #1: single numeric VALUE → ID search in default collection
         if (tokens.size() == 1
                 && tokens.get(0).type == TokenType.VALUE
                 && tokens.get(0).value.matches("\\d+")) {
             return "Search in user by id = '" + tokens.get(0).value + "'";
         }
 
-        // 6) Fallback #2: single non-numeric VALUE → free-text search
+        // Fallback #2: single non-numeric VALUE → free-text search
         if (tokens.size() == 1
                 && tokens.get(0).type == TokenType.VALUE) {
             return "Find entries containing '" + tokens.get(0).value + "' in all fields";
         }
 
-        // 7) Fallback #3: multiple VALUE/QUOTED_VALUE tokens → free-text search
+        // Fallback #3: multiple VALUE/QUOTED_VALUE tokens → free-text search
         boolean allValues = true;
         StringBuilder free = new StringBuilder();
         for (Token t : tokens) {
@@ -152,7 +158,7 @@ public class Parser {
             return "Find entries containing '" + free + "' in all fields";
         }
 
-        // 8) Unrecognized input
+        // Unrecognized input
         return "Could not understand the query.";
     }
 }
