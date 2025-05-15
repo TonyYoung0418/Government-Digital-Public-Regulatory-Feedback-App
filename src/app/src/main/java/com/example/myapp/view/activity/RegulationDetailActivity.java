@@ -3,6 +3,7 @@ package com.example.myapp.view.activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ProgressBar;
@@ -29,42 +30,58 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Activity for displaying regulation details and feedback submission.
- * Uses FeedbackService for all feedback operations (no direct Firebase calls).
- * Retrieves current user ID from SharedPreferences.
+ * Activity for displaying regulation details and enabling feedback submission.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Retrieving regulation details via Intent extras</li>
+ *   <li>Loading existing feedback with FeedbackService’s LiveData observer</li>
+ *   <li>Displaying feedback in a RecyclerView with a DividerItemDecoration</li>
+ *   <li>Submitting new feedback entries without direct Firebase calls</li>
+ *   <li>Simulating live feedback updates using FeedbackSimulator</li>
+ *   <li>Generating unique IDs for feedback and persisting user settings</li>
+ * </ul>
+ *
+ * @author
  */
 public class RegulationDetailActivity extends AppCompatActivity {
 
-    public static final String EXTRA_REGULATION_ID = "extra_regulation_id";
-    public static final String EXTRA_REGULATION_NAME = "extra_regulation_name";
-    public static final String EXTRA_REGULATION_CATEGORY = "extra_regulation_category";
-    public static final String EXTRA_REGULATION_CONTENT = "extra_regulation_content";
+    public static final String EXTRA_REGULATION_ID        = "extra_regulation_id";
+    public static final String EXTRA_REGULATION_NAME      = "extra_regulation_name";
+    public static final String EXTRA_REGULATION_CATEGORY  = "extra_regulation_category";
+    public static final String EXTRA_REGULATION_CONTENT   = "extra_regulation_content";
     /** Category ID for the regulation */
-    public static final String EXTRA_CATEGORY_ID = "extra_regulation_category_id";
+    public static final String EXTRA_CATEGORY_ID          = "extra_regulation_category_id";
 
-    private TextView textRegulationId, textCategory, textRegulationName, textContent, textNoFeedback;
-    private TextView editTextFeedback;
-    private Button buttonSubmitFeedback;
+    // UI references
+    private TextView    textRegulationId, textCategory, textRegulationName, textContent, textNoFeedback;
+    private TextView    editTextFeedback;
+    private Button      buttonSubmitFeedback;
     private RecyclerView recyclerViewFeedback;
     private ProgressBar progressBar, submitProgress;
+
+    // Adapter and data list
     private FeedbackAdapter feedbackAdapter;
     private List<FeedbackData1> feedbackList;
-    private FeedbackService feedbackService;
-    private int regulationId;
 
-    private FeedbackSimulator toggleSimulator;
+    // Services
+    private FeedbackService feedbackService;
     private RegulationService regulationService;
+
+    // Simulation of live feedback toggling
+    private FeedbackSimulator toggleSimulator;
+
+    private int regulationId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_regulation_detail);
 
-        // Initialize FeedbackService
+        // Initialize FeedbackService for data operations
         feedbackService = new FeedbackService(this);
 
-
-        // Bind views
+        // Bind UI components to their XML counterparts
         textRegulationId     = findViewById(R.id.textRegulationId);
         textCategory         = findViewById(R.id.textCategory);
         textRegulationName   = findViewById(R.id.textRegulationName);
@@ -76,15 +93,20 @@ public class RegulationDetailActivity extends AppCompatActivity {
         submitProgress       = findViewById(R.id.submitProgress);
         textNoFeedback       = findViewById(R.id.textNoFeedback);
 
-        // RecyclerView setup
+        // Set up RecyclerView with a vertical layout and dividers
         feedbackList = new java.util.ArrayList<>();
-        LinearLayoutManager lm = new LinearLayoutManager(this);
         recyclerViewFeedback.setLayoutManager(new LinearLayoutManager(this));
         feedbackAdapter = new FeedbackAdapter(this, feedbackList);
         recyclerViewFeedback.setAdapter(feedbackAdapter);
-        recyclerViewFeedback.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
-        regulationId = getIntent().getIntExtra(EXTRA_REGULATION_ID, -1);
+        recyclerViewFeedback.addItemDecoration(
+                new DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
+        );
 
+        // Retrieve the regulation ID from Intent extras
+        regulationId = getIntent().getIntExtra(EXTRA_REGULATION_ID, -1);
+        Log.d("RegDetail", "regulationId: " + regulationId);
+
+        // Start a simulator to generate live feedback for UI demonstration
         int idForToggle = generateFeedbackId();
         FeedbackData1 toggleFeedback = new FeedbackData1(
                 idForToggle,
@@ -94,16 +116,17 @@ public class RegulationDetailActivity extends AppCompatActivity {
                 new com.google.firebase.Timestamp(new Date()),
                 getCurrentUserId()
         );
-
         toggleSimulator = new FeedbackSimulator(feedbackService, toggleFeedback);
         toggleSimulator.start();
 
+        // Observe LiveData from FeedbackService to update UI on change
         feedbackService.getFeedbackLiveData().observe(this, new Observer<List<FeedbackData1>>() {
             @Override
             public void onChanged(List<FeedbackData1> list) {
+                // Filter and sort feedback entries for this regulation
                 List<FeedbackData1> filtered = list.stream()
                         .filter(f -> f.getRegulation() == regulationId)
-                        .sorted((a,b)-> b.getTimestamp().compareTo(a.getTimestamp()))
+                        .sorted((a, b) -> b.getTimestamp().compareTo(a.getTimestamp()))
                         .collect(Collectors.toList());
 
                 feedbackAdapter.setData(filtered);
@@ -111,10 +134,9 @@ public class RegulationDetailActivity extends AppCompatActivity {
             }
         });
 
-
-        // Get regulation details from Intent
-
+        // Validate regulation ID and populate header fields
         if (regulationId < 0) {
+            Log.d("RegDetail", "Invalid regulation ID");
             Toast.makeText(this, "Invalid regulation ID", Toast.LENGTH_SHORT).show();
             finish();
             return;
@@ -124,82 +146,57 @@ public class RegulationDetailActivity extends AppCompatActivity {
         textRegulationName.setText(getIntent().getStringExtra(EXTRA_REGULATION_NAME));
         textContent.setText(getIntent().getStringExtra(EXTRA_REGULATION_CONTENT));
 
-        // Load existing feedback
-        feedbackService.getFeedbackLiveData().observe(this, list -> {
-            List<FeedbackData1> filtered = list.stream()
-                    .filter(f -> f.getRegulation() == regulationId)
-                    .sorted((a,b)->b.getTimestamp().compareTo(a.getTimestamp()))
-                    .collect(Collectors.toList());
-            feedbackAdapter.setData(filtered);
-            textNoFeedback.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
-        });
-
-        // Submit feedback listener
+        // Handle feedback submission on button click
         buttonSubmitFeedback.setOnClickListener(v -> {
             String content = editTextFeedback.getText().toString().trim();
             if (!TextUtils.isEmpty(content)) {
                 submitFeedback(content);
                 editTextFeedback.setText("");
             } else {
+                Log.d("RegDetail", "Please enter your feedback");
                 Toast.makeText(this, "Please enter your feedback", Toast.LENGTH_SHORT).show();
             }
         });
     }
 
     /**
-     * Load and display feedback filtered by regulationId using FeedbackService.
-     */
-    private void loadFeedbackForRegulation(int regulationId) {
-        progressBar.setVisibility(View.VISIBLE);
-        textNoFeedback.setVisibility(View.GONE);
-
-        List<FeedbackData1> all = feedbackService.getAllFeedback();
-        List<FeedbackData1> filtered = all.stream()
-                .filter(f -> f.getRegulation() == regulationId)
-                .sorted((a, b) -> b.getTimestamp().compareTo(a.getTimestamp()))
-                .collect(Collectors.toList());
-
-        progressBar.setVisibility(View.GONE);
-        if (!filtered.isEmpty()) {
-            feedbackList.clear();
-            feedbackList.addAll(filtered);
-            feedbackAdapter.notifyDataSetChanged();
-            textNoFeedback.setVisibility(View.GONE);
-        } else {
-            textNoFeedback.setText("No feedback yet. Be the first to comment!");
-            textNoFeedback.setVisibility(View.VISIBLE);
-        }
-    }
-
-    /**
-     * Submit new feedback via FeedbackService without direct Firebase calls.
+     * Submit new feedback via FeedbackService and update the list immediately.
      */
     private void submitFeedback(String content) {
+        // Show submission progress and disable the button
         submitProgress.setVisibility(View.VISIBLE);
         buttonSubmitFeedback.setEnabled(false);
 
+        // Create a new FeedbackData1 object
         int newId = generateFeedbackId();
         int userId = getCurrentUserId();
         FeedbackData1 feedback = new FeedbackData1(
-                newId, regulationId, content,
-                true, new com.google.firebase.Timestamp(new Date()), userId
+                newId,
+                regulationId,
+                content,
+                true,
+                new com.google.firebase.Timestamp(new Date()),
+                userId
         );
 
+        // Add feedback through the service
         feedbackService.addFeedback(feedback);
 
-        // Update UI immediately
+        // Prepend to list and notify adapter
         feedbackList.add(0, feedback);
         feedbackAdapter.notifyItemInserted(0);
         recyclerViewFeedback.scrollToPosition(0);
         textNoFeedback.setVisibility(View.GONE);
 
+        // Reset UI state
         submitProgress.setVisibility(View.GONE);
         buttonSubmitFeedback.setEnabled(true);
+        Log.d("RegDetail", "Feedback submitted");
         Toast.makeText(this, "Feedback submitted", Toast.LENGTH_SHORT).show();
     }
 
     /**
-     * Generate a new feedback ID based on existing list
+     * Generate a unique feedback ID based on existing feedback entries.
      */
     private int generateFeedbackId() {
         return feedbackService.getAllFeedback().stream()
@@ -209,7 +206,7 @@ public class RegulationDetailActivity extends AppCompatActivity {
     }
 
     /**
-     * Retrieve current user ID from SharedPreferences
+     * Retrieve the current user ID from SharedPreferences.
      */
     private int getCurrentUserId() {
         SharedPreferences prefs = getSharedPreferences("UserPrefs", MODE_PRIVATE);
@@ -218,6 +215,7 @@ public class RegulationDetailActivity extends AppCompatActivity {
 
     @Override
     public boolean onSupportNavigateUp() {
+        // Handle Up button in toolbar
         onBackPressed();
         return true;
     }
@@ -225,14 +223,9 @@ public class RegulationDetailActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        // Stop the feedback simulator when activity is destroyed
         if (toggleSimulator != null) {
             toggleSimulator.stop();
         }
     }
-
-    // in RegulationDetailActivity.java, add:
-    void setRegulationService(RegulationService svc) {
-        this.regulationService = svc;
-    }
-
 }

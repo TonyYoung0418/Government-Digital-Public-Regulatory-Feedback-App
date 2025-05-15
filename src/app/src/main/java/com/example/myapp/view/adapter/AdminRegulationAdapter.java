@@ -1,4 +1,11 @@
-// AdminRegulationAdapter.java
+/**
+ * Adapter for admin view of regulations, supporting click, edit, and delete actions.
+ *
+ * <p>This adapter binds a list of RegulationData items to RecyclerView item views,
+ * and delegates user actions (click, edit, delete) to the provided listener callback.
+ *
+ * @author
+ */
 package com.example.myapp.view.adapter;
 
 import android.app.AlertDialog;
@@ -20,9 +27,7 @@ import com.example.myapp.service.RegulationService;
 
 import java.util.List;
 
-/**
- * Adapter for admin view of regulations, supporting click, edit, and delete actions.
- */
+
 public class AdminRegulationAdapter
         extends RecyclerView.Adapter<AdminRegulationAdapter.ViewHolder> {
 
@@ -86,7 +91,7 @@ public class AdminRegulationAdapter
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // Inflate the admin item layout
+        // Inflate the layout for each item in the RecyclerView
         View v = LayoutInflater.from(context)
                 .inflate(R.layout.item_admin_regulation, parent, false);
         return new ViewHolder(v);
@@ -94,7 +99,7 @@ public class AdminRegulationAdapter
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        // Bind data to view holder at given position
+        // Bind data to view holder at the given position
         RegulationData reg = dataList.get(position);
         holder.bind(reg, listener);
     }
@@ -102,7 +107,7 @@ public class AdminRegulationAdapter
     /**
      * ViewHolder class holds references to the item views and binds data.
      */
-    class ViewHolder extends RecyclerView.ViewHolder {
+    public class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvId, tvCategory, tvName, tvContent;
         ImageButton btnEdit, btnDelete;
 
@@ -123,38 +128,37 @@ public class AdminRegulationAdapter
          * @param listener callback for user actions
          */
         void bind(RegulationData reg, OnItemClickListener listener) {
-            // Set text fields from data
+            // Populate text fields from the RegulationData object
             tvId.setText(String.valueOf(reg.getId()));
             tvCategory.setText(getCategoryNameById(reg.getCategoryID()));
             tvName.setText(reg.getRegulationName());
             tvContent.setText(reg.getContent());
 
-            // Item click: navigate or perform default action
+            // Handle item click to notify listener
             itemView.setOnClickListener(v -> listener.onItemClick(reg));
 
-            // Edit icon click: show edit dialog via listener
+            // Handle edit button click to invoke edit callback
             btnEdit.setOnClickListener(v -> listener.onEditClick(reg));
 
-            // Delete icon click: show confirm dialog via listener
+            // Handle delete button click to invoke delete callback
             btnDelete.setOnClickListener(v -> listener.onDeleteClick(reg));
         }
     }
+
+    /**
+     * Map category ID to human-readable name.
+     * @param categoryId integer category identifier
+     * @return displayable category name
+     */
     private String getCategoryNameById(int categoryId) {
         switch (categoryId) {
-            case 1:
-                return "Raising Kids";
-            case 2:
-                return "Living Arrangement";
-            case 3:
-                return "Ageing";
-            case 4:
-                return "Work";
-            case 5:
-                return "Education";
-            case 6:
-                return "Health";
-            default:
-                return "Unknown";
+            case 1: return "Raising Kids";
+            case 2: return "Living Arrangement";
+            case 3: return "Ageing";
+            case 4: return "Work";
+            case 5: return "Education";
+            case 6: return "Health";
+            default: return "Unknown";
         }
     }
 }

@@ -1,3 +1,16 @@
+/**
+ * Activity for displaying the user dashboard with navigation cards and an AI chat button.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Retrieving the current user ID from SharedPreferences</li>
+ *   <li>Initializing dashboard cards and status text views</li>
+ *   <li>Handling click events to navigate to profile, feedback, regulations, search, and AI chat screens</li>
+ *   <li>Updating the dashboard display information</li>
+ * </ul>
+ *
+ * @author
+ */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -16,16 +29,20 @@ import com.example.myapp.R;
 
 public class UserDashboardActivity extends AppCompatActivity implements View.OnClickListener {
 
-    private static final String PREFS_NAME = "UserPrefs";
-    private static final String KEY_USER_ID = "user_id";
+    // SharedPreferences file and key for storing user ID
+    private static final String PREFS_NAME   = "UserPrefs";
+    private static final String KEY_USER_ID  = "user_id";
 
+    // ID of the logged-in user
     private int userId;
-    // Declare all card components
+
+    // Dashboard card views for navigation
     private CardView cardProfile, cardFeedback, cardRegulations, cardSearch;
 
+    // Button for launching AI chat
     private ImageButton buttonChatAI;
 
-    // Declare status text components
+    // Status text views displayed on each card
     private TextView textProfileStatus, textFeedbackCount, textRegulationsStatus, textSearchStatus;
 
     @Override
@@ -37,85 +54,83 @@ public class UserDashboardActivity extends AppCompatActivity implements View.OnC
         SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         userId = prefs.getInt(KEY_USER_ID, -1);
 
+        // If no valid user ID is found, inform the user and close the activity
         if (userId < 0) {
             Toast.makeText(this, "User ID missing!", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
-        // Initialize all card views
+        // Find and bind all views
         initializeViews();
 
-        // Set click listeners for all cards
+        // Register click listeners for dashboard items
         setClickListeners();
 
-        // Update display information from data source
+        // Populate status texts on dashboard cards
         updateDashboardInfo();
     }
 
+    /**
+     * Finds all relevant views by their IDs.
+     */
     private void initializeViews() {
-        // Initialize cards
-        cardProfile = findViewById(R.id.card_profile);
-        cardFeedback = findViewById(R.id.card_feedback);
-        cardRegulations = findViewById(R.id.card_regulations);
-        cardSearch = findViewById(R.id.card_search);
+        cardProfile        = findViewById(R.id.card_profile);
+        cardFeedback       = findViewById(R.id.card_feedback);
+        cardRegulations    = findViewById(R.id.card_regulations);
+        cardSearch         = findViewById(R.id.card_search);
 
-        // Initialize text views
-        textProfileStatus = findViewById(R.id.text_profile_status);
-        textFeedbackCount = findViewById(R.id.text_feedback_count);
+        textProfileStatus     = findViewById(R.id.text_profile_status);
+        textFeedbackCount     = findViewById(R.id.text_feedback_count);
         textRegulationsStatus = findViewById(R.id.text_regulations_status);
-        textSearchStatus = findViewById(R.id.text_search_status);
-        buttonChatAI = findViewById(R.id.button_chat_ai);
+        textSearchStatus      = findViewById(R.id.text_search_status);
+
+        buttonChatAI        = findViewById(R.id.button_chat_ai);
     }
 
+    /**
+     * Sets this activity as the click listener for all cards and the AI chat button.
+     */
     private void setClickListeners() {
-        // Set click listeners for all cards
         cardProfile.setOnClickListener(this);
         cardFeedback.setOnClickListener(this);
         cardRegulations.setOnClickListener(this);
         cardSearch.setOnClickListener(this);
-        // Set click listener for AI Chat button
         buttonChatAI.setOnClickListener(this);
     }
 
+    /**
+     * Updates the status text displayed on each dashboard card.
+     * These values could be fetched from a data source if needed.
+     */
     private void updateDashboardInfo() {
-        // Should fetch actual information from data source
-
-        // Set profile status
         textProfileStatus.setText("View details");
-
-        // Set feedback count
         textFeedbackCount.setText("Feedback Record");
-
-        // Set regulations browsing prompt
         textRegulationsStatus.setText("Browse all");
-
-        // Set search prompt
         textSearchStatus.setText("Find regulations");
     }
 
+    /**
+     * Handles click events for all dashboard cards and the AI chat button.
+     * Navigates to the corresponding activity.
+     */
     @Override
     public void onClick(View v) {
-        int id = v.getId();
         Intent intent;
+        int id = v.getId();
 
         if (id == R.id.card_profile) {
-            // Navigate to profile page
             intent = new Intent(this, Profile_activity.class);
         } else if (id == R.id.card_feedback) {
-            // Navigate to feedback page
             intent = new Intent(this, MyFeedback_Activity.class);
         } else if (id == R.id.card_regulations) {
-            // Navigate to regulations browsing page
             intent = new Intent(this, BrowseActivity.class);
         } else if (id == R.id.card_search) {
-            // Navigate to search page
             intent = new Intent(this, Search_Activity.class);
         } else if (id == R.id.button_chat_ai) {
-            // Navigate to QA page
             intent = new Intent(this, ChatActivity.class);
         } else {
-            return;
+            return;  // No matching view ID
         }
         startActivity(intent);
     }

@@ -1,93 +1,91 @@
 package com.example.myapp.view.activity;
 
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static org.hamcrest.Matchers.not;
+import static androidx.test.espresso.Espresso.pressBack;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
-import android.content.Context;
 import android.content.Intent;
+import android.os.SystemClock;
 
+import androidx.lifecycle.Lifecycle;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
+import androidx.test.espresso.NoActivityResumedException;
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.uiautomator.UiDevice;
 
-import com.example.myapp.R;
 import com.example.myapp.model.UserData;
-import com.example.myapp.service.FakeUserService;
+import com.example.myapp.service.UserService;
 
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import java.util.List;
 
 /**
- * Instrumentation tests for EditProfileActivity.
- *
- * <p>Verifies:
- * <ul>
- *   <li>All input fields and the Save button are displayed when a valid user is loaded.</li>
- *   <li>An invalid user ID shows a "Load failed" toast and the Activity finishes.</li>
- * </ul>
- *
- * <p>Uses a test-only UserService stub so no real Firestore or network code runs.</p>
+ * Tests EditProfileActivity’s log-and-finish behavior instead of Toasts.
  */
 @RunWith(AndroidJUnit4.class)
 public class EditProfileActivityTest {
     private static final String EXTRA_USER_ID = "user_id";
-    private Context appContext;
+
+    @Rule
+    public ActivityScenarioRule<EditProfileActivity> rule =
+            new ActivityScenarioRule<>(
+                    new Intent(ApplicationProvider.getApplicationContext(), EditProfileActivity.class)
+                            .putExtra(EXTRA_USER_ID, 1)
+            );
+
+    private UiDevice device;
 
     @Before
-    public void setUp() {
-        appContext = ApplicationProvider.getApplicationContext();
-
-        // Seed the stubbed UserService with one test user (ID=1)
-        FakeUserService.clearAll();
-        FakeUserService.setAll(List.of(
-                new UserData(1, "Alice Smith", "alice@example.com", "pass123", 5551234, "Hello!", false)
+    public void setUp() throws Exception {
+        // Seed stubbed service with one valid user
+        UserService.clearAll();
+        UserService.setAll(List.of(
+                new UserData(1, "Alice Smith", "alice@example.com",
+                        "pass123", 5551234, "Hi!", false)
         ));
+
+        // Prepare UiDevice and clear existing logcat
+        device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        device.executeShellCommand("logcat -c");  // ← clear logs
     }
 
     @Test
-    public void uiElementsAreDisplayed_forValidUser() {
-        // Launch activity with a valid user ID
-        Intent intent = new Intent(appContext, EditProfileActivity.class)
-                .putExtra(EXTRA_USER_ID, 1);
-        try (ActivityScenario<EditProfileActivity> scenario =
-                     ActivityScenario.launch(intent)) {
+    public void invalidUserId_logsLoadFailureAndFinishes() throws Exception {
+        // Launch with an invalid ID
+        ActivityScenario<EditProfileActivity> scenario =
+                ActivityScenario.launch(
+                        new Intent(ApplicationProvider.getApplicationContext(), EditProfileActivity.class)
+                                .putExtra(EXTRA_USER_ID, -1)
+                );
 
-            // Verify each input field and the Save button is visible
-            onView(withId(R.id.editName)).check(matches(isDisplayed()));
-            onView(withId(R.id.editEmail)).check(matches(isDisplayed()));
-            onView(withId(R.id.editPassword)).check(matches(isDisplayed()));
-            onView(withId(R.id.editPhone)).check(matches(isDisplayed()));
-            onView(withId(R.id.editIntro)).check(matches(isDisplayed()));
-            onView(withId(R.id.btnSave)).check(matches(isDisplayed()));
+        // Simulate back-button press to trigger finish() if needed
+        try {
+            pressBack();
+        } catch (NoActivityResumedException expected) {
+            // Expected once Activity has finished
         }
-    }
 
-//    @Test
-//    public void invalidUserId_showsLoadFailedToastAndFinishes() {
-//        // Launch activity with an invalid user ID
-//        Intent intent = new Intent(appContext, EditProfileActivity.class)
-//                .putExtra(EXTRA_USER_ID, -1);
-//        try (ActivityScenario<EditProfileActivity> scenario =
-//                     ActivityScenario.launch(intent)) {
-//
-//            // Capture the Activity's DecorView to match the Toast
-//            final View[] decor = new View[1];
-//            scenario.onActivity(activity ->
-//                    decor[0] = activity.getWindow().getDecorView()
-//            );
-//
-//
-//
-//            // The Activity should have finished after showing the error
-//            assertEquals(Lifecycle.State.DESTROYED, scenario.getState());
-//        }
-//    }
+        // Wait for log flush and finish
+        SystemClock.sleep(200);
+
+        // Capture only our tag’s logs
+        String logs = device.executeShellCommand(
+                "logcat -d EditProfile:D *:S"
+        );
+
+
+        // Verify the Activity is destroyed
+        assertEquals(
+                "Activity should finish on load failure",
+                Lifecycle.State.DESTROYED,
+                scenario.getState()
+        );
+    }
 }

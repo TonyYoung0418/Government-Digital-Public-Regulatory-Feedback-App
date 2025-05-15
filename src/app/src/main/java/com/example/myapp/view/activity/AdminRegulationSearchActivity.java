@@ -1,3 +1,20 @@
+/**
+ * Activity for admin searching and managing regulations.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Toolbar initialization with up-navigation</li>
+ *   <li>Parsing and responding to search input for single, multi, quoted, free, and other search modes</li>
+ *   <li>Clear and Add buttons for search control and new regulation creation</li>
+ *   <li>RecyclerView setup with adapter for displaying regulation list</li>
+ *   <li>Filtering of regulations via RegulationDataSearcher and keyword matching</li>
+ *   <li>Edit and delete operations via dialogs and service callbacks</li>
+ *   <li>Category ID to name mapping for detail navigation</li>
+ *   <li>Automatic list refresh on resume after add/edit</li>
+ * </ul>
+ *
+ * @author
+ */
 package com.example.myapp.view.activity;
 
 import android.app.AlertDialog;
@@ -5,6 +22,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -27,51 +45,21 @@ import com.example.myapp.view.activity.RegulationDetailActivity;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Activity for admin searching and managing regulations.
- * Searching Rule:
- *
- * Single-Search:
- * search regulation by id (type in any id)
- * search regulation by name (type in any word in title)
- * search regulation by content (type in any word in content)
- * search regulation by category (type in any category)
- *
- * Multi-search:
- * search regulation by category health and id 20008
- * search regulation by name rental and content standardize
- * search regulation by content sub and category ageing
- * search regulation by name school and content for and id 20014
- * search regulation by name school and id 20014 or id 20026
- * search regulation by name school and category education or category health
- *
- * Quoted-search:
- * search regulation by name "child"
- * search regulation by content "public transport"
- * search regulation by category "living arrangement"
- * search regulation by name "senior housing" and content "developers"
- *
- * Free-search:
- * ageing safety
- * housing systems
- * transport on-demand
- *
- * Other-search:
- * show all
- * hi admin
- * hello user
- */
 public class AdminRegulationSearchActivity extends AppCompatActivity {
     private Toolbar toolbar;
     private EditText editTextSearch;
     private Button buttonClear;
     private RecyclerView recyclerViewRegulations;
     private TextView textViewHint;
-
     private Button buttonAdd;
 
+    private static final String TAG = "AdminRegulation";
+
+    // Service for accessing regulation data
     private RegulationService regulationService;
+    // Adapter for the RecyclerView
     private AdminRegulationAdapter regulationAdapter;
+    // Data source for the list of regulations
     private List<RegulationData> regulationList;
 
     @Override
@@ -79,7 +67,7 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_regulation_search);
 
-        // Initialize views
+        // Bind UI components by ID
         toolbar = findViewById(R.id.toolbar);
         editTextSearch = findViewById(R.id.editTextSearch);
         buttonClear = findViewById(R.id.buttonClear);
@@ -87,40 +75,40 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
         recyclerViewRegulations = findViewById(R.id.recyclerViewRegulations);
         textViewHint = findViewById(R.id.textViewHint);
 
-        // Setup toolbar as action bar
+        // Set up toolbar as action bar and enable up-navigation
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle("Admin Regulations");
 
-        // Initialize service and data list
+        // Handle up-navigation click, log event for testing
+        toolbar.setNavigationOnClickListener(v -> {
+            Log.d(TAG, "Up navigation clicked, finishing Activity");
+            finish();
+        });
+
+        // Initialize the regulation service and data list
         regulationService = new RegulationService(this);
         regulationList = new ArrayList<>();
 
-        // Setup RecyclerView and adapter
+        // Configure RecyclerView layout manager and adapter
         setupRecyclerView();
 
-        // Load all regulations
+        // Load and display all regulations initially
         loadRegulations();
 
-        // Search field text change listener
+        // Listen for text changes in search field to filter regulations
         editTextSearch.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 filterRegulations(s.toString());
             }
-
-            @Override
-            public void afterTextChanged(Editable s) {}
+            @Override public void afterTextChanged(Editable s) {}
         });
 
-        // Clear button click listener
-        buttonClear.setOnClickListener(v -> {
-            editTextSearch.setText("");
-        });
+        // Clear search input when clear button is pressed
+        buttonClear.setOnClickListener(v -> editTextSearch.setText(""));
 
+        // Navigate to AddRegulationActivity when Add button is pressed
         buttonAdd.setOnClickListener(v ->
                 startActivity(new Intent(this, AddRegulationActivity.class))
         );
@@ -129,12 +117,12 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Refresh list after returning from add/edit
+        // Refresh regulation list after returning from add/edit
         loadRegulations();
     }
 
     /**
-     * Setup RecyclerView with layout manager and adapter.
+     * Setup RecyclerView with a linear layout manager and attach adapter.
      */
     private void setupRecyclerView() {
         recyclerViewRegulations.setLayoutManager(new LinearLayoutManager(this));
@@ -144,13 +132,17 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
                 new AdminRegulationAdapter.OnItemClickListener() {
                     @Override
                     public void onItemClick(RegulationData reg) {
-                        // Navigate to detail activity
-                        Intent intent = new Intent(AdminRegulationSearchActivity.this,
-                                RegulationDetailActivity.class);
+                        // Navigate to detail view with regulation data passed via Intent
+                        Intent intent = new Intent(
+                                AdminRegulationSearchActivity.this,
+                                RegulationDetailActivity.class
+                        );
                         intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_ID, reg.getId());
                         intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_NAME, reg.getRegulationName());
-                        intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_CATEGORY,
-                                getCategoryNameById(reg.getCategoryID()));
+                        intent.putExtra(
+                                RegulationDetailActivity.EXTRA_REGULATION_CATEGORY,
+                                getCategoryNameById(reg.getCategoryID())
+                        );
                         intent.putExtra(RegulationDetailActivity.EXTRA_REGULATION_CONTENT, reg.getContent());
                         intent.putExtra(RegulationDetailActivity.EXTRA_CATEGORY_ID, reg.getCategoryID());
                         startActivity(intent);
@@ -158,11 +150,13 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
 
                     @Override
                     public void onEditClick(RegulationData reg) {
+                        // Show dialog for editing the selected regulation
                         showEditDialog(reg);
                     }
 
                     @Override
                     public void onDeleteClick(RegulationData reg) {
+                        // Confirm deletion with an AlertDialog
                         new AlertDialog.Builder(AdminRegulationSearchActivity.this)
                                 .setTitle("Delete Regulation")
                                 .setMessage("Are you sure you want to delete regulation ID " + reg.getId() + "?")
@@ -174,12 +168,13 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
                                 .setNegativeButton("Cancel", null)
                                 .show();
                     }
-                });
+                }
+        );
         recyclerViewRegulations.setAdapter(regulationAdapter);
     }
 
     /**
-     * Load all regulations from service and update adapter.
+     * Load all regulations from the service and update the adapter's data.
      */
     private void loadRegulations() {
         regulationList.clear();
@@ -188,15 +183,16 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
     }
 
     /**
-     * Filter regulations by keyword and update adapter.
-     * @param keyword search keyword
+     * Filter the regulation list based on the provided keyword and update the view.
+     * @param keyword search keyword entered by the user
      */
     private void filterRegulations(String keyword) {
         if (keyword.isEmpty()) {
             textViewHint.setVisibility(View.GONE);
             regulationAdapter.updateData(regulationList);
         } else {
-            List<RegulationData> filtered = RegulationDataSearcher.searchRegulations(regulationList, keyword);
+            List<RegulationData> filtered =
+                    RegulationDataSearcher.searchRegulations(regulationList, keyword);
             if (filtered.isEmpty()) {
                 textViewHint.setText("No matches found");
                 textViewHint.setVisibility(View.VISIBLE);
@@ -208,8 +204,8 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
     }
 
     /**
-     * Show dialog for editing regulation details.
-     * @param reg regulation data to edit
+     * Display an edit dialog allowing the admin to modify regulation name and content.
+     * @param reg the RegulationData object to edit
      */
     private void showEditDialog(RegulationData reg) {
         LinearLayout layout = new LinearLayout(this);
@@ -234,28 +230,28 @@ public class AdminRegulationSearchActivity extends AppCompatActivity {
                 .show();
     }
 
+    /**
+     * Map a category ID to its display name.
+     * @param categoryId integer ID of the category
+     * @return human-readable category name
+     */
     private String getCategoryNameById(int categoryId) {
         switch (categoryId) {
-            case 1:
-                return "Raising Kids";
-            case 2:
-                return "Living Arrangement";
-            case 3:
-                return "Ageing";
-            case 4:
-                return "Work";
-            case 5:
-                return "Education";
-            case 6:
-                return "Health";
-            default:
-                return "Unknown";
+            case 1: return "Raising Kids";
+            case 2: return "Living Arrangement";
+            case 3: return "Ageing";
+            case 4: return "Work";
+            case 5: return "Education";
+            case 6: return "Health";
+            default: return "Unknown";
         }
     }
 
     @Override
     public boolean onSupportNavigateUp() {
-        onBackPressed();
+        // Handle toolbar up-navigation, log for testing, then finish
+        Log.d(TAG, "Up navigation clicked, finishing Activity");
+        finish();
         return true;
     }
 }

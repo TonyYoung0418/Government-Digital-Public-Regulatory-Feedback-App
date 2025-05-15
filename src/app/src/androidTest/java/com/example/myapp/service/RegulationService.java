@@ -1,6 +1,8 @@
 package com.example.myapp.service;
 
 import android.content.Context;
+import android.util.Log;
+
 import com.example.myapp.model.RegulationData;
 
 import java.util.ArrayList;
@@ -14,10 +16,10 @@ import java.util.Set;
  *
  * Author:
  */
-public class FakeRegulationService {
+public class RegulationService {
 
-    // Shared in-memory data across all stub instances
     private static final List<RegulationData> STORE = new ArrayList<>();
+    private static boolean throwOnGetAll = false;
 
     /**
      * Matches the production constructor signature.
@@ -25,7 +27,7 @@ public class FakeRegulationService {
      *
      * @param ctx any Context (ignored)
      */
-    public FakeRegulationService(Context ctx) {
+    public RegulationService(Context ctx) {
         // no-op
     }
 
@@ -37,6 +39,10 @@ public class FakeRegulationService {
      */
     public static void clearAll() {
         STORE.clear();
+    }
+
+    public static void setThrowOnGetAll(boolean flag) {
+        throwOnGetAll = flag;
     }
 
     /**
@@ -60,6 +66,9 @@ public class FakeRegulationService {
      * @return all RegulationData
      */
     public List<RegulationData> getAllRegulations() {
+        if (throwOnGetAll) {
+            throw new RuntimeException("Simulated error");
+        }
         return new ArrayList<>(STORE);
     }
 
@@ -115,5 +124,12 @@ public class FakeRegulationService {
             }
         }
         return out;
+    }
+
+    public void addRegulation(RegulationData reg) {
+        STORE.add(reg);
+        // Shared in-memory data across all stub instances
+        String TAG = "RegulationService";
+        Log.d(TAG, "Regulation added successfully");
     }
 }
