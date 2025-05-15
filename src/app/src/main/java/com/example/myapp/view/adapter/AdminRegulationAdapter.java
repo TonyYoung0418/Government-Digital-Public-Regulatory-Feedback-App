@@ -4,7 +4,7 @@
  * <p>This adapter binds a list of RegulationData items to RecyclerView item views,
  * and delegates user actions (click, edit, delete) to the provided listener callback.
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 package com.example.myapp.view.adapter;
 

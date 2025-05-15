@@ -10,7 +10,7 @@
  *   <li>Navigating to the appropriate dashboard based on user role</li>
  * </ul>
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 package com.example.myapp.view.activity;
 

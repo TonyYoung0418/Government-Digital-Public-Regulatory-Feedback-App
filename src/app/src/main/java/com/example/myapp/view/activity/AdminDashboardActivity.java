@@ -10,7 +10,7 @@
  *   <li>Click navigation to other admin activities</li>
  * </ul>
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 package com.example.myapp.view.activity;
 

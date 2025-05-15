@@ -39,7 +39,7 @@ import java.util.stream.Collectors;
  *   <li>Handling item clicks to open RegulationDetailActivity</li>
  * </ul>
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 public class RegulationsActivity extends AppCompatActivity {
 

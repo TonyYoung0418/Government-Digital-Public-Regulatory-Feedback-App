@@ -12,7 +12,7 @@
  *   <li>Refreshing the profile view when returning to this activity</li>
  * </ul>
  *
- * @author
+ * @author Yixiao Zhao u8022117
  */
 package com.example.myapp.view.activity;
 

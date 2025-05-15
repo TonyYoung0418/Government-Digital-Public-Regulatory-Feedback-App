@@ -6,7 +6,7 @@ import java.util.List;
  * Represents an admin user with elevated privileges.
  * Inherits from AccountData.
  *
- * Author:
+ * Author: Yixiao Zhao u8022117
  */
 public class AdminData extends AccountData {
 

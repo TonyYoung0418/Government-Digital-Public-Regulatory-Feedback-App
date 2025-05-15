@@ -9,7 +9,7 @@
  *   <li>Mapping category view clicks to category IDs and starting RegulationsActivity</li>
  * </ul>
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 package com.example.myapp.view.activity;
 

@@ -5,7 +5,7 @@
  * a new regulation ID, and handles the save action with input validation,
  * logging, and user feedback via toasts.
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 package com.example.myapp.view.activity;
 

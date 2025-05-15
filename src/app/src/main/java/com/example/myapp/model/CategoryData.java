@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * Represents a category in the regulation system (e.g., Health, Education).
  *
- * Author:
+ * Author: Yixiao Zhao u8022117
  */
 public class CategoryData extends DataItem {
     private String categoryName;

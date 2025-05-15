@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * Service for accessing category data from a DaoRepository backed by AVL tree and Firestore.
  *
- * Author:
+ * Author: Yixiao Zhao u8022117
  */
 public class CategoryService {
     private final DaoRepository<CategoryData> repo;

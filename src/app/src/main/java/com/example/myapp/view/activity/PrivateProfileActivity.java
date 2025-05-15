@@ -7,7 +7,7 @@
  *   <li>Configures the toolbar with a back/up button and title</li>
  * </ul>
  *
- * @author
+ * @author Yixiao Zhao u8022117
  */
 package com.example.myapp.view.activity;
 
