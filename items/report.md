@@ -420,8 +420,7 @@ Current methods for collecting public feedback on regulations often suffer from 
 
 ### Application UML
 
-![ClassDiagramExample](media/_examples/ClassDiagramExample.png) <br>
-*[Replace the above with a class diagram. You can look at how we have linked an image here as an example of how you can do it too.]*
+![Myapp_UML.png](Myapp_UML.png)
 
 <hr>
 
