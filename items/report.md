@@ -333,6 +333,28 @@ Once logged in as a user, the interface contains four primary modules:
 In feedback and comment sections, the author's username is shown. Tapping on it leads to their profile page unless the profile is set to private, in which case the access is denied.
 
 ---
+### Admin Interface Features
+
+Once logged in as an admin, the dashboard provides access to four primary modules, along with a regulation feedback chart:
+
+1. **Feedback**  
+   Allows admins to search and manage all user-submitted feedback. Feedback can be searched using keywords, usernames, or other suggested filters displayed in the search bar.
+
+2. **Regulations**  
+   Enables browsing and management of all regulations. Admins can search regulations by title, category (e.g., Health, Education, Work), or keywords, with helpful prompts provided for effective searching.
+
+3. **Search (Find User)**  
+   Lets admins search for users using criteria such as username, user ID, or email. Search suggestions and placeholders guide efficient user lookup.
+
+4. **Feedback Chart**  
+   A visual chart at the top of the dashboard displays the number of feedback entries for each regulation, helping admins monitor engagement across categories.
+
+**Interactive Features:**
+
+- Click any part of the chart to view detailed feedback counts for that regulation.
+- Press **“I”** to zoom in for more detail, or **“O”** to zoom out for a broader view.
+
+---
 
 ##  Problem Statement
 
