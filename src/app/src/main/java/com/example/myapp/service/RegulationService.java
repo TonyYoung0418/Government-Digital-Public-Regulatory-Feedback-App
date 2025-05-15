@@ -10,7 +10,7 @@ import java.util.*;
  * Service layer for managing RegulationData.
  * Supports category filtering, search, and basic CRUD.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 public class RegulationService {
     private final DaoRepository<RegulationData> repo;

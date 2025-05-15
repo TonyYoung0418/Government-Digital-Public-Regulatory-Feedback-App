@@ -6,7 +6,7 @@ import java.util.List;
  * Interface for interacting with a large language model client.
  * Provides methods for sending prompts and receiving responses asynchronously.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 public interface ILLMClient {
 

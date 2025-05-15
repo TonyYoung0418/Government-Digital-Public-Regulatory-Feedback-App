@@ -4,7 +4,7 @@ package com.example.myapp.ai;
  * Represents a message used in communication with the language model.
  * Each message has a role (e.g., "user", "system") and content.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 public class Message {
 

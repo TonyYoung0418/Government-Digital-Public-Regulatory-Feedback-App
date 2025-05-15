@@ -5,7 +5,7 @@ package com.example.myapp.ai;
  * on how to behave in the context of the app. It includes details about
  * app pages, navigation, and available features to guide app-specific interactions.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 public final class ChatSystemPrompt {
 
