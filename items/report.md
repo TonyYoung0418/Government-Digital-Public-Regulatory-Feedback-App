@@ -794,11 +794,7 @@ A key ethical concern with LLM use is generating inaccurate or biased responses,
 
 
 ## Testing Summary
-
-*[What features have you tested? What is your testing coverage?]*
-*Please provide details (see rubrics) including some screenshots of your testing summary, showing the achieved testing coverage. Feel free to provide further details on your tests.*
-
-*Here is an example:*
+![img.png](img.png)
 
 1. Tests for Search
    - Code: [FeedbackSearcherTest.java, RegulationSearcherTest.java, UserSearcherTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/test/java/com/example/myapp/unitTest/FeedbackSearcherTest) for the [FeedbackSearcher Class, RegulationSearcher, UserSearcher](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/search/FeedbackSearcher.java)
