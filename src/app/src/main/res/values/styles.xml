@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    File: styles.xml
+    Purpose: Defines reusable style components for UI elements like cards, text layouts, etc.
+-->
 <resources>
+    <!-- Style for clickable category cards used in GridLayout (e.g., in browse_activity.xml) -->
     <style name="CategoryCard">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

@@ -1,4 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        File: themes (1).xml
+        Purpose: Defines only the base theme. Possibly an older or partial copy of themes.xml.
+    -->
     <!-- Base application theme. -->
     <style name="Base.Theme.Myapp" parent="Theme.Material3.DayNight.NoActionBar">
 

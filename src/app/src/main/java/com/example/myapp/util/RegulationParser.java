@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * Utility class for parsing regulation data from a raw JSON resource file (e.g., regulations.json).
  *
- * Author:
+ * Author: Yijia Wang (u7952272)
  */
 public class RegulationParser {
 

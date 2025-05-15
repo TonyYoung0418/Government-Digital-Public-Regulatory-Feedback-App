@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout File: activity_chart_detail.xml
+    Purpose: Shows detailed feedback statistics per regulation using a horizontal bar chart.
+    Includes a toolbar and zooming instruction for interaction.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
