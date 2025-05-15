@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit;
  * Validates login success and failure against FireStore 'accounts' collection.
  * Ensures clean environment by backing up and restoring the original data.
  *
- * Author:
+ * Author: Chengxu Yang u7954427
  */
 @RunWith(AndroidJUnit4.class)
 public class AuthServiceIntegrationTest {

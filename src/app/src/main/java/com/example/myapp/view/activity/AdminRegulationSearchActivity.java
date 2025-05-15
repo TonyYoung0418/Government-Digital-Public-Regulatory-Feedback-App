@@ -1,20 +1,3 @@
-/**
- * Activity for admin searching and managing regulations.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Toolbar initialization with up-navigation</li>
- *   <li>Parsing and responding to search input for single, multi, quoted, free, and other search modes</li>
- *   <li>Clear and Add buttons for search control and new regulation creation</li>
- *   <li>RecyclerView setup with adapter for displaying regulation list</li>
- *   <li>Filtering of regulations via RegulationDataSearcher and keyword matching</li>
- *   <li>Edit and delete operations via dialogs and service callbacks</li>
- *   <li>Category ID to name mapping for detail navigation</li>
- *   <li>Automatic list refresh on resume after add/edit</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.activity;
 
 import android.app.AlertDialog;
@@ -45,6 +28,23 @@ import com.example.myapp.view.activity.RegulationDetailActivity;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Activity for admin searching and managing regulations.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Toolbar initialization with up-navigation</li>
+ *   <li>Parsing and responding to search input for single, multi, quoted, free, and other search modes</li>
+ *   <li>Clear and Add buttons for search control and new regulation creation</li>
+ *   <li>RecyclerView setup with adapter for displaying regulation list</li>
+ *   <li>Filtering of regulations via RegulationDataSearcher and keyword matching</li>
+ *   <li>Edit and delete operations via dialogs and service callbacks</li>
+ *   <li>Category ID to name mapping for detail navigation</li>
+ *   <li>Automatic list refresh on resume after add/edit</li>
+ * </ul>
+ *
+ * @author Yijia Wang (u7952272)
+ */
 public class AdminRegulationSearchActivity extends AppCompatActivity {
     private Toolbar toolbar;
     private EditText editTextSearch;

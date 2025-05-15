@@ -18,6 +18,9 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+/**
+ * Author: Feiran Wu u7896083
+ */
 @RunWith(AndroidJUnit4.class)
 public class PrivateProfileActivityTest {
 

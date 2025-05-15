@@ -41,6 +41,9 @@ import java.io.FileInputStream;
 import java.io.InputStreamReader;
 import java.util.List;
 
+/**
+ * Author: Feiran Wu u7896083
+ */
 @RunWith(AndroidJUnit4.class)
 public class SearchActivityTest {
 

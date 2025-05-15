@@ -21,7 +21,7 @@ import java.util.Arrays;
  * These tests use Mockito to mock FireStore interactions, simulating various success
  * and failure scenarios for user login, including admin recognition and failure callbacks.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 public class AuthServiceTest {
 

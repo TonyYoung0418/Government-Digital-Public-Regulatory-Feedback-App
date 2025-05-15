@@ -1,22 +1,3 @@
-/**
- * Activity for searching and filtering regulations with text input and category chips.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Initializing RegulationService for data access</li>
- *   <li>Toolbar setup with back navigation</li>
- *   <li>Binding UI components (search field, clear buttons, chip group, RecyclerView)</li>
- *   <li>Configuring RecyclerView and its adapter</li>
- *   <li>Creating category filter chips dynamically</li>
- *   <li>Loading all regulations and handling empty or error states</li>
- *   <li>Monitoring text changes to perform live search</li>
- *   <li>Clearing search input and category filters</li>
- *   <li>Applying combined text and category filters via RegulationService</li>
- *   <li>Navigating to RegulationDetailActivity on item click</li>
- * </ul>
- *
- * @author Chengxu Yang u7954427
- */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -51,6 +32,25 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Activity for searching and filtering regulations with text input and category chips.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Initializing RegulationService for data access</li>
+ *   <li>Toolbar setup with back navigation</li>
+ *   <li>Binding UI components (search field, clear buttons, chip group, RecyclerView)</li>
+ *   <li>Configuring RecyclerView and its adapter</li>
+ *   <li>Creating category filter chips dynamically</li>
+ *   <li>Loading all regulations and handling empty or error states</li>
+ *   <li>Monitoring text changes to perform live search</li>
+ *   <li>Clearing search input and category filters</li>
+ *   <li>Applying combined text and category filters via RegulationService</li>
+ *   <li>Navigating to RegulationDetailActivity on item click</li>
+ * </ul>
+ *
+ * @author Chengxu Yang u7954427
+ */
 public class Search_Activity extends AppCompatActivity implements RegulationAdapter.OnItemClickListener {
 
     private static final String TAG = "Search_Activity";

@@ -10,7 +10,7 @@ import java.util.List;
  * Service layer for managing CommentData.
  * Delegates to a DaoRepository backed by AVL tree and Firestore.
  *
- * Author:
+ * Author: Chengxu Yang u7954427
  */
 public class CommentService {
     private final DaoRepository<CommentData> repo;

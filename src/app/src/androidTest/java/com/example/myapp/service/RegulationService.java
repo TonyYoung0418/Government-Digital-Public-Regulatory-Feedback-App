@@ -14,7 +14,7 @@ import java.util.Set;
  * Uses a shared in-memory static list to simulate backend data.
  * Safe for parallel testing and isolation.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 public class RegulationService {
 

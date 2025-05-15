@@ -28,6 +28,8 @@ import org.junit.runner.RunWith;
  *  2) Launches the UserDashboardActivity
  *  3) Performs a click on one dashboard element
  *  4) Verifies the correct Activity is started via an Intent</p>
+ *
+ *  Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class UserDashboardActivityTest {

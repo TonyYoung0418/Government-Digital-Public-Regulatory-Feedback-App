@@ -43,6 +43,8 @@ import java.util.Collections;
 /**
  * Instrumentation tests for Profile_activity,
  * verifying all Toasts via their corresponding Log.d(TAG, …) calls.
+ *
+ * Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class ProfileActivityTest {

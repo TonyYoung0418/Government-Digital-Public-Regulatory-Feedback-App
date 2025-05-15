@@ -1,18 +1,3 @@
-/**
- * Activity for searching and displaying feedback entries using the Parser framework.
- * Implements auto-search with typing delay.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Toolbar setup with back navigation</li>
- *   <li>Loading and sorting all feedback entries</li>
- *   <li>Delayed auto-search based on user input</li>
- *   <li>Displaying filtered results and handling no-results state</li>
- *   <li>Navigation to feedback detail screen</li>
- * </ul>
- *
- * @author
- */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -44,6 +29,21 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Activity for searching and displaying feedback entries using the Parser framework.
+ * Implements auto-search with typing delay.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Toolbar setup with back navigation</li>
+ *   <li>Loading and sorting all feedback entries</li>
+ *   <li>Delayed auto-search based on user input</li>
+ *   <li>Displaying filtered results and handling no-results state</li>
+ *   <li>Navigation to feedback detail screen</li>
+ * </ul>
+ *
+ * @author Yijia Wang (u7952272)
+ */
 public class FeedbackSearchActivity extends AppCompatActivity {
 
     // Tag for logging

@@ -1,17 +1,3 @@
-/**
- * Activity for editing a user's profile information.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Toolbar setup with up-navigation</li>
- *   <li>Loading existing user data into input fields via UserService</li>
- *   <li>Validating and collecting user inputs for name, email, password, phone, and introduction</li>
- *   <li>Submitting updates through UserService with success and failure callbacks</li>
- *   <li>Logging key actions for testing and debugging</li>
- * </ul>
- *
- * @author Yixiao Zhao u8022117
- */
 package com.example.myapp.view.activity;
 
 import android.content.Intent;
@@ -31,6 +17,20 @@ import com.example.myapp.service.UserService;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 
+/**
+ * Activity for editing a user's profile information.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Toolbar setup with up-navigation</li>
+ *   <li>Loading existing user data into input fields via UserService</li>
+ *   <li>Validating and collecting user inputs for name, email, password, phone, and introduction</li>
+ *   <li>Submitting updates through UserService with success and failure callbacks</li>
+ *   <li>Logging key actions for testing and debugging</li>
+ * </ul>
+ *
+ * @author Yixiao Zhao u8022117
+ */
 public class EditProfileActivity extends AppCompatActivity {
     // Input fields for profile attributes
     private EditText editName, editEmail, editPassword, editPhone, editIntro;

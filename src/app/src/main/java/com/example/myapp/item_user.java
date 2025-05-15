@@ -11,7 +11,7 @@ import androidx.core.view.WindowInsetsCompat;
 /**
  * A simple activity that displays the user item layout and handles window insets.
  *
- * Author:
+ * Author: Yijia Wang (u7952272)
  */
 public class item_user extends AppCompatActivity {
 

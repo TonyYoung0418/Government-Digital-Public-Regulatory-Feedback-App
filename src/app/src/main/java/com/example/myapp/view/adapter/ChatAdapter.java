@@ -1,17 +1,3 @@
-/**
- * Adapter for displaying chat messages in a RecyclerView, differentiating
- * between messages from the user and responses from the AI.
- *
- * <p>This adapter handles:
- * <ul>
- *   <li>Maintaining an internal list of ChatMessage objects</li>
- *   <li>Determining the view type based on whether a message is from the user or AI</li>
- *   <li>Inflating the appropriate layout for each message type</li>
- *   <li>Binding the message text to the TextView in each ViewHolder</li>
- * </ul>
- *
- * @author Zhihao Li (u7985777)
- */
 package com.example.myapp.view.adapter;
 
 import android.view.LayoutInflater;
@@ -27,6 +13,20 @@ import com.example.myapp.data.local.ChatMessage;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Adapter for displaying chat messages in a RecyclerView, differentiating
+ * between messages from the user and responses from the AI.
+ *
+ * <p>This adapter handles:
+ * <ul>
+ *   <li>Maintaining an internal list of ChatMessage objects</li>
+ *   <li>Determining the view type based on whether a message is from the user or AI</li>
+ *   <li>Inflating the appropriate layout for each message type</li>
+ *   <li>Binding the message text to the TextView in each ViewHolder</li>
+ * </ul>
+ *
+ * @author Zhihao Li (u7985777)
+ */
 public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     // Constants to distinguish message origin types
     private static final int TYPE_USER = 0, TYPE_AI = 1;

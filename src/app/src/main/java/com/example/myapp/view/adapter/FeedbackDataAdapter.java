@@ -1,16 +1,3 @@
-/**
- * Adapter for displaying and managing a list of feedback entries in a ListView.
- *
- * <p>This adapter handles:
- * <ul>
- *   <li>Binding FeedbackData1 fields (ID, user/regulation info, content) to list item views</li>
- *   <li>Providing edit and delete operations via AlertDialogs</li>
- *   <li>Persisting changes by invoking FeedbackService for update/delete</li>
- *   <li>Refreshing the list automatically on data modifications</li>
- * </ul>
- *
- * @author Chengxu Yang u7954427
- */
 package com.example.myapp.view.adapter;
 
 import android.content.Context;
@@ -31,7 +18,19 @@ import com.example.myapp.service.FeedbackService;
 
 import java.util.List;
 
-
+/**
+ * Adapter for displaying and managing a list of feedback entries in a ListView.
+ *
+ * <p>This adapter handles:
+ * <ul>
+ *   <li>Binding FeedbackData1 fields (ID, user/regulation info, content) to list item views</li>
+ *   <li>Providing edit and delete operations via AlertDialogs</li>
+ *   <li>Persisting changes by invoking FeedbackService for update/delete</li>
+ *   <li>Refreshing the list automatically on data modifications</li>
+ * </ul>
+ *
+ * @author Chengxu Yang u7954427
+ */
 public class FeedbackDataAdapter extends BaseAdapter {
     private static final String TAG = "FeedbackDataAdapter";
 

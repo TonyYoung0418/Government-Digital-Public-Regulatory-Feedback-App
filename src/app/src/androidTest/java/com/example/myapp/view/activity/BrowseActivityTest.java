@@ -33,6 +33,8 @@ import org.junit.runner.RunWith;
  * <ul>
  *   <li>Clicking each category view → launches RegulationsActivity with correct "categoryID" extra</li>
  * </ul>
+ *
+ * Author: Feiran Wu u7896083
  */
 @RunWith(AndroidJUnit4.class)
 public class BrowseActivityTest {

@@ -1,18 +1,3 @@
-/**
- * Activity for displaying feedback details and enabling comment submission.
- *
- * <p>This activity handles:
- * <ul>
- *   <li>Toolbar setup with back navigation</li>
- *   <li>Retrieving feedback details from Intent extras</li>
- *   <li>Displaying feedback content, user info, and timestamp</li>
- *   <li>Loading existing comments and showing them in a RecyclerView</li>
- *   <li>Submitting new comments via CommentService with validation and feedback</li>
- *   <li>Generating unique IDs for new comments</li>
- * </ul>
- *
- * @author Zhihao Li (u7985777)
- */
 package com.example.myapp.view.activity;
 
 import android.os.Bundle;
@@ -46,6 +31,21 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
+/**
+ * Activity for displaying feedback details and enabling comment submission.
+ *
+ * <p>This activity handles:
+ * <ul>
+ *   <li>Toolbar setup with back navigation</li>
+ *   <li>Retrieving feedback details from Intent extras</li>
+ *   <li>Displaying feedback content, user info, and timestamp</li>
+ *   <li>Loading existing comments and showing them in a RecyclerView</li>
+ *   <li>Submitting new comments via CommentService with validation and feedback</li>
+ *   <li>Generating unique IDs for new comments</li>
+ * </ul>
+ *
+ * @author Zhihao Li (u7985777)
+ */
 public class FeedbackDetailActivity extends AppCompatActivity {
 
     private static final String TAG = "FeedbackDetailActivity";
