@@ -10,7 +10,7 @@
  *   <li>Logging key actions for testing and debugging</li>
  * </ul>
  *
- * @author
+ * @author Yixiao Zhao u8022117
  */
 package com.example.myapp.view.activity;
 

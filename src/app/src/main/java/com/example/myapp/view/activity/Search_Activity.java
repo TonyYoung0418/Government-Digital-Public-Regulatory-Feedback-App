@@ -15,7 +15,7 @@
  *   <li>Navigating to RegulationDetailActivity on item click</li>
  * </ul>
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 package com.example.myapp.view.activity;
 

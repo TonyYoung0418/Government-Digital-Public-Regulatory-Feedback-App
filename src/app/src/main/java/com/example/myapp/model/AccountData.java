@@ -6,7 +6,7 @@ import com.google.firebase.firestore.PropertyName;
  * Represents a generic user account with login credentials.
  * Inherits from DataItem.
  *
- * Author:
+ * Author: Yixiao Zhao u8022117
  */
 public class AccountData extends DataItem {
     private String name;

@@ -22,7 +22,7 @@ import java.util.List;
  * Maintains LiveData of all messages in the chat.
  * Handles sending user messages and receiving LLM responses.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 public class ChatViewModel extends AndroidViewModel {
     private final ChatMessageDao dao;

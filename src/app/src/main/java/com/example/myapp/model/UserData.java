@@ -8,7 +8,7 @@ import com.google.firebase.firestore.Exclude;
  * phone number, profile introduction, and privacy setting.
  * Inherits from AccountData.
  *
- * Author:
+ * Author: Yixiao Zhao u8022117
  */
 public class UserData extends AccountData {
     private long phoneNum;

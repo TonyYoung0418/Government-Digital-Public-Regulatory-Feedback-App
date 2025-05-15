@@ -9,7 +9,7 @@
  *   <li>Asynchronously loading user profile data for display and click handling</li>
  * </ul>
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 package com.example.myapp.view.adapter;
 

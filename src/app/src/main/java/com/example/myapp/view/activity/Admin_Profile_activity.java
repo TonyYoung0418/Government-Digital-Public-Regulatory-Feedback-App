@@ -12,7 +12,7 @@
  *   <li>Navigation actions logged for Espresso verification</li>
  * </ul>
  *
- * @author
+ * @author Yixiao Zhao u8022117
  */
 package com.example.myapp.view.activity;
 

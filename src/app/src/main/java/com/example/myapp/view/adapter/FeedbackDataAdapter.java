@@ -9,7 +9,7 @@
  *   <li>Refreshing the list automatically on data modifications</li>
  * </ul>
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 package com.example.myapp.view.adapter;
 

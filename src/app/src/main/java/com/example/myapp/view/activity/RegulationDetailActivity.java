@@ -42,7 +42,7 @@ import java.util.stream.Collectors;
  *   <li>Generating unique IDs for feedback and persisting user settings</li>
  * </ul>
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 public class RegulationDetailActivity extends AppCompatActivity {
 

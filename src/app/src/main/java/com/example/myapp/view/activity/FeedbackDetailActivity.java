@@ -11,7 +11,7 @@
  *   <li>Generating unique IDs for new comments</li>
  * </ul>
  *
- * @author
+ * @author Zhihao Li (u7985777)
  */
 package com.example.myapp.view.activity;
 

@@ -8,7 +8,7 @@
  *   <li>Formatting timestamps using SimpleDateFormat</li>
  * </ul>
  *
- * @author
+ * @author Zhihao Li (u7985777)
  */
 package com.example.myapp.view.adapter;
 

@@ -10,7 +10,7 @@ import java.util.List;
  * large language model endpoint (Gemini API). It sends user and system messages,
  * builds a JSON request, and asynchronously processes the API response.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 public class GeminiClient implements ILLMClient {
 

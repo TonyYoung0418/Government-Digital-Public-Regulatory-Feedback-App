@@ -9,7 +9,7 @@
  *   <li>Handling item click events via an OnUserClickListener callback</li>
  * </ul>
  *
- * @author
+ * @author  Yixiao Zhao u8022117
  */
 package com.example.myapp.view.adapter;
 

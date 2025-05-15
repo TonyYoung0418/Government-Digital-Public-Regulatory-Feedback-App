@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey;
  * Represents a single chat message stored in the local database.
  * Each message includes text, sender info, and timestamp.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 @Entity(tableName = "chat_messages")
 public class ChatMessage {

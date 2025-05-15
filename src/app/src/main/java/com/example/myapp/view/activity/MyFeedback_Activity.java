@@ -11,7 +11,7 @@
  *   <li>Displaying feedback in a ListView using FeedbackDataAdapter</li>
  * </ul>
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 package com.example.myapp.view.activity;
 

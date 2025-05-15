@@ -7,7 +7,7 @@
  *   <li>Handling item click events through an OnItemClickListener callback</li>
  * </ul>
  *
- * @author
+ * @author Chengxu Yang u7954427
  */
 package com.example.myapp.view.adapter;
 

@@ -8,7 +8,7 @@ import android.content.Context;
 /**
  * Singleton RoomDatabase instance that stores chat messages using the ChatMessage entity.
  *
- * Author:
+ * Author: Zhihao Li (u7985777)
  */
 @Database(entities = { ChatMessage.class }, version = 1, exportSchema = false)
 public abstract class ChatDatabase extends RoomDatabase {
