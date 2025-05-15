@@ -899,7 +899,7 @@ A key ethical concern with LLM use is generating inaccurate or biased responses,
 
 ### Integration Test
 Our integration tests focus exclusively on the Service layer—because in our MVC design the UI calls Service, Service calls Repository, and Repository synchronously updates both the in-memory AVL tree and the Firestore backend. By driving each Service method end-to-end (e.g. FeedbackService.add/update/deleteFeedback), we automatically verify local cache behavior, remote persistence, and asynchronous callbacks in one shot. For example, our FeedbackServiceIntegrationTest snapshots the feedbacks collection, calls addFeedback(), awaits the Firestore write, asserts the new document, then exercises update and delete in the same fashion—proving that the full stack (Service → Repository → Tree + Firestore) works correctly.
-
+![img_1.png](img_1.png)
 
 Code: [AuthServiceIntegrationTest.java, CategoryServiceIntegrationTest.java, CommentServiceIntegrationTest.java, FeedbackServiceIntegrationTest.java, RegulationServiceIntegrationTest.java, UserServiceIntegrationTest.java](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/tree/main/src/app/src/androidTest/java/com/example/myapp/integrationTest?ref_type=heads)
 
