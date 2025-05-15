@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    File: Styles1.xml
+    Purpose: Defines a circular shape style for profile images or icons.
+-->
 <resources>
+    <!-- Rounded circle image style (used via shapeAppearanceOverlay or ShapeableImageView) -->
     <style name="CircleImage">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">50%</item>
+        <item name="cornerSize">50%</item> <!-- Fully circular corners -->
     </style>
 </resources>

@@ -1,3 +1,7 @@
+<!--
+    Layout File: item_admin_regulation.xml
+    Purpose: Represents a single regulation item in the admin view with edit/delete buttons and preview.
+-->
 <androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -20,6 +24,7 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
+        <!-- Edit and Delete buttons at the top right -->
         <ImageButton
             android:id="@+id/btnDelete"
             android:layout_width="24dp"

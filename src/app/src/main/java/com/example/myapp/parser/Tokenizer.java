@@ -23,6 +23,16 @@ public class Tokenizer {
             "regulation id", "regusearlationid"
     );
 
+    /**
+     * Tokenizes the input string into logical units (tokens) for parsing.
+     * Handles:
+     * - quoted strings (multi-word values)
+     * - compound fields (e.g., "regulation id")
+     * - standard keywords and identifiers
+     *
+     * @param input the raw user query string (e.g., "search regulation by id = '20001'")
+     * @return a list of Token objects representing parsed elements of the input
+     */
     public List<Token> tokenize(String input) {
         List<Token> tokens = new ArrayList<>();
 

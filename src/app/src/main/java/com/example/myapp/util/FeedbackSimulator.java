@@ -9,7 +9,7 @@ import java.util.TimerTask;
  * A simulator that toggles a single FeedbackData1 between add and delete states every 3 seconds.
  * Useful for demo/testing reactive UI behavior.
  *
- * Author:
+ * Author: Yijia Wang (u7952272)
  */
 public class FeedbackSimulator {
     private final FeedbackService service;

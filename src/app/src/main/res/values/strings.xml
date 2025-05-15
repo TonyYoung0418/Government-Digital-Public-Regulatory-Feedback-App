@@ -1,3 +1,8 @@
+<!--
+        File: strings.xml
+        Purpose: Stores all hardcoded strings to support localization and reuse.
+    -->
 <resources>
+    <!-- Application name shown on launcher or title bar -->
     <string name="app_name">myapp</string>
 </resources>

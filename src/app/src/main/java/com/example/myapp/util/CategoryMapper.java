@@ -7,7 +7,7 @@ import java.util.Map;
  * Utility class for mapping between category IDs and human-readable category names.
  * Used for display, filtering, and reverse lookup.
  *
- * Author:
+ * Author: Yijia Wang (u7952272)
  */
 public class CategoryMapper {
 

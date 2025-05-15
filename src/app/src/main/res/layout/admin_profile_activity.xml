@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout File: admin_profile_activity.xml
+    Purpose: Displays the detailed profile view for an admin including photo, user ID, email, phone, and intro.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -6,6 +10,7 @@
     android:orientation="vertical"
     android:background="#ECEFF1">
 
+    <!-- App Bar with title -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -15,6 +20,7 @@
         android:titleTextColor="@android:color/white"
         android:elevation="4dp" />
 
+    <!-- Scrollable container for user profile content -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -26,6 +32,7 @@
             android:gravity="center_horizontal"
             android:orientation="vertical">
 
+            <!-- Profile Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -42,6 +49,7 @@
                     android:orientation="vertical"
                     android:gravity="center_horizontal">
 
+                    <!-- Profile picture -->
                     <ImageView
                         android:id="@+id/profilePicture"
                         android:layout_width="112dp"
@@ -56,6 +64,7 @@
 <!--                        app:strokeColor="@android:color/white"-->
 <!--                        app:strokeWidth="2dp" />-->
 
+                    <!-- Name -->
                     <TextView
                         android:id="@+id/profileName"
                         android:layout_width="wrap_content"
@@ -66,6 +75,7 @@
                         android:textColor="#37474F"
                         android:layout_marginBottom="8dp" />
 
+                    <!-- User ID -->
                     <TextView
                         android:id="@+id/profileUserId"
                         android:layout_width="wrap_content"
@@ -76,6 +86,7 @@
                         android:textStyle="bold"
                         android:layout_marginBottom="8dp" />
 
+                    <!-- Email -->
                     <TextView
                         android:id="@+id/profileEmail"
                         android:layout_width="wrap_content"
@@ -86,6 +97,7 @@
                         android:textStyle="bold"
                         android:layout_marginBottom="8dp" />
 
+                    <!-- Phone -->
                     <TextView
                         android:id="@+id/profilePhone"
                         android:layout_width="wrap_content"
@@ -96,6 +108,7 @@
                         android:textStyle="bold"
                         android:layout_marginBottom="16dp" />
 
+                    <!-- Introductory description -->
                     <TextView
                         android:id="@+id/profileIntro"
                         android:layout_width="match_parent"

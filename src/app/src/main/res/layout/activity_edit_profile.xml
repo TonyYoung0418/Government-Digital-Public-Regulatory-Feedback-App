@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout File: activity_edit_profile.xml
+    Purpose: Allows user to edit their profile details including name, email, password, phone,
+    and introduction. Includes Save button at the bottom.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
