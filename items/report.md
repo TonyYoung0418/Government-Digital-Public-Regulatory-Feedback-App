@@ -1024,8 +1024,6 @@ Types of tests and descriptions:
 *[Where are the known errors and bugs? What consequences might they lead to?]*
 *List all the known errors and bugs here. If we find bugs/errors that your team does not know of, it shows that your testing is not thorough.*
 
-*Here is an example:*
-
 1. *Bug 1:*
     - In our current Espresso UI tests, we’re using fake services by adding mock implementations in the 
    androidTest source set that override the real ones. 
