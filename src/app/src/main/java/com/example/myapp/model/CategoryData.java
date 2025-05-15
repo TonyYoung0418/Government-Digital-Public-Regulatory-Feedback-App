@@ -6,8 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a category of regulations, extending the base DataItem.
- * Now stores only the IDs of associated regulations.
+ * Represents a category in the regulation system (e.g., Health, Education).
+ *
+ * Author:
  */
 public class CategoryData extends DataItem {
     private String categoryName;
@@ -88,8 +89,10 @@ public class CategoryData extends DataItem {
         this.description = description;
     }
 
-
-
+    /**
+     * ToString method
+     * @return id, name and description
+     */
     @Override
     public String toString() {
         return "CategoryData{" +

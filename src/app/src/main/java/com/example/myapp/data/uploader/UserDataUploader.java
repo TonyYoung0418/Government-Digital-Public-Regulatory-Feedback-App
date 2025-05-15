@@ -19,7 +19,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Uploads UserData parsed from an XML file to Firestore.
+ * Uploads UserData from XML to FireStore using the "accounts" collection.
+ *
+ * Author:
  */
 public class UserDataUploader {
     private static final String TAG = "UserDataUploader";
@@ -36,8 +38,9 @@ public class UserDataUploader {
     }
 
     /**
-     * Loads UserData from the specified XML file and uploads each record to Firestore.
-     * @param xmlFileName Name of the XML file in assets directory (e.g., "userdata.xml").
+     * Loads UserData from XML and uploads each record to FireStore.
+     *
+     * @param xmlFileName name of the XML file in assets
      */
     public void uploadFromXml(String xmlFileName) {
         // Use existing XmlDataSource and UserDataParser to parse the XML into a list of UserData objects
@@ -56,7 +59,6 @@ public class UserDataUploader {
             map.put("phone_num",          user.getPhoneNum());
             map.put("introduction",       user.getIntroduction());
             map.put("profile_is_private", user.isProfileIsPrivate());
-            // Add additional fields here if UserData class is extended
 
             firestore.collection(COLLECTION)
                     .document(docId)                   // Use accountID as the document ID

@@ -14,6 +14,8 @@ import java.util.regex.Pattern;
  * Provides search capabilities over a list of RegulationData objects, supporting
  * structured queries (e.g., field-based filters with AND/OR), free-text searches,
  * and "show all" commands.
+ *
+ * Author: Yijia Wang (u7952272)
  */
 public class RegulationDataSearcher {
     private static final Tokenizer tokenizer = new Tokenizer();

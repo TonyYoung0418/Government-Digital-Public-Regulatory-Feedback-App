@@ -24,9 +24,12 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Integration tests for UserService:
- * - Real Firestore access without mocks
- * - Backup & restore for 'users' collection
+ * Integration tests for UserService.
+ * - Runs full CRUD operations: add, find, update, delete.
+ * - Validates results against FireStore 'users' collection.
+ * - Preserves test independence by restoring pre-test data.
+ *
+ * Author:
  */
 @RunWith(AndroidJUnit4.class)
 public class UserServiceIntegrationTest {

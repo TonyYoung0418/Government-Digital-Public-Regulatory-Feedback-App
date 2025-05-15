@@ -1,7 +1,9 @@
 package com.example.myapp.parser;
 
 /**
- * Token class
+ * Represents a single token with a type and value.
+ *
+ * Author: Yijia Wang (u7952272)
  */
 public class Token {
     public final TokenType type;

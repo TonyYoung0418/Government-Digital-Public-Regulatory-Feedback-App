@@ -19,7 +19,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Uploads FeedbackData parsed from an XML file to Firestore.
+ * Uploads FeedbackData1 records from XML to FireStore under the "feedbackT" collection.
+ *
+ * Author:
  */
 public class Feedback1DataUploader {
     private static final String TAG = "FeedbackData1Uploader";
@@ -36,8 +38,9 @@ public class Feedback1DataUploader {
     }
 
     /**
-     * Loads FeedbackData1 from the specified XML file and uploads each record to Firestore.
-     * @param xmlFileName Name of the XML file in assets directory (e.g., "feedbackdata1.xml").
+     * Loads FeedbackData1 from XML file and uploads to FireStore.
+     *
+     * @param xmlFileName name of the XML file in assets
      */
     public void uploadFromXml(String xmlFileName) {
         // Use existing XmlDataSource and FeedbackData1Parser to parse the XML into a list of FeedbackData1 objects
@@ -56,7 +59,6 @@ public class Feedback1DataUploader {
             // Convert timestamp to ISO string
             map.put("timestamp",      feedback.getTimestamp());
             map.put("user_id",        feedback.getUserID());
-            // Comments omitted; add if necessary
 
             firestore.collection(COLLECTION)
                     .document(docId)                   // Use feedbackID as the document ID

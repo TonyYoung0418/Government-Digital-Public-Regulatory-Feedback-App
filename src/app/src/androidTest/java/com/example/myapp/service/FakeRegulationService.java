@@ -8,9 +8,11 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Test-only stub that completely overrides the production RegulationService in
- * instrumentation tests.  It uses a shared static in-memory store so that any
- * RegulationService instance sees the same data, and it never initializes Firestore.
+ * Test-only stub that overrides production RegulationService.
+ * Uses a shared in-memory static list to simulate backend data.
+ * Safe for parallel testing and isolation.
+ *
+ * Author:
  */
 public class FakeRegulationService {
 
@@ -97,11 +99,11 @@ public class FakeRegulationService {
     }
 
     /**
-     * Search regulations by category set and name or ID substring.
+     * Searches regulations by categories and a query string.
      *
-     * @param cats set of category IDs to include (null or empty means all)
-     * @param q    query string to match against regulationName or ID
-     * @return list of matching RegulationData
+     * @param cats category filter
+     * @param q    query (name or ID substring)
+     * @return matching regulations
      */
     public List<RegulationData> searchRegulations(Set<Integer> cats, String q) {
         String lower = (q == null ? "" : q).toLowerCase();

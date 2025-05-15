@@ -8,8 +8,16 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+/**
+ * A simple activity that displays the user item layout and handles window insets.
+ *
+ * Author:
+ */
 public class item_user extends AppCompatActivity {
 
+    /**
+     * Initializes the UI with edge-to-edge layout and system bar padding.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

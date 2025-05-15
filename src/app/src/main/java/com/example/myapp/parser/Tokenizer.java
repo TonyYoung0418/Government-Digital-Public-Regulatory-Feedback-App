@@ -2,6 +2,11 @@ package com.example.myapp.parser;
 
 import java.util.*;
 
+/**
+ * Converts raw input text into a list of Token objects based on known keywords and patterns.
+ *
+ * Author: Yijia Wang (u7952272)
+ */
 public class Tokenizer {
     private static final Set<String> GREETINGS = Set.of("hello", "hi", "hey");
     private static final Set<String> NOUNS = Set.of("there", "user", "admin");

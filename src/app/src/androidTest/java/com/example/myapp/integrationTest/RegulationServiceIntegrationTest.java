@@ -25,8 +25,12 @@ import java.util.HashSet;
 import static org.junit.Assert.*;
 
 /**
- * Integration tests for RegulationService.
- * Uses real Firestore instance; backs up and restores data in 'regulations' collection.
+ * Integration test for RegulationService.
+ * - Validates add, update, delete, and search functionalities.
+ * - Uses FireStore collection 'regulations' for storage.
+ * - Restores state after testing for isolation.
+ *
+ * Author:
  */
 @RunWith(AndroidJUnit4.class)
 public class RegulationServiceIntegrationTest {

@@ -1,19 +1,15 @@
-// File: FeedbackToggleSimulator.java
 package com.example.myapp.util;
-
-import android.content.Context;
 
 import com.example.myapp.model.FeedbackData1;
 import com.example.myapp.service.FeedbackService;
-
 import java.util.Timer;
 import java.util.TimerTask;
 
 /**
- * A simulator that repeatedly toggles a single FeedbackData1:
- *   – on the first tick it adds the feedback,
- *   – on the next tick it deletes it,
- *   – then adds again, and so on.
+ * A simulator that toggles a single FeedbackData1 between add and delete states every 3 seconds.
+ * Useful for demo/testing reactive UI behavior.
+ *
+ * Author:
  */
 public class FeedbackSimulator {
     private final FeedbackService service;
@@ -22,8 +18,7 @@ public class FeedbackSimulator {
     private boolean isPresent = false;
 
     /**
-
-     * @param feedback the exact FeedbackData1 instance to toggle
+     * Constructs a new simulator with the given service and feedback.
      */
     public FeedbackSimulator(FeedbackService service, FeedbackData1 feedback) {
         this.service = service;
@@ -31,30 +26,26 @@ public class FeedbackSimulator {
     }
 
     /**
-     * Starts the toggle loop:
-     * – Delay = 0: execute immediately
-     * – Period = 3000ms fixed-delay: wait 3 seconds after each execution completes
+     * Starts the toggle loop.
+     * - Adds feedback if absent, deletes if present.
+     * - Runs every 3 seconds.
      */
     public void start() {
         timer.schedule(new TimerTask() {
-                           @Override
-                           public void run() {
-                               if (!isPresent) {
-                                   // Add the feedback if it's not in the repo
-                                   service.addFeedback(feedback);
-                                   isPresent = true;
-                               } else {
-                                   // Otherwise delete the same feedback
-                                   service.deleteFeedback(feedback);
-                                   isPresent = false;
-                               }
-                           }
-                       },
-                /* delay  */ 0,
-                /* period */ 3000);
+            @Override
+            public void run() {
+                if (!isPresent) {
+                    service.addFeedback(feedback);
+                    isPresent = true;
+                } else {
+                    service.deleteFeedback(feedback);
+                    isPresent = false;
+                }
+            }
+        }, 0, 3000);
     }
 
-    /** Stops the toggling and cancels any scheduled tasks. */
+    /** Stops the simulator and cancels further toggles. */
     public void stop() {
         timer.cancel();
     }

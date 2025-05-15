@@ -1,10 +1,18 @@
 package com.example.myapp.ai;
 
 /**
- * Holds the system-level prompt that tells the LLM about our app's pages, flows,
- * and also allows it to answer general questions outside the app context.
+ * ChatSystemPrompt holds the system-level prompt string used to instruct the LLM
+ * on how to behave in the context of the app. It includes details about
+ * app pages, navigation, and available features to guide app-specific interactions.
+ *
+ * Author:
  */
 public final class ChatSystemPrompt {
+
+    /**
+     * The predefined prompt that describes the structure and behavior of the app.
+     * Used by the AI to understand how to assist the user within the app context.
+     */
     public static final String SYSTEM_PROMPT =
             "You are the in-app assistant for MyApp. The app includes the following pages and features:\n" +
                     "1. Dashboard (home after login):\n" +

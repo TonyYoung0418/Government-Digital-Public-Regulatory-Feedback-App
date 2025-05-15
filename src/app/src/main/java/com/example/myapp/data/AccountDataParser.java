@@ -4,9 +4,18 @@ import org.w3c.dom.Element;
 import com.example.myapp.model.AccountData;
 
 /**
- * Parser implementation to convert an XML element into an AccountData instance.
+ * Parses an XML element into an AccountData object, extracting fields such as ID, name, email, and password.
+ *
+ * Author:
  */
 public class AccountDataParser implements DataParser<AccountData> {
+
+    /**
+     * Parses an XML element into an AccountData object.
+     *
+     * @param e the XML element representing account data
+     * @return an AccountData instance
+     */
     @Override
     public AccountData parse(Element e) {
         int accountID = Integer.parseInt(e.getElementsByTagName("id").item(0).getTextContent());

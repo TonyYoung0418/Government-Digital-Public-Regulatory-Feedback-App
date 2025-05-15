@@ -19,7 +19,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Uploads AdminData parsed from an XML file to Firestore.
+ * Uploads AdminData from XML to FireStore using the "accounts" collection.
+ *
+ * Author:
  */
 public class AdminDataUploader {
     private static final String TAG = "AdminDataUploader";
@@ -28,6 +30,11 @@ public class AdminDataUploader {
     private final FirebaseFirestore firestore;
     private final Context context;
 
+    /**
+     * Initializes Firebase and prepares FireStore instance.
+     *
+     * @param context application context
+     */
     public AdminDataUploader(Context context) {
         this.context = context;
         // Initialize FirebaseApp if not already initialized
@@ -36,8 +43,9 @@ public class AdminDataUploader {
     }
 
     /**
-     * Loads AdminData from the specified XML file and uploads each record to Firestore.
-     * @param xmlFileName Name of the XML file in assets directory (e.g., "admindata.xml").
+     * Loads AdminData from XML file and uploads each entry to FireStore.
+     *
+     * @param xmlFileName name of the XML file in assets
      */
     public void uploadFromXml(String xmlFileName) {
         // Use existing XmlDataSource and AdminDataParser to parse the XML into a list of AdminData objects
@@ -53,7 +61,6 @@ public class AdminDataUploader {
             map.put("name",         admin.getName());
             map.put("email",        admin.getEmail());
             map.put("password",     admin.getPassword());
-            // Add additional fields here if AdminData class is extended
 
             firestore.collection(COLLECTION)
                     .document(docId)                   // Use accountID as the document ID

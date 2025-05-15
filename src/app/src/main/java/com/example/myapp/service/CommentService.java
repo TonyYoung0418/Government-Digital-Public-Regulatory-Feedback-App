@@ -1,59 +1,44 @@
 package com.example.myapp.service;
 
 import android.content.Context;
-
 import com.example.myapp.LocalData;
 import com.example.myapp.model.CommentData;
 import com.example.myapp.repository.DaoRepository;
-
 import java.util.List;
 
 /**
- * Service layer for managing comments.
- * Delegates operations to a DAO-backed repository that synchronizes
- * an in-memory AVL tree with Firestore.
+ * Service layer for managing CommentData.
+ * Delegates to a DaoRepository backed by AVL tree and Firestore.
+ *
+ * Author:
  */
 public class CommentService {
-    // DAO-backed repository for comment data
     private final DaoRepository<CommentData> repo;
 
-    /**
-     * Constructs the service by initializing the DAO repository
-     * for the "comments" collection.
-     */
     public CommentService(Context context) {
         LocalData app = (LocalData) context.getApplicationContext();
         this.repo = app.getRepo("comments");
     }
 
     /**
-     * Retrieves all comments in sorted order by ID (in-order traversal).
-     *
-     * @return a List of CommentData sorted by their ID.
+     * Gets all comments in sorted order.
      */
     public List<CommentData> getAllComments() {
         return repo.getAllInOrder();
     }
 
     /**
-     * Finds a single comment by its unique ID.
-     *
-     * @param commentId the unique identifier of the comment.
-     * @return the matching CommentData if found; otherwise null.
+     * Gets a specific comment by ID.
      */
     public CommentData getCommentById(int commentId) {
         for (CommentData c : repo.getAllInOrder()) {
-            if (c.getId() == commentId) {
-                return c;
-            }
+            if (c.getId() == commentId) return c;
         }
         return null;
     }
 
     /**
-     * Adds a new comment, updating both the in-memory tree and Firestore.
-     *
-     * @param comment the CommentData to add.
+     * Adds a comment to Firestore and AVL tree.
      */
     public void addComment(CommentData comment) {
         repo.add(comment);

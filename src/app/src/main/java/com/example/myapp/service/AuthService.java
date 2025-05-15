@@ -7,8 +7,10 @@ import com.google.firebase.firestore.*;
 import androidx.annotation.NonNull;
 
 /**
- * Authentication service that interacts with Firestore to validate credentials.
- * Uses a callback interface to return results asynchronously.
+ * Authentication service that interacts with Firestore to validate user credentials.
+ * Supports admin detection and returns results via callback.
+ *
+ * Author:
  */
 public class AuthService {
     private static AuthService instance;
@@ -52,12 +54,12 @@ public class AuthService {
     }
 
     /**
-     * Attempts to log in asynchronously by querying Firestore.
-     * Invokes the provided callback when the query succeeds or fails.
+     * Attempts to log in a user by email and password.
+     * Matches FireStore records and determines if the user is an admin.
      *
-     * @param email     the user’s email or login identifier
-     * @param password  the user’s password
-     * @param cb        the callback to receive the result
+     * @param email user email
+     * @param password user password
+     * @param cb callback to handle result
      */
     public void login(String email,
                       String password,

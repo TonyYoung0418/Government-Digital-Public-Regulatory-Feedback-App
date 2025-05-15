@@ -11,6 +11,8 @@ import static org.junit.Assert.*;
 
 /**
  * Tests for UserDataSearcher
+ *
+ * Author: Yijia Wang (u7952272)
  */
 public class UserSearcherTest {
 

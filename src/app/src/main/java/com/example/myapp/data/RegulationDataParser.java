@@ -11,12 +11,16 @@ import com.example.myapp.model.RegulationData;
 import com.example.myapp.util.CategoryMapper;
 
 /**
- * Parser for Regulation data in JSON format.
+ * Parses regulation data from JSON into RegulationData objects,
+ * using a CategoryMapper to convert string categories into category IDs.
+ *
+ * Author:
  */
 public class RegulationDataParser implements JsonDataParser<RegulationData> {
 
     /**
-     * Parse a single JSONObject into a RegulationData object.
+     * Parses a single JSONObject into a RegulationData object.
+     *
      * @param jsonObject JSON object containing regulation data
      * @return RegulationData instance, or null if parsing fails
      */
@@ -39,9 +43,10 @@ public class RegulationDataParser implements JsonDataParser<RegulationData> {
     }
 
     /**
-     * Parse a JSONArray containing multiple regulation objects.
-     * @param jsonArray JSON array of regulation objects
-     * @return List of RegulationData instances
+     * Parses a JSON array of regulation objects into a list of RegulationData.
+     *
+     * @param jsonArray array of regulation JSON objects
+     * @return list of RegulationData objects
      */
     public List<RegulationData> parseArray(JSONArray jsonArray) {
         List<RegulationData> regulationList = new ArrayList<>();

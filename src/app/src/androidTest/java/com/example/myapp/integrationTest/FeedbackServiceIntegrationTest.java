@@ -22,11 +22,12 @@ import java.util.List;
 import static org.junit.Assert.*;
 
 /**
- * Integration tests for FeedbackService, verifying end-to-end
- * operations against Firestore and in-memory AVL tree.
+ * Integration tests for FeedbackService.
+ * - Validates full CRUD lifecycle: add, update, delete.
+ * - Interacts with FireStore and verifies in-memory and remote sync.
+ * - Ensures test repeatability with backup/restore of 'feedbacks' collection.
  *
- * This test backs up existing data, runs CRUD tests, and restores
- * original data to ensure repeatability.
+ * Author:
  */
 @RunWith(AndroidJUnit4.class)
 public class FeedbackServiceIntegrationTest {

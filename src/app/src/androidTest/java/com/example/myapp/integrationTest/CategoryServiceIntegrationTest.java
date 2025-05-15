@@ -22,9 +22,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Integration test for CategoryService:
- * - Tests only add, getAll, and delete operations (functions present in service)
- * - Backs up and restores the Firestore 'categories' collection
+ * Integration test for CategoryService.
+ * - Validates retrieval of all predefined categories.
+ * - Ensures test isolation by backing up and restoring FireStore 'categories' collection.
+ *
+ * Author:
  */
 @RunWith(AndroidJUnit4.class)
 public class CategoryServiceIntegrationTest {

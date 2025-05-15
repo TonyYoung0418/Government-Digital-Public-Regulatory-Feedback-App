@@ -14,22 +14,47 @@ import java.util.List;
 import com.example.myapp.model.DataItem;
 
 /**
- * Generic XML data source that loads items of type T using a provided DataParser.
- * @param <T> Type of DataItem
+ * A generic XML-based data source that reads and parses items of type T from a specified asset file.
+ *
+ * @param <T> Type extending DataItem
+ *
+ * Author:
  */
 public class XmlDataSource<T extends DataItem> implements DataSource<T> {
+
+    // Android context for accessing asset files
     private final Context context;
+
+    // Name of the XML file in the assets folder
     private final String fileName;
+
+    // Parser to convert XML elements into Java objects
     private final DataParser<T> parser;
+
+    // Parsed list of data items
     private List<T> dataList;
+
+    // Current index for streaming next data item
     private int currentIndex = 0;
 
+    /**
+     * Constructs an XmlDataSource for reading and parsing data from an XML file.
+     *
+     * @param context application context
+     * @param fileName name of the XML asset file
+     * @param parser parser for converting XML elements to T
+     */
     public XmlDataSource(Context context, String fileName, DataParser<T> parser) {
         this.context = context;
         this.fileName = fileName;
         this.parser = parser;
     }
 
+    /**
+     * Loads all data items from the specified XML file.
+     *
+     * @return list of parsed data items
+     */
     @Override
     public List<T> loadData() {
         dataList = new ArrayList<>();
@@ -41,7 +66,6 @@ public class XmlDataSource<T extends DataItem> implements DataSource<T> {
             for (int i = 0; i < nodes.getLength(); i++) {
                 Node node = nodes.item(i);
                 if (node instanceof Element) {
-                    @SuppressWarnings("unchecked")
                     Element elem = (Element) node;
                     dataList.add(parser.parse(elem));
                 }
@@ -52,6 +76,11 @@ public class XmlDataSource<T extends DataItem> implements DataSource<T> {
         return dataList;
     }
 
+    /**
+     * Returns the next available item in the data list.
+     *
+     * @return next item or null if no more items
+     */
     @Override
     public T getNextData() {
         if (dataList == null || currentIndex >= dataList.size()) {
