@@ -1043,10 +1043,6 @@ Types of tests and descriptions:
 2. *Bug 2:*
     - When searching for regulations, we can only enter your search text first and then apply filters — or use one or the other on its own. we cannot apply a filter first and then enter your search text.
     - If an extremely complex search occur, for example, a search sequence contains 2 'AND' and 2 'OR' logic or even more would lead to no search outcome. This means there are still improvements space available for our parser and tokenizer design apart from basic search.
-
-3. *Bug 3:*
-    - When user is being searched, sometimes the profile image might be changing, happens only with a single outcome search (e.g. Search only James Smith, James Smith's profile image might be changing to another one). 
-   It will not lead to any serious consequences (All the profile images presented well), only impacting on aesthetics.
 <br> <hr>
 
 

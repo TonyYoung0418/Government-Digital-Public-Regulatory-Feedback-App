@@ -73,8 +73,8 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
         holder.name.setText(user.getName());
         holder.email.setText("Email: " + user.getEmail());
 
-        // Select a profile image resource based on the position
-        int imageIndex = position % profileImages.length;
+        // Select a profile image resource based on user ID to index the image array
+        int imageIndex = Math.abs(user.getId()) % profileImages.length;
         int imageResId = profileImages[imageIndex];
 
         // Set the image resource and update the UserData object
