@@ -41,13 +41,13 @@ declaration: >-
 
 # for each member, sign by inputting your name and uid here (remove any empty "name+uid" entries)
 members:
-  - name: Zhihao Li
-    uid: u7985777
-  - name: Yixiao Zhao
-    uid: u8022117
-  - name: Feiran Wu
-    uid: u7896083
+  - name:
+    uid:
+  - name:
+    uid:
+  - name:
+    uid:
   - name: Chengxu Yang
     uid: u7954427
-  - name: Yijia Wang
-    uid: u7952272
+  - name:
+    uid:

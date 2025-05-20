@@ -179,19 +179,18 @@ Specific details of individual contribution of each member to the project.
     - Feature 
     1. LogIn - [Class LoginActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/LoginActivity.java?ref_type=heads)
     2. Search-Filter - [Class Search_Activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/Search_Activity.java?ref_type=heads), [Class RegulationService only functions getRegulationsByCategories() and searchRegulations()](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/RegulationService.java?ref_type=heads)
-
-    - UI Design
-    1. [Class UserDashboardActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/UserDashboardActivity.java?ref_type=heads)
-    2. [Class AdminDashboardActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AdminDashboardActivity.java?ref_type=heads)
-    3. [Class RegulationsActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/RegulationsActivity.java?ref_type=heads)
-    4. [Class RegulationDetailActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/RegulationDetailActivity.java?ref_type=heads)
-    5. [Class MyFeedback_Activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/MyFeedback_Activity.java?ref_type=heads)
-    6. [Class BrowseActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/BrowseActivity.java?ref_type=heads)
-    7. [Class AddRegulationActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AddRegulationActivity.java?ref_type=heads)
-    8. [Class AdminRegulationAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/AdminRegulationAdapter.java?ref_type=heads)
-    9. [Class RegulationAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/RegulationAdapter.java?ref_type=heads)
-    10. [Class FeedbackDataAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackDataAdapter.java?ref_type=heads)
-    11. [Class FeedbackAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackAdapter.java?ref_type=heads)
+    3. UXUI - 
+       1. [Class UserDashboardActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/UserDashboardActivity.java?ref_type=heads)
+       2. [Class AdminDashboardActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AdminDashboardActivity.java?ref_type=heads)
+       3. [Class RegulationsActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/RegulationsActivity.java?ref_type=heads)
+       4. [Class RegulationDetailActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/RegulationDetailActivity.java?ref_type=heads)
+       5. [Class MyFeedback_Activity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/MyFeedback_Activity.java?ref_type=heads)
+       6. [Class BrowseActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/BrowseActivity.java?ref_type=heads)
+       7. [Class AddRegulationActivity](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/activity/AddRegulationActivity.java?ref_type=heads)
+       8. [Class AdminRegulationAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/AdminRegulationAdapter.java?ref_type=heads)
+       9. [Class RegulationAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/RegulationAdapter.java?ref_type=heads)
+       10. [Class FeedbackDataAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackDataAdapter.java?ref_type=heads)
+       11. [Class FeedbackAdapter](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/view/adapter/FeedbackAdapter.java?ref_type=heads)
 
     - Another class<br>
     1. [Class AuthService](https://gitlab.cecs.anu.edu.au/u7985777/gp-25s1/-/blob/main/src/app/src/main/java/com/example/myapp/service/AuthService.java?ref_type=heads) handles user authentication by querying the Firestore accounts collection with provided email and password, invoking a callback with the login result (success flag, admin status based on ID range, user ID, and name).
